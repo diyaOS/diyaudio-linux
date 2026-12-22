@@ -2,6 +2,17 @@
 
 Postupak vraćen prema nekadašnjem projektu, opisanom u [Mikoristovom blogu](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/) i na [forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/).
 
+## Gotov ISO
+
+Ako ne želiš samostalno da praviš ISO, [preuzmi diya.iso sa stalnog Google Drive linka](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link). Autor zamenjuje verziju postojećeg fajla; link i naziv ostaju isti. Uporedi MD5 i SHA256 sa vrednostima objavljenim za tu konkretnu verziju.
+
+```bash
+md5sum diya.iso
+sha256sum diya.iso
+```
+
+GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok je Google Drive namenjen gotovom ISO-u.
+
 ## Status
 
 Ovo je obnovljena razvojna infrastruktura. Još nema objavljenog, validiranog snapshot release-a niti potvrde da je novi postupak napravio bootabilan R5 ISO. R5 snimci prikazuju razvojne probe.
