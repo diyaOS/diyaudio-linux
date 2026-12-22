@@ -17,7 +17,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## Status
 
-R5 gotov ISO od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Autor je potvrdio dve fizičke probe pokretanja i rada, dok kompletna instalacija na fizičkom računaru i detaljna matrica hardvera ostaju otvorene. Snapshot i boot predložak za tag `r5-inter` preneti su u draft. Obnavljanje rootfs-a, izgradnja ISO-a iz čistog checkout-a i QEMU Live probe BIOS/UEFI prošle su 22.12.2026. Draft nije javno izdanje.
+Gotov ISO v2.0 (R5.1) od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Ispravljen je MX Live USB Maker; QEMU probe BIOS/UEFI, kompletan virtuelni USB upis i podizanje sa napravljenog USB-a u oba režima prošli su. Dve fizičke probe pripadaju prethodnom R5; fizičke probe R5.1 i kompletna instalacija ostaju otvorene. Snapshot i boot predložak za stariji tag `r5-inter` preneti su u draft; izgradnja iz čistog checkout-a i QEMU Live probe prošle su 22.12.2026. R5.1 arhiva je u pripremi, rekonstrukcija još nije potvrđena. Draft nije javno izdanje.
 
 ## Kako se koristi nakon objavljivanja release-a
 
@@ -32,7 +32,7 @@ cd diyaudio-linux
 ./test_qemu.sh uefi
 ```
 
-`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Posle objavljivanja R5 može se izabrati i eksplicitno komandom `./setup_root.sh r5-inter`. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
+`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Kada odgovarajući release i manifest budu objavljeni, može se izabrati i eksplicitno komandom `./setup_root.sh TAG`, gde je TAG oznaka tog izdanja. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
 
 `build.sh` proverava uparenost kernela i Live predloška, pakuje rootfs u SquashFS i preuzima postojeću BIOS/UEFI strukturu iz boot predloška. Izlaz je `output/diya.iso`, uz SHA256 i MD5. Ne menja instalirani sistem niti boot predložak.
 
