@@ -17,7 +17,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## Status
 
-Gotov ISO v2.0 (R5.1) od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Ispravljen je MX Live USB Maker; QEMU probe BIOS/UEFI, kompletan virtuelni USB upis i podizanje sa napravljenog USB-a u oba režima prošli su. Dve fizičke probe pripadaju prethodnom R5; fizičke probe R5.1 i kompletna instalacija ostaju otvorene. Snapshot i boot predložak za stariji tag `r5-inter` preneti su u draft; izgradnja iz čistog checkout-a i QEMU Live probe prošle su 22.12.2026. R5.1 arhiva je u pripremi, rekonstrukcija još nije potvrđena. Draft nije javno izdanje.
+Gotov ISO v2.0 (R5.1) od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Ispravljen je MX Live USB Maker; QEMU probe BIOS/UEFI, kompletan virtuelni USB upis i podizanje sa napravljenog USB-a u oba režima prošli su. Dve fizičke probe pripadaju prethodnom R5; fizičke probe R5.1 i kompletna instalacija ostaju otvorene. Snapshot i boot predložak za stariji tag `r5-inter` preneti su u draft; izgradnja iz čistog checkout-a i QEMU Live probe prošle su 22.12.2026. R5.1 snapshot, boot predložak i SHA256 manifest su u zasebnom draftu `r5.1`, a GitHub asset digestovi odgovaraju lokalnim fajlovima. Rekonstrukcija R5.1 još nije potvrđena. Draft nije javno izdanje.
 
 ## Kako se koristi nakon objavljivanja release-a
 
