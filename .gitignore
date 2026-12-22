@@ -1,0 +1,11 @@
+/root-mx25/
+/downloads/
+/output/
+/.build-*/
+/.setup-*/
+/.release-tag
+*.iso
+*.iso.sha256
+*.tar.zst
+*.tar.zst.*
+*.qcow2

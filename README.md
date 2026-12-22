@@ -29,7 +29,11 @@ Ovo su stvarni snimci iz razvojne QEMU probe R5, a ne prikaz finalno objavljenog
 - [diyaudio.rs forum](https://www.diyaudio.rs/)
 - [Kako je nastao ovaj Linux](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 
-Javna ISO izdanja i dokumentacija biće dodavani nakon validacije.
+Javna ISO izdanja i snapshot release biće dodavani nakon validacije.
+
+## Izgradnja ISO-a
+
+Obnovljen je postupak sa prethodnog repozitorijuma: poslednji Release, SHA256 provera, raspakivanje rootfs-a, SquashFS i bootabilni ISO. [Dokumentacija za build](docs/BUILD.md) opisuje tačan postupak. Skripte su prisutne, ali prvi javni snapshot još nije objavljen.
 
 ## English
 
@@ -37,4 +41,4 @@ A Debian-based desktop and live Linux distribution developed for the diyaudio.rs
 
 Boot menus and installer: Serbian (Latin script). Desktop and applications: English.
 
-The screenshots show an R5 development preview in QEMU, not a final release.
+The screenshots show an R5 development preview in QEMU, not a final release. See [build documentation](docs/BUILD.md) for the restored build workflow and release prerequisites.
