@@ -35,22 +35,22 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Stalni link i naziv ISO-a ne menjaju se; autor ručno rotira verzije.
 
-| Trenutni ISO | R5 (22. decembar 2026.) |
+| Trenutni ISO | v2.0 (R5.1), 22. decembar 2026. |
 |---|---|
 | Fajl | `diya.iso` |
 | Veličina | 2.023.489.536 bajtova (1,88 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `908b9373a029b18ebd6c9e4ad7ededdb` |
-| SHA256 | `0e1d3e76270e5539b26c8083eae1778d88ffa618622d6e5f98855b9549f48f94` |
+| MD5 | `4b0c1b37848b3e1f22a58411d8de0ae9` |
+| SHA256 | `88a0ccba70c8cbe52ff438ba302b4b4a2c5141543f7d2289ac85b85d9d1b6590` |
 
-Autor je postavio ovaj ISO na Drive i potvrdio dve probe pokretanja i rada na stvarnom hardveru. Puna instalacija još nije potvrđena. SHA256 je izračunat iz lokalnog mastera; Drive nije ponovo preuzet radi nezavisne provere.
+R5.1 je ispravka MX Live USB Makera: stara lokalna komanda zamenjena je vezom ka verziji iz APT paketa. BIOS i UEFI Live probe, kompletan upis na virtuelni USB sa proverom kontrolne sume i ponovno podizanje sa tog USB-a u oba režima prošli su u QEMU-u. Autor je postavio R5.1 na Drive. Dve fizičke probe pripadaju prethodnom R5; puna instalacija i fizičke probe R5.1 još nisu potvrđene. Kontrolne sume su iz lokalno validiranog ISO-a; Drive nije ponovo preuzet radi nezavisne provere.
 
 ```bash
 md5sum diya.iso
 sha256sum diya.iso
 ```
 
-ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
+ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi MX Live USB Maker, Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
 
 **2. Napravi ISO sam**
 
@@ -74,7 +74,7 @@ Za probu u QEMU:
 ./test_qemu.sh uefi
 ```
 
-R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Puna instalacija na fizičkom računaru još nije potvrđena. Draft nije javni release; do objave koristi gotov ISO sa Drive-a.
+R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Puna instalacija na fizičkom računaru još nije potvrđena. Draft nije javni release. R5.1 release arhiva se priprema; njena rekonstrukcija iz čistog checkout-a još nije potvrđena. Do objave koristi gotov R5.1 ISO sa Drive-a.
 
 ## Kako izgleda
 
@@ -84,7 +84,7 @@ R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukc
 
 [BIOS GRUB](screenshots/grub-bios.png) · [Legacy boot](screenshots/boot-legacy.png) · [Jezik, tastatura i vremenska zona](screenshots/grub-jezik.png)
 
-Desktop je snimljen u QEMU-u iz lokalnog R5 ISO-a koji odgovara verziji postavljenoj na Drive. Prethodni snimci UEFI/BIOS menija su razvojni pregledi iste teme.
+Desktop je snimljen u QEMU-u iz prethodnog R5 ISO-a. R5.1 zadržava isti izgled i boot menije. Prethodni snimci UEFI/BIOS menija su razvojni pregledi iste teme.
 
 [**Pogledaj snimak podizanja R5 od BIOS menija do desktopa (MP4, 40 s)**](assets/diyaudio-linux-r5-boot.mp4)
 
@@ -104,4 +104,4 @@ Boot menus and installer: Serbian (Latin script). Desktop and applications: Engl
 
 [Official project website (Serbian)](https://linux.diyaudio.rs/).
 
-[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5 ISO is available on Drive. The R5 snapshot release is currently a draft. Reconstruction from a clean checkout and the downloaded archives, including BIOS and UEFI QEMU Live boot tests, succeeded on 22 December 2026. A full physical installation is not yet confirmed. The boot video and desktop screenshot were captured from the R5 ISO in QEMU.
+[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5.1 ISO is available on Drive. It fixes MX Live USB Maker; BIOS and UEFI Live boot, a full virtual USB write with checksum verification, and boot from the resulting virtual USB passed in QEMU. Physical R5.1 testing and full physical installation are not yet confirmed. The earlier R5 snapshot remains a draft; its clean-checkout reconstruction passed on 22 December 2026. R5.1 release assets are being prepared and have not yet been reconstructed from a clean checkout. The boot video and desktop screenshot show the earlier R5 ISO in QEMU.
