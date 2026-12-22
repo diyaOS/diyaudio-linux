@@ -49,7 +49,7 @@ Za probu u QEMU:
 ./test_qemu.sh uefi
 ```
 
-Prvi snapshot novog repozitorijuma još je u pripremi. Ovaj postupak postaje dostupan kada se objavi odgovarajući release sa manifestom. Ako ne želiš da kompajliraš i pakuješ sistem, koristi gotov ISO sa stalnog Drive linka iznad.
+Prvi snapshot novog repozitorijuma još je u pripremi. Ovaj postupak postaje dostupan kada se objavi odgovarajući release sa manifestom. Ako ne želiš sam da praviš ISO, koristi gotov ISO sa stalnog Drive linka iznad.
 
 ## Kako izgleda
 
