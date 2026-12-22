@@ -15,7 +15,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## Status
 
-Ovo je obnovljena razvojna infrastruktura. Još nema objavljenog, validiranog snapshot release-a niti potvrde da je novi postupak napravio bootabilan R5 ISO. R5 snimci prikazuju razvojne probe.
+R5 gotov ISO od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Autor je potvrdio dve fizičke probe, dok detaljna matrica hardvera ostaje otvorena. Snapshot i boot predložak za tag `r5-inter` preneti su u draft. Provera obnavljanja rootfs-a i izgradnje ISO-a iz čistog checkout-a je sledeći korak. Draft nije javno izdanje.
 
 ## Kako se koristi nakon objavljivanja release-a
 
@@ -30,7 +30,7 @@ cd diyaudio-linux
 ./test_qemu.sh uefi
 ```
 
-`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
+`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Posle objavljivanja R5 može se izabrati i eksplicitno komandom `./setup_root.sh r5-inter`. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
 
 `build.sh` proverava uparenost kernela i Live predloška, pakuje rootfs u SquashFS i preuzima postojeću BIOS/UEFI strukturu iz boot predloška. Izlaz je `output/diya.iso`, uz SHA256 i MD5. Ne menja instalirani sistem niti boot predložak.
 
