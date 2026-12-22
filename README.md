@@ -8,11 +8,20 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/"><strong>Zvanični sajt</strong></a> · <a href="https://linux.diyaudio.rs/instalacija/">Instalacija</a> · <a href="https://linux.diyaudio.rs/preuzimanje/">Preuzimanje</a></p>
 
-Distribucija nastala iz prakse i diskusija na forumu diyaudio.rs. Zasnovana je na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce grafičkim okruženjem i Liquorix kernelom.
+Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Bio je dobar polazni sistem, ali meni nije bio potreban muzički studio. Trebao mi je računar koji svira preko mog DAC-a, pušta filmove i na kom mogu normalno da radim. Posle dovoljno reinstalacija i ponavljanja istih podešavanja napravio sam svoj ISO. O projektu se na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) diskutuje od februara 2023.
 
-Cilj je brz i stabilan sistem za kvalitetnu reprodukciju zvuka i slike, prilagođen kućnim računarima, Intel NUC i sličnim mini PC uređajima. Posebna pažnja posvećena je USB DAC uređajima, HDMI reprodukciji, čitljivosti ekrana i odzivu sistema.
+diyaudio.rs Linux je zasnovan na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce okruženjem i Liquorix kernelom. Ne pravim novi Linux od nule. Posao je u prilagođavanju celog sistema reprodukciji: od kernela, USB-a, mreže i servisa do ALSA-e, PipeWire-a i izgleda desktopa. Referentni računar je Dell OptiPlex Micro sa Amanero Combo384 USB interfejsom. Ciljna oprema su i Intel NUC, drugi mini PC računari i standardni x86_64 računari.
 
-GRUB i instalater su na srpskom (latinica), dok su desktop i aplikacije na engleskom.
+### Šta je već podešeno
+
+- APlayer i renderer 2.18, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
+- VLC za filmove i HDMI, uz podešavanja prikaza i titlova.
+- Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Boot meniji i instalater su na srpskom, latinicom; desktop i aplikacije na engleskom.
+- Conky i Flameshot olakšavaju prijavu problema na forumu. Sistem se može probati sa USB-a pre instalacije.
+
+Podešavanja proveravam kroz konkretne probe. Manja latencija raspoređivanja procesa nije isto što i manji jitter takta DAC-a, a ono što radi na mom računaru mora posebno da se proveri na drugom hardveru. Zato čuvam verzije sistema i postupak izrade ISO-a, umesto da svaki put ponavljam istu listu komandi. AI agente koristim za poređenje konfiguracija, pripremu izmena i ponovljive testove; odluke o sistemu i probe slušanja ostaju moje.
+
+Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https://linux.diyaudio.rs/sistem/) · [zvuk i slika](https://linux.diyaudio.rs/zvuk/) · [hardver](https://linux.diyaudio.rs/hardver/) · [razvoj i AI](https://linux.diyaudio.rs/razvoj/).
 
 **Autor: Mikorist**
 
