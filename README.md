@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Linux za muziku, filmove i svakodnevnu upotrebu.</strong></p>
 
+<p align="center"><a href="https://linux.diyaudio.rs/"><strong>Zvanični sajt</strong></a> · <a href="https://linux.diyaudio.rs/instalacija/">Instalacija</a> · <a href="https://linux.diyaudio.rs/preuzimanje/">Preuzimanje</a></p>
+
 Distribucija nastala iz prakse i diskusija na forumu diyaudio.rs. Zasnovana je na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce grafičkim okruženjem i Liquorix kernelom.
 
 Cilj je brz i stabilan sistem za kvalitetnu reprodukciju zvuka i slike, prilagođen kućnim računarima, Intel NUC i sličnim mini PC uređajima. Posebna pažnja posvećena je USB DAC uređajima, HDMI reprodukciji, čitljivosti ekrana i odzivu sistema.
@@ -69,7 +71,7 @@ R5 snapshot i boot predložak su pripremljeni i preneti u draft release `r5-inte
 
 [BIOS GRUB](screenshots/grub-bios.png) · [Legacy boot](screenshots/boot-legacy.png) · [Jezik, tastatura i vremenska zona](screenshots/grub-jezik.png)
 
-Desktop je snimljen u QEMU-u iz tačnog R5 ISO-a sa Drive-a. Prethodni snimci UEFI/BIOS menija su razvojni pregledi iste teme.
+Desktop je snimljen u QEMU-u iz lokalnog R5 ISO-a koji odgovara verziji postavljenoj na Drive. Prethodni snimci UEFI/BIOS menija su razvojni pregledi iste teme.
 
 [**Pogledaj snimak podizanja R5 od BIOS menija do desktopa (MP4, 40 s)**](assets/diyaudio-linux-r5-boot.mp4)
 
@@ -86,5 +88,7 @@ Snimak je ubrzan sa 102 s na 40 s. Nije merenje brzine fizičkog računara.
 A Debian-based desktop and live Linux distribution developed for the diyaudio.rs community, focused on music and video playback, responsiveness and usability. Built on Debian, MX Linux and antiX Live, with Xfce and the Liquorix kernel.
 
 Boot menus and installer: Serbian (Latin script). Desktop and applications: English.
+
+[Official project website (Serbian)](https://linux.diyaudio.rs/).
 
 [Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5 ISO is available on Drive. The R5 snapshot release is currently a draft; clean-checkout reconstruction is pending. The boot video and desktop screenshot were captured from the R5 ISO in QEMU.

@@ -4,6 +4,8 @@ Postupak vraćen prema nekadašnjem projektu, opisanom u [Mikoristovom blogu](ht
 
 ## Gotov ISO
 
+[Zvanični sajt](https://linux.diyaudio.rs/) sadrži [uputstvo za instalaciju](https://linux.diyaudio.rs/instalacija/) i [preuzimanje](https://linux.diyaudio.rs/preuzimanje/).
+
 Ako ne želiš samostalno da praviš ISO, [preuzmi diya.iso sa stalnog Google Drive linka](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link). Autor zamenjuje verziju postojećeg fajla; link i naziv ostaju isti. Uporedi MD5 i SHA256 sa vrednostima objavljenim za tu konkretnu verziju.
 
 ```bash

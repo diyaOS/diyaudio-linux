@@ -53,7 +53,8 @@ sudo tar --extract --zstd --file "downloads/$tag/diya-root-mx25.tar.zst" \
     --directory "$stage/root-mx25" --numeric-owner --same-owner --same-permissions \
     --acls --xattrs --xattrs-include='*'
 [[ -d "$stage/root-mx25/etc" && -d "$stage/root-mx25/usr" && -d "$stage/root-mx25/boot" ]] || die "Unexpected snapshot layout; preserved in $stage."
-mv -nT -- "$stage/root-mx25" root-mx25
+# tar restored root ownership; the move must preserve it and cannot be done as the ordinary user.
+sudo mv -nT -- "$stage/root-mx25" root-mx25
 [[ ! -e "$stage/root-mx25" ]] || die "Target appeared during restore; staged content preserved."
 rmdir -- "$stage"
 printf '%s\n' "$tag" > .release-tag
