@@ -77,6 +77,7 @@ Snimak je ubrzan sa 102 s na 40 s. Nije merenje brzine fizičkog računara.
 
 ## Projekat
 
+- [Zvanični sajt distribucije](https://linux.diyaudio.rs/)
 - [Tema distribucije na diyaudio.rs forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)
 - [Kako je nastao ovaj Linux](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 
