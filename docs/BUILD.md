@@ -17,7 +17,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## Status
 
-R5 gotov ISO od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Autor je potvrdio dve fizičke probe, dok detaljna matrica hardvera ostaje otvorena. Snapshot i boot predložak za tag `r5-inter` preneti su u draft. Provera obnavljanja rootfs-a i izgradnje ISO-a iz čistog checkout-a je sledeći korak. Draft nije javno izdanje.
+R5 gotov ISO od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Autor je potvrdio dve fizičke probe pokretanja i rada, dok kompletna instalacija na fizičkom računaru i detaljna matrica hardvera ostaju otvorene. Snapshot i boot predložak za tag `r5-inter` preneti su u draft. Obnavljanje rootfs-a, izgradnja ISO-a iz čistog checkout-a i QEMU Live probe BIOS/UEFI prošle su 22.12.2026. Draft nije javno izdanje.
 
 ## Kako se koristi nakon objavljivanja release-a
 

@@ -8,9 +8,11 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/"><strong>Zvanični sajt</strong></a> · <a href="https://linux.diyaudio.rs/instalacija/">Instalacija</a> · <a href="https://linux.diyaudio.rs/preuzimanje/">Preuzimanje</a></p>
 
-Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Bio je dobar polazni sistem, ali meni nije bio potreban muzički studio. Trebao mi je računar koji svira preko mog DAC-a, pušta filmove i na kom mogu normalno da radim. Posle dovoljno reinstalacija i ponavljanja istih podešavanja napravio sam svoj ISO. O projektu se na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) diskutuje od februara 2023.
+Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Odličan početak, samo što meni nije bio potreban muzički studio. Ploču je neko već snimio. Trebao mi je računar koji svira preko DAC-a, pušta filmove i na kom mogu normalno da radim. Nisam pravio novu distribuciju zato što je svetu nedostajao još jedan Linux, nego zato što mi je dosadilo da posle svake instalacije ponavljam isti posao. Na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) o projektu pričamo od februara 2023.
 
 diyaudio.rs Linux je zasnovan na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce okruženjem i Liquorix kernelom. Ne pravim novi Linux od nule. Posao je u prilagođavanju celog sistema reprodukciji: od kernela, USB-a, mreže i servisa do ALSA-e, PipeWire-a i izgleda desktopa. Referentni računar je Dell OptiPlex Micro sa Amanero Combo384 USB interfejsom. Ciljna oprema su i Intel NUC, drugi mini PC računari i standardni x86_64 računari.
+
+Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a posle instalacije moram ponovo da podešavam sve ono zbog čega sam pravio sistem, nisam dobio ništa naročito. Minimalan po sadržaju ne mora da znači nedovršen.
 
 ### Šta je već podešeno
 
@@ -19,7 +21,7 @@ diyaudio.rs Linux je zasnovan na Debianu, MX Linuxu i antiX Live sistemu, sa Xfc
 - Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Boot meniji i instalater su na srpskom, latinicom; desktop i aplikacije na engleskom.
 - Conky i Flameshot olakšavaju prijavu problema na forumu. Sistem se može probati sa USB-a pre instalacije.
 
-Podešavanja proveravam kroz konkretne probe. Manja latencija raspoređivanja procesa nije isto što i manji jitter takta DAC-a, a ono što radi na mom računaru mora posebno da se proveri na drugom hardveru. Zato čuvam verzije sistema i postupak izrade ISO-a, umesto da svaki put ponavljam istu listu komandi. AI agente koristim za poređenje konfiguracija, pripremu izmena i ponovljive testove; odluke o sistemu i probe slušanja ostaju moje.
+Konfiguracioni fajl može da izgleda impresivno, a da mi računar i dalje radi isto. Ili gore. Zato menjam jednu stvar, poredim rezultate i po potrebi je vraćam. Manja latencija raspoređivanja procesa nije isto što i manji jitter takta DAC-a. Ono što radi kod mene mora da se proveri i na drugom hardveru. AI agente koristim da uporede konfiguracije, pripreme izmene i ponove testove; odluke o sistemu i probe slušanja ostaju moje.
 
 Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https://linux.diyaudio.rs/sistem/) · [zvuk i slika](https://linux.diyaudio.rs/zvuk/) · [hardver](https://linux.diyaudio.rs/hardver/) · [razvoj i AI](https://linux.diyaudio.rs/razvoj/).
 
@@ -41,7 +43,7 @@ Stalni link i naziv ISO-a ne menjaju se; autor ručno rotira verzije.
 | MD5 | `908b9373a029b18ebd6c9e4ad7ededdb` |
 | SHA256 | `0e1d3e76270e5539b26c8083eae1778d88ffa618622d6e5f98855b9549f48f94` |
 
-Autor je postavio ovaj ISO na Drive i potvrdio dve probe na stvarnom hardveru. SHA256 je izračunat iz lokalnog mastera; Drive nije ponovo preuzet radi nezavisne provere.
+Autor je postavio ovaj ISO na Drive i potvrdio dve probe pokretanja i rada na stvarnom hardveru. Puna instalacija još nije potvrđena. SHA256 je izračunat iz lokalnog mastera; Drive nije ponovo preuzet radi nezavisne provere.
 
 ```bash
 md5sum diya.iso
@@ -51,6 +53,8 @@ sha256sum diya.iso
 ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
 
 **2. Napravi ISO sam**
+
+Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
 Na Debian/MX Linux sistemu, prvo instaliraj potrebne alate prema [uputstvu za build](docs/BUILD.md), zatim:
 
@@ -70,7 +74,7 @@ Za probu u QEMU:
 ./test_qemu.sh uefi
 ```
 
-R5 snapshot i boot predložak su pripremljeni i preneti u draft release `r5-inter`. Provera rekonstrukcije iz svežeg checkout-a još nije završena; javni build sa poslednjeg release-a biće dostupan tek kada se izdanje i odgovarajući manifest objave. Do tada koristi gotov ISO sa Drive-a.
+R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Puna instalacija na fizičkom računaru još nije potvrđena. Draft nije javni release; do objave koristi gotov ISO sa Drive-a.
 
 ## Kako izgleda
 
@@ -100,4 +104,4 @@ Boot menus and installer: Serbian (Latin script). Desktop and applications: Engl
 
 [Official project website (Serbian)](https://linux.diyaudio.rs/).
 
-[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5 ISO is available on Drive. The R5 snapshot release is currently a draft; clean-checkout reconstruction is pending. The boot video and desktop screenshot were captured from the R5 ISO in QEMU.
+[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5 ISO is available on Drive. The R5 snapshot release is currently a draft. Reconstruction from a clean checkout and the downloaded archives, including BIOS and UEFI QEMU Live boot tests, succeeded on 22 December 2026. A full physical installation is not yet confirmed. The boot video and desktop screenshot were captured from the R5 ISO in QEMU.
