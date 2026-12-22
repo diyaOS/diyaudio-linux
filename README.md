@@ -14,6 +14,43 @@ GRUB i instalater su na srpskom (latinica), dok su desktop i aplikacije na engle
 
 **Autor: Mikorist**
 
+## Preuzimanje
+
+**1. Gotov ISO (najjednostavnije)**
+
+[Preuzmi diya.iso sa Google Drive-a](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link)
+
+Ovo je stalni link do ISO-a. Autor na istom mestu ručno menja verzije, pa naziv fajla i link ostaju isti. Svaka nova verzija ima sopstveni MD5 i SHA256. Posle preuzimanja uporedi kontrolne sume sa onima objavljenim za odgovarajuće izdanje.
+
+```bash
+md5sum diya.iso
+sha256sum diya.iso
+```
+
+ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk.
+
+**2. Napravi ISO sam**
+
+Na Debian/MX Linux sistemu, prvo instaliraj potrebne alate prema [uputstvu za build](docs/BUILD.md), zatim:
+
+```bash
+git clone https://github.com/diyaOS/diyaudio-linux.git
+cd diyaudio-linux
+./setup_root.sh
+./build.sh
+```
+
+`setup_root.sh` automatski pronalazi poslednji objavljeni stabilni [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases), preuzima rootfs arhivu i boot predložak, proverava SHA256 i raspakuje ih. `build.sh` pravi `output/diya.iso`, uz MD5 i SHA256.
+
+Za probu u QEMU:
+
+```bash
+./test_qemu.sh bios
+./test_qemu.sh uefi
+```
+
+Prvi snapshot novog repozitorijuma još je u pripremi. Ovaj postupak postaje dostupan kada se objavi odgovarajući release sa manifestom. Ako ne želiš da kompajliraš i pakuješ sistem, koristi gotov ISO sa stalnog Drive linka iznad.
+
 ## Kako izgleda
 
 ![Xfce desktop sa maskotom](screenshots/desktop-maskota-site.webp)
@@ -29,16 +66,10 @@ Ovo su stvarni snimci iz razvojne QEMU probe R5, a ne prikaz finalno objavljenog
 - [diyaudio.rs forum](https://www.diyaudio.rs/)
 - [Kako je nastao ovaj Linux](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 
-Javna ISO izdanja i snapshot release biće dodavani nakon validacije.
-
-## Izgradnja ISO-a
-
-Obnovljen je postupak sa prethodnog repozitorijuma: poslednji Release, SHA256 provera, raspakivanje rootfs-a, SquashFS i bootabilni ISO. [Dokumentacija za build](docs/BUILD.md) opisuje tačan postupak. Skripte su prisutne, ali prvi javni snapshot još nije objavljen.
-
 ## English
 
 A Debian-based desktop and live Linux distribution developed for the diyaudio.rs community, focused on music and video playback, responsiveness and usability. Built on Debian, MX Linux and antiX Live, with Xfce and the Liquorix kernel.
 
 Boot menus and installer: Serbian (Latin script). Desktop and applications: English.
 
-The screenshots show an R5 development preview in QEMU, not a final release. See [build documentation](docs/BUILD.md) for the restored build workflow and release prerequisites.
+[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The first rebuilt snapshot release is still being prepared. The screenshots show an R5 development preview in QEMU, not a final release.
