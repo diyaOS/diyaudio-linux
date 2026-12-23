@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](README.en.md)
+
 <p align="center">
   <img src="assets/mascota.webp" width="220" alt="diyaudio.rs Linux">
 </p>
@@ -41,6 +43,8 @@ Od 6.286 buđenja xHCI niti pod teretom, 6.234 su čekala najviše 5 µs. Preost
 
 [Bit-perfect bez audiofilske magle](docs/BIT-PERFECT.md) · [Interaktivni grafikon](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) · [Zbirni podaci u CSV-u](docs/merenja-2026-12-23.csv)
 
+[Kako je nastao moj DAC i zašto sam ga izabrao](docs/DAC.md) · [Poruke sa oba foruma](https://linux.diyaudio.rs/dac/#forum) · [Radovi po autorima](https://linux.diyaudio.rs/dac/#literatura)
+
 Zadržavamo Liquorix. Propust koji bi tražio poseban kernel nismo uspeli da ponovimo. Dalje sređujemo konkretne bagove i smanjujemo ISO gde to možemo bez gubitka funkcija i podrške za hardver. AI mi pomaže u analizi, probama i dokumentovanju. Šta ostaje u sistemu odlučujem ja.
 
 Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https://linux.diyaudio.rs/sistem/) · [zvuk i slika](https://linux.diyaudio.rs/zvuk/) · [hardver](https://linux.diyaudio.rs/hardver/) · [razvoj i AI](https://linux.diyaudio.rs/razvoj/).
@@ -73,6 +77,8 @@ sha256sum diya.iso
 ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi MX Live USB Maker, Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
 
 **2. Napravi ISO sam**
+
+Za ovu putanju potrebni su objavljeni release i manifest. R5.1 je još u draftu. Za gotov ISO koristi gornji link.
 
 Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
@@ -115,13 +121,8 @@ Snimak je ubrzan sa 102 s na 40 s. Nije merenje brzine fizičkog računara.
 - [Zvanični sajt distribucije](https://linux.diyaudio.rs/)
 - [Tema distribucije na diyaudio.rs forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)
 - [Kako je nastao ovaj Linux](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
+- [Kernel](docs/KERNEL.md) · [Manifesti](manifests/README.md) · [Snimci](screenshots/README.md) · [Pravila projekta](AGENTS.md)
 
 ## English
 
-A Debian-based desktop and live Linux distribution developed for the diyaudio.rs community, focused on music and video playback, responsiveness and usability. Built on Debian, MX Linux and antiX Live, with Xfce and the Liquorix kernel.
-
-Boot menus and installer: Serbian (Latin script). Desktop and applications: English.
-
-[Official project website (Serbian)](https://linux.diyaudio.rs/).
-
-[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5.1 ISO is available on Drive. It fixes MX Live USB Maker; BIOS and UEFI Live boot, a full virtual USB write with checksum verification, and boot from the resulting virtual USB passed in QEMU. R5.1 is now installed on the reference Dell PC, where physical PCM/USB audio measurements were conducted on 23 December 2026. This is not a general hardware compatibility claim. In the loaded run 6,234 of 6,286 matched xHCI thread wake-ups waited at most 5 µs for CPU time (maximum 23 µs). End-to-end audio latency, sample integrity and DAC clock jitter require separate tests. See the [measurement report](docs/BIT-PERFECT.md), [interactive chart](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) and [histograms](docs/merenja-2026-12-23.csv). The kernel is retained; future maintenance focuses on bug fixes and safe size reductions without sacrificing functionality. The earlier R5 snapshot remains a draft; its clean-checkout reconstruction passed on 22 December 2026. The R5.1 snapshot, boot template and SHA256 manifest have been uploaded to a separate draft release; GitHub asset digests match the local files. Clean-checkout reconstruction of R5.1 is still pending. The boot video and desktop screenshot show the earlier R5 ISO in QEMU.
+[Full English README](README.en.md) · [Website](https://linux.diyaudio.rs/en/) · [Installation](https://linux.diyaudio.rs/en/installation/) · [Download](https://linux.diyaudio.rs/en/download/)

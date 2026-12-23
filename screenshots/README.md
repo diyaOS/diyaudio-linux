@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](README.en.md)
+
 # R5: snimci iz QEMU-a
 
 Stvarni QEMU snimci iz vizuelne probe 22.12.2026.

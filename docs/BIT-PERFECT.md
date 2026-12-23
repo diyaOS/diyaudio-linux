@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](BIT-PERFECT.en.md)
+
 # Bit-perfect bez audiofilske magle
 
 Mikorist, diyaudio.rs Linux | 23. decembar 2026.
@@ -9,6 +11,8 @@ Pustim FLAC. Na DAC-u piše 44,1 kHz. Smanjim malo ton u plejeru. I dalje piše 
 Da je ostalo 44,1 kHz.
 
 Ako je plejer smanjio nivo množenjem PCM uzoraka, njihove vrednosti su se promenile. DAC sasvim uredno prikazuje frekvenciju uzorkovanja. Sve vreme sam od njega očekivao da mi odgovori na pitanje koje mu nisam ni postavio.
+
+[Pavouk AD1865N-K, sastavljanje i literatura](DAC.md) · [Predlog sledeće probe](https://linux.diyaudio.rs/dac/#protokol)
 
 ## Šta je bit-perfect?
 
@@ -52,7 +56,7 @@ Računar unapred pripremi čitave blokove. USB kontroler ima posla i dok nit če
 
 ```mermaid
 flowchart TD
- A["Muzički fajl ili stream"] --> B["Plejer daje PCM uzorci"]
+ A["Muzički fajl ili stream"] --> B["Plejer daje PCM uzorke"]
  B --> C["Direktan ALSA hw: izlaz"]
  B --> D["PipeWire po potrebi miksuje ili menja format"]
  D --> E["ALSA drajver"]
@@ -89,7 +93,7 @@ U aktivnom toku ALSA period je iznosio 512 frejmova (10,667 ms), kapacitet bafer
 
 ### Koliko kasni probna nit
 
-Poseban program sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzoraka po jezgru, ukupno 120.000 po glavnoj probi) merila je razliku između planiranog i stvarnog buđenja test niti. Ovde merimo buđenje probne niti. Do stvarnog USB zahteva dolazimo u sledećoj tabeli. P99 je prikazan kao raspon po jezgrima. Maksimum i prekoračenja su iz cele probe.
+Poseban program sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzoraka po jezgru, ukupno 120.000 po glavnoj probi) merio je razliku između planiranog i stvarnog buđenja test niti. Ovde merimo buđenje probne niti. Do stvarnog USB zahteva dolazimo u sledećoj tabeli. P99 je prikazan kao raspon po jezgrima. Maksimum i prekoračenja su iz cele probe.
 
 | Uslov | P99 po jezgrima (µs) | Max (µs) | Preko 100 µs | Preko 1 ms |
 |---|---:|---:|---:|---:|

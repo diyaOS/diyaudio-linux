@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](README.en.md)
+
 # Release manifesti
 
 Manifest dobija naziv `TAG.sha256` i sadrži SHA256 za tačno:

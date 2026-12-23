@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](KERNEL.en.md)
+
 # Kernel i Live initrd
 
 Distribucija koristi poslednji kompatibilni Liquorix kernel. U rootfs-u je predviđen jedan kernel sa pripadajućim modulima. Live `antiX/vmlinuz` i `antiX/initrd.gz` moraju poticati iz iste proverene generacije kao rootfs.

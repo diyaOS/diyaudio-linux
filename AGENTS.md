@@ -1,3 +1,5 @@
+**SRP · Srpski**  |  [ENG · English](AGENTS.en.md)
+
 # Pravila za rad na diyaudio.rs Linux
 
 Autor: Mikorist. Distribucija je namenjena muzici i video reprodukciji, uz svakodnevno upotrebljiv desktop.
