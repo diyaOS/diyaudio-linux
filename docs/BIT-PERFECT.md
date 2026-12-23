@@ -2,27 +2,59 @@
 
 Mikorist, diyaudio.rs Linux | 23. decembar 2026.
 
-Linux koristim od 2003. godine, a na forumu diyaudio.rs o ovoj distribuciji pričamo od 22. februara 2023. Počelo je od AV Linuxa na MX osnovi, pa od sopstvenih podešavanja. Mene nije zanimalo da pravim studio za snimanje muzike. Ploču je neko već snimio. Trebao mi je računar koji pušta muziku preko DAC-a, film preko televizora i na kome mogu normalno da radim.
+Pustim FLAC. Na DAC-u piše 44,1 kHz. Smanjim malo ton u plejeru. I dalje piše 44,1 kHz.
 
-U međuvremenu je nastao kompletan sistem zasnovan na Debianu 13, MX Linuxu 25.2, antiX Live sistemu, Xfce-u i Liquorix kernelu. Ima instalater, grafičko okruženje, browser, mrežne servise, plejere i podršku za različit hardver. Ne treba ga svesti na jedan plejer i jednu ploču samo da bismo u tabeli imali manju brojku.
+Šta sam proverio pogledom na displej?
+
+Da je ostalo 44,1 kHz.
+
+Ako je plejer smanjio nivo množenjem PCM uzoraka, njihove vrednosti su se promenile. DAC sasvim uredno prikazuje frekvenciju uzorkovanja. Sve vreme sam od njega očekivao da mi odgovori na pitanje koje mu nisam ni postavio.
 
 ## Šta je bit-perfect?
 
-U digitalnom PCM snimku muzika je niz numeričkih vrednosti. Kada plejer dekodira FLAC, na primer, dobija uzorke koji odgovaraju originalnom PCM zapisu. Bit-perfect reprodukcija znači da su, do tačno određene tačke u digitalnom lancu, sačuvane iste vrednosti uzoraka, redosled i kanali, uz odgovarajuću frekvenciju uzorkovanja. Drugačije pakovanje bitova u širi format može sačuvati istu vrednost; ne treba porediti zaglavlja različitih formata fajlova kao da su zvuk.
+Kad dekodiram FLAC, dobijem niz brojeva za levi i desni kanal. Ako hoću da tvrdim da je reprodukcija bit-perfect do ulaza u DAC, treba da proverim da li su tamo stigle iste vrednosti, istim redosledom, u odgovarajućim kanalima i pri istoj frekvenciji uzorkovanja. Poredim dekodirani PCM sa primljenim PCM-om. Uzorak može da bude spakovan u širu reč i da zadrži istu vrednost.
 
-Zamislite da ste sa jednog diska na drugi kopirali digitalnu fotografiju. Ako ste kopirali identičan fajl, njegova oštrina nije porasla. Slično je sa nizom digitalnih audio uzoraka. Računar koji sačuva podatke nije ih time poboljšao, već je uradio posao.
+To može da se proveri poređenjem uzoraka ili namenskim bit-testom koji prijemnik ume da prepozna. RME u uputstvu za ADI-2 DAC opisuje jedan takav postupak [1]. To važi za ispitanu putanju, format i podešavanja.
 
-Ako je u snimku 44,1 kHz, na displeju DAC-a piše 44,1 kHz, a softver je u međuvremenu promenio glasnoću ili primenio ekvilajzer, frekvencija može ostati ista dok se vrednosti uzoraka promene. Sama oznaka frekvencije, direktan ALSA izlaz ili 0 dB nisu dokaz bit-perfect reprodukcije. Za to postoji zaseban test podataka: poređenje primljenih uzoraka sa referencom ili namenski prepoznatljiv bit-test na prijemniku, kao što ga dokumentuje RME [1].
+**Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 merili smo kako računar stiže da isporuči podatke dok svira muzika. Za potvrdu bit-perfect reprodukcije na prijemniku nedostaje nam zaseban test uzoraka.**
 
-To nije argument protiv DSP-a. Neko želi korekciju prostorije, neko digitalnu kontrolu glasnoće, neko upsampling. Ako je obrada namerna, njen rezultat može da bude poželjan. Naša osnovna filozofija je da korisniku ne menjamo digitalni zapis bez razloga, ne da mu zabranimo obradu koju sam želi.
+Hoćete da uključite ekvilajzer, korigujete sobu ili smanjite ton iz fotelje? Naravno. Jedino bih voleo da znam gde je u lancu to urađeno. Kad oborim nivo na analognom pretpojačalu, digitalni uzorci su odavno prošli kroz DAC.
+
+## Koliko je 5 µs?
+
+Pet mikrosekundi je **0,005 milisekundi**, odnosno 0,000005 sekundi. U jednu sekundu stane 200.000 takvih intervala.
+
+Sedite dva metra od zvučnika. Zvuku do vas treba oko 5,8 milisekundi. Ako se pomerite oko **1,7 milimetara** prema zvučniku, direktan zvuk stići će otprilike tih pet mikrosekundi ranije. Računam sa 343 m/s u vazduhu na 20 °C [16]. Svetlost u vakuumu za isto vreme pređe skoro kilometar i po [17].
+
+Otkud baš pet?
+
+Dok je na Dellu svirala muzika, a u pozadini su radili i grafika, disk i mrežni test, pratili smo nit koja obrađuje prekide USB kontrolera (xHCI). Kernel je zabeležio kada je spremna za rad i kada je dobila procesor. Između ta dva zapisa izmerili smo čekanje.
+
+**U 6.234 od ukupno 6.286 uparenih buđenja nit je čekala najviše 5 µs.** U preostala 52 slučaja čekala je duže. Najduže 23 µs. Kad ta vremena poređamo od najmanjeg do najvećeg, na mestu 6.224 stoji 5 µs. To je ovde P99, odnosno 99. percentil. Medijana je bila 1 µs.
+
+Sad bih mogao da napišem da moj Linux ima latenciju od pet mikrosekundi. Podatak bih uzeo iz sopstvene tabele i opet bih vas slagao.
+
+| Šta tačno traje | Vreme |
+|---|---:|
+| Čekanje xHCI niti pod teretom, P99 | 5 µs |
+| Razmak dva uzastopna uzorka istog kanala na 44,1 kHz | 22,68 µs |
+| Isti razmak na 48 kHz, koliko smo koristili | 20,83 µs |
+| Isti razmak na 192 kHz, samo za poređenje | 5,21 µs |
+| Jedan mikrookvir High Speed USB-a [8] | 125 µs |
+| ALSA period od 512 frejmova na 48 kHz | 10,67 ms |
+| PipeWire blok od 1.024 frejma na 48 kHz | 21,33 ms |
+
+Trajanje jednog intervala u sekundama dobijate kad jedinicu podelite brojem uzoraka u sekundi. Na 48 kHz pet mikrosekundi zauzima otprilike četvrtinu tog vremena. Na 192 kHz skoro celo. Znači li to da će mi na 192 kHz ispasti uzorak?
+
+Računar unapred pripremi čitave blokove. USB kontroler ima posla i dok nit čeka procesor. Zato se iz ova dva broja ne može izračunati koliko je uzoraka izgubljeno, koliko zvuk kasni od plejera do zvučnika ili koliko koleba takt DAC-a. Udaljenost od zvučnika služi samo da steknemo osećaj za vreme.
 
 ## Kako muzika stiže do DAC-a
 
 ```mermaid
 flowchart TD
- A["Muzički fajl ili stream"] --> B["Plejer: dekodirani PCM uzorci"]
+ A["Muzički fajl ili stream"] --> B["Plejer daje PCM uzorci"]
  B --> C["Direktan ALSA hw: izlaz"]
- B --> D["PipeWire: miksovanje / konverzija ako je potrebna"]
+ B --> D["PipeWire po potrebi miksuje ili menja format"]
  D --> E["ALSA drajver"]
  C --> E
  E --> F["Baferi i USB audio zahtevi (URB)"]
@@ -37,33 +69,27 @@ Dve putanje su namerno dostupne. Album Player (APlayer i renderer 2.18) može da
 
 USB DAC nije zvučnik koji operativni sistem uključuje i isključuje za svaki pojedinačni uzorak. Kod asinhronog USB audio uređaja brzina uzorkovanja prati takt koji nije vezan za USB SOF takt [4]. Host predaje blokove podataka, a uz povratnu informaciju prilagođava njihovu isporuku. U konkretnom uređaju baferi i konverzioni takt razdvajaju isporuku od konverzije.
 
-Otuda tri odvojena pitanja:
-
-1. **Integritet podataka:** da li je prijemnik dobio iste uzorke? To je bit-perfect.
-2. **Vremenska pouzdanost:** da li operativni sistem stiže da obradi zahteve dok drugi programi rade, bez pražnjenja bafera i grešaka?
-3. **Analogni rezultat:** kakav je signal posle DAC-a, uključujući šum, izobličenje i fizički jitter konverzionog takta?
-
-Odgovor na jedno pitanje nije automatski odgovor na druga dva.
+Ako muzika prekine čim počnem da kopiram fajlove, prvo bih pogledao bafer, greške i vreme koje su niti provele čekajući procesor. Ako sumnjam da je plejer nešto preračunao, proveriću uzorke. Za tvrdnju o šumu ili izobličenju na izlazu DAC-a moraću da se preselim na drugu stranu tog uređaja, sa odgovarajućim instrumentom. Tamo se ispituje i uticaj kolebanja takta konverzije na analogni signal [13].
 
 ## Windows, macOS ili Linux?
 
-Nijedan operativni sistem nema sopstveni muzički karakter. Windows preko WASAPI-ja može da otvori podržani izlaz u ekskluzivnom režimu [5], macOS ima Core Audio, a Linux ALSA direktne putanje. Svuda postoje i zajednički audio režimi u kojima se podaci mogu obrađivati. Ispravna konfiguracija zavisi od konkretne aplikacije, drajvera, formata i uređaja.
+Windows, macOS i Linux mogu da isporuče iste uzorke. Windows ima, između ostalog, ekskluzivni režim WASAPI-ja [5], macOS Core Audio, Linux direktan pristup ALSA uređaju. U praksi me prvo zanima šta su uradili plejer, mikser i drajver. Ako isti DAC dobije iste uzorke bez prekida i pod istim uslovima konverzije, otkud bih iz imena operativnog sistema znao koji bolje svira?
 
-Ako do istog DAC-a stižu isti uzorci, bez prekida, uz isto konverziono vreme i iste ostale uslove, naziv operativnog sistema ne daje sam po sebi razlog za drugačiji analogni signal. To nije tvrdnja da ne mogu postojati konkretne razlike zbog DSP-a, drajvera, napajanja, električnog šuma, izolacije ili implementacije uređaja. Za takvu tvrdnju treba ustanoviti uzrok i izmeriti odgovarajuću veličinu.
+Linux koristim od 2003. Dobar deo odgovora je navika. A kad me zanima zašto je nešto zastalo, mogu da otvorim izvorni kod drajvera, da snimim događaje u kernelu i pokažem drugome kako sam došao do rezultata. Otud Linux. U samoj distribuciji ima i programa zatvorenog koda.
 
-Ljudi biraju Windows, macOS ili Linux i zbog navike, dostupnih programa, izgleda, praktičnosti i ličnog ukusa. Mi biramo Linux i zato što volimo otvoren kod i mogućnost da pregledamo implementaciju, ponovimo merenje i objavimo metod. To ne znači da je svaki program u našem ISO-u otvorenog koda. Niti znači da neko drugi mora da promeni operativni sistem da bi slušao muziku.
+Za slušanje bih rekao da mi se dopada kako ovaj računar radi sa mojim DAC-om. To sam mogao da napišem i pre merenja.
 
 ## Šta smo merili
 
-23.12.2026. na fizički instaliranom R5.1 sistemu, uz lokalne korekcije za sledeću reviziju, merili smo postojeći Liquorix 7.3.9-5-liquorix-amd64 bez rekompajliranja i bez promene audio parametara tokom merenja. Referenca je Dell OptiPlex 3050 Micro, Intel Core i5-7500T (4 jezgra), 16 GB RAM, Intel HD 630, NVMe i Amanero Combo384 (asinhroni USB Audio).
+Na Dellu je 23. decembra 2026. bio instaliran R5.1 sa lokalnim ispravkama za sledeću reviziju. Merili smo postojeći Liquorix 7.3.9-5-liquorix-amd64 bez rekompajliranja i bez promene audio parametara tokom merenja. Referenca je Dell OptiPlex 3050 Micro, Intel Core i5-7500T (4 jezgra), 16 GB RAM, Intel HD 630, NVMe i Amanero Combo384 (asinhroni USB Audio).
 
-Važno: konkretan tok bio je Chrome -> PipeWire -> ALSA -> Amanero, PCM stereo 48 kHz; Chrome F32LE, hardverski ALSA format S32_LE. Nismo testirali direktan APlayer bit-perfect put niti sve formate. Nije sniman sadržaj muzike. Rezultati fizičke probe nisu posledica QEMU emulacije.
+Muzika je išla iz Chromea kroz PipeWire i ALSA-u do Amanera. Stereo PCM na 48 kHz, Chrome F32LE, ALSA S32_LE. Snimili smo događaje u kernelu bez sadržaja muzike. Direktan APlayer izlaz, DSD i HDMI ostali su van ove probe.
 
-Parametri aktivnog toka: ALSA period 512 frames (10,667 ms), kapacitet bafera 32768 frames (682,667 ms), PipeWire quantum 1024 frames (21,333 ms). Kapacitet nije stvarna ukupna latencija: u 120 uzoraka tokom 60 sekundi prijavljeni ALSA delay bio je 2157 do 3199 frames, približno 44,94 do 66,65 ms; medijana 56,26 ms. Svih 120 uzoraka pokazalo je RUNNING, sa istim triggerom. Posmatrani PipeWire čvorovi nisu prijavili greške.
+U aktivnom toku ALSA period je iznosio 512 frejmova (10,667 ms), kapacitet bafera 32.768 frejmova (682,667 ms), a PipeWire quantum 1.024 frejma (21,333 ms). U 120 očitavanja tokom 60 sekundi prijavljeni ALSA delay kretao se od 2.157 do 3.199 frejmova, približno od 44,94 do 66,65 ms. Medijana je bila 56,26 ms. Svih 120 očitavanja pokazalo je RUNNING, sa istim vremenom pokretanja. Posmatrani PipeWire čvorovi nisu prijavili greške. Kapacitet bafera, prijavljeni ALSA delay i ukupno kašnjenje od aplikacije do analognog izlaza tri su različite veličine.
 
-### Prvo: sonda schedulera
+### Koliko kasni probna nit
 
-Sonda u userspace-u sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzoraka po jezgru, ukupno 120.000 po glavnoj probi) merila je razliku između planiranog i stvarnog buđenja test niti. To nije merenje realne USB niti niti DAC-a. Raspon P99 je raspon po jezgrima; maksimum i prekoračenja su iz cele probe.
+Poseban program sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzoraka po jezgru, ukupno 120.000 po glavnoj probi) merila je razliku između planiranog i stvarnog buđenja test niti. Ovde merimo buđenje probne niti. Do stvarnog USB zahteva dolazimo u sledećoj tabeli. P99 je prikazan kao raspon po jezgrima. Maksimum i prekoračenja su iz cele probe.
 
 | Uslov | P99 po jezgrima (µs) | Max (µs) | Preko 100 µs | Preko 1 ms |
 |---|---:|---:|---:|---:|
@@ -74,21 +100,21 @@ Sonda u userspace-u sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzorak
 | FIFO 10 uz isti teret, nice +10 na testnom teretu | 13,035 do 15,423 | 245,992 | 73 | 0 |
 | Zasebna I/O proba A, NVMe Kyber | 11,051 do 13,810 | 206,044 | 59 | 0 |
 
-P99 je pod opterećenjem izgledao bolji u odnosu na najveći bazni P99, ali broj retkih kašnjenja preko 100 µs porastao je sa 3 na 60. Oba podatka su važna. Nice +10 nije dokazao korist. I/O proba A dala je P99 čitanja 151,512 µs, max 3984,298 µs, P99 pisanja 94,678 µs i max 405,301 µs; nije izvedena uporediva proba B sa drugim schedulerom, pa nema zaključka o njegovoj superiornosti. Ova sonda nije hard-real-time dokaz granice kašnjenja. Literatura o razlici između sintetičkog testa i analize kernel događaja: [6, 7].
+P99 je pod opterećenjem izgledao bolji u odnosu na najveći bazni P99, ali broj retkih kašnjenja preko 100 µs porastao je sa 3 na 60. Oba podatka su važna. Nice +10 nije dokazao korist. U zasebnoj I/O probi A, P99 čitanja bio je 151,512 µs, maksimum 3.984,298 µs. Kod pisanja P99 je bio 94,678 µs, maksimum 405,301 µs. Nije izvedena uporediva proba B sa drugim schedulerom, pa nema zaključka o njegovoj superiornosti. Ova sonda nije hard-real-time dokaz granice kašnjenja. O ograničenjima ovakvih testova vredi pročitati [6, 7].
 
-U prvom punom 45-sekundnom kombinovanom testu: ukupni CPU max 49,62%, pojedinačno jezgro 54,08%, NVMe busy 33,18%, GPU izvan RC6 max 71,12%, render-engine prosečno 17,05%; NVMe 9,475 GB čitanja i 32 MiB pisanja, TCP loopback oko 220 Mbit/s u svakom smeru, temperatura max 63 °C. Svih 45 ALSA uzoraka RUNNING, ERR 0 pre i posle. Ruter je na običan ICMP odgovarao 44 puta, max 0,363 ms, ali nije bio fizički opterećen. Druga runda sa nice +10: CPU max 50,75%, jezgro 56,12%, disk 34,28%, GPU awake 70,12%, temperatura 65 °C, ERR 0. Prva jača runda zaustavljena je nakon 8,01 s pri GPU awake 77,9%. Nije predstavljena kao završena proba.
+U prvom punom kombinovanom testu od 45 sekundi zabeležili smo ukupni CPU max 49,62%, pojedinačno jezgro 54,08%, NVMe busy 33,18%, GPU izvan RC6 max 71,12%, render-engine prosečno 17,05%. NVMe 9,475 GB čitanja i 32 MiB pisanja, TCP loopback oko 220 Mbit/s u svakom smeru, temperatura max 63 °C. Svih 45 ALSA očitavanja RUNNING, ERR 0 pre i posle. Ruter je na običan ICMP odgovarao 44 puta, max 0,363 ms, ali nije bio fizički opterećen. U drugoj rundi sa nice +10 zabeleženi su CPU max 50,75%, jezgro 56,12%, disk 34,28%, GPU awake 70,12%, temperatura 65 °C, ERR 0. Prva jača runda zaustavljena je nakon 8,01 s pri GPU awake 77,9%. Nije predstavljena kao završena proba.
 
-### Zatim: stvarni USB audio zahtevi
+### Stvarni USB zahtevi tokom reprodukcije
 
 URB (USB Request Block) je struktura kojom drajver predaje posao USB podsistemu. Izohroni audio transferi koriste red zahteva, sa unapred pripremljenim blokovima, pa se nakon završetka bloka zahtev ponovo predaje. Linux USB dokumentacija opisuje taj mehanizam [8].
 
-Merili smo xHCI enqueue/giveback za stvarni Amanero audio OUT i feedback IN, kao i sched_wakeup/sched_switch za stvarne niti. Vreme giveback -> resubmit je interval od zabeleženog vraćanja zahteva do njegove ponovne predaje, a ne vreme USB paketa na žici ili jitter takta DAC-a. Broj pending zahteva procenjen je iz sledova događaja, nije čitan direktno iz hardverskog registra.
+Za izlaz prema Amaneru (audio OUT) i njegov povratni kanal (feedback IN) pratili smo događaje `xhci_urb_enqueue` i `xhci_urb_giveback`. Za raspoređivanje niti koristili smo `sched_wakeup` i `sched_switch`. Vreme ponovne predaje (resubmit) računamo od trenutka kad USB podsistem vrati zahtev drajveru do trenutka kad ga drajver ponovo preda. Vreme paketa na žici i jitter takta DAC-a ovde ne merimo. Broj pending zahteva procenjen je iz sledova događaja, nije čitan direktno iz hardverskog registra.
 
-Pasivna proba 29,024 s: 29/29 nepromenjenih ALSA formata, 30/30 aktivnih uzoraka oba PipeWire čvora, ERR 0. Prijavljena momentna frekvencija feedbacka bila je 48.000 Hz 21 put, 48.001 Hz 8 puta. To je indikacija drajvera, ne fizičko merenje oscilatora. Odvojeno kumulativno schedstat praćenje 20,023 s: xHCI srednje čekanje po timeslice 1,279 µs, PipeWire 1,161 µs, pipewire-pulse 1,276 µs, dve renderer niti 1,142 i 1,297 µs. To nisu percentili.
+Pasivna proba od 29,024 s dala je 29/29 nepromenjenih ALSA formata, 30/30 aktivnih uzoraka oba PipeWire čvora, ERR 0. Prijavljena momentna frekvencija feedbacka bila je 48.000 Hz 21 put, 48.001 Hz 8 puta. To je indikacija drajvera, ne fizičko merenje oscilatora. Odvojeno smo tokom 20,023 s pratili kumulativni schedstat. Za xHCI je srednje čekanje po timeslice 1,279 µs, PipeWire 1,161 µs, pipewire-pulse 1,276 µs, dve renderer niti 1,142 i 1,297 µs. To nisu percentili.
 
-Prvi 10,003 s trace imao je premali prsten: 16.589 prepisanih događaja na jednom jezgru; analizirali smo samo zajednički sačuvani prozor od 4,837296 s. Audio 1815 predaja i 1815 završetaka, feedback 1210 i 1210; p50/P99/max resubmit audio 12/33/43 µs, feedback 5/25/58 µs. Posmatrano 5 audio i 4 feedback objekta, pending 4 do 5 i 3 do 4. xHCI P99/max 7/23 µs, PipeWire 17/41 µs. Niži rezultat nije razlog da prećutimo gubitak traga.
+U prvoj probi od 10,003 s premali kružni bafer na jednom jezgru doveo je do prepisivanja 16.589 događaja. Analizirali smo samo zajednički sačuvani prozor od 4,837296 s. Audio je imao 1.815 predaja i 1.815 završetaka, feedback 1.210 i 1.210. Vremena p50/P99/max resubmit audio 12/33/43 µs, feedback 5/25/58 µs. Posmatrano 5 audio i 4 feedback objekta, pending 4 do 5 i 3 do 4. xHCI P99/max 7/23 µs, PipeWire 17/41 µs. Niži rezultat nije razlog da prećutimo gubitak traga.
 
-Ponovili smo merenje sa 4 MiB prostora po CPU-u. U konačnoj probi oba snimanja trajala su 10,003 s, bez prepisanih ili ispuštenih događaja. Analizirani zajednički intervali po CPU-ima bili su 9,997668 i 9,871891 s. Prvi pokušaj jačeg tereta zaustavljen je pri uzorkovanih 76,77% na jednom jezgru, pre loaded trace-a. Smanjen teret je zatim uspešno preklopljen sa čitavim snimanjem.
+Ponovili smo merenje sa 4 MiB prostora po jezgru. U konačnoj probi oba snimanja trajala su 10,003 s, bez prepisanih ili ispuštenih događaja. Analizirani zajednički intervali po CPU-ima bili su 9,997668 i 9,871891 s. Prvi pokušaj jačeg tereta zaustavljen je pri uzorkovanih 76,77% na jednom jezgru, pre snimanja pod teretom. Smanjen teret je zatim uspešno preklopljen sa čitavim snimanjem.
 
 | Stvarni audio transport | Bez dodatnog tereta | Pod teretom |
 |---|---:|---:|
@@ -103,61 +129,59 @@ Ponovili smo merenje sa 4 MiB prostora po CPU-u. U konačnoj probi oba snimanja 
 | xHCI p50/P99/P99,9/max čekanja (µs) | 2/6/16/35 | 1/5/21/23 |
 | PipeWire broj uparenih buđenja | 942 | 930 |
 | PipeWire p50/P99/P99,9/max čekanja (µs) | 1/18/61/61 | 1/2/5/5 |
-| Pipewire-pulse broj uparenih buđenja | 468 | 462 |
-| Pipewire-pulse p50/P99/max čekanja (µs) | 1/5/22 | 1/3/3 |
+| PipeWire-Pulse broj uparenih buđenja | 468 | 462 |
+| PipeWire-Pulse p50/P99/max čekanja (µs) | 1/5/22 | 1/3/3 |
 | Uparena čekanja preko 100 µs | 0 | 0 |
 | PipeWire ERR, oba aktivna čvora (11/11 uzoraka po čvoru) | 0 | 0 |
-| Izgubljeni trace događaji | 0 | 0 |
+| Izgubljeni događaji u tragu | 0 | 0 |
 
-Vreme čekanja mereno je između zabeleženog buđenja i prelaska na izvršavanje niti [9]. P50 je medijana; P99 je empirijski 99. percentil, nije prosek niti maksimum. Kod manje od 1000 uzoraka P99,9 slabo opisuje rep raspodele i praktično se približava maksimumu.
+Vreme čekanja mereno je između zabeleženog buđenja i prelaska na izvršavanje niti [9]. Za P99 uzet je element na poziciji 0,99 × broj merenja, zaokruženoj naviše. Kod manje od 1.000 uzoraka P99,9 slabo opisuje rep raspodele i praktično se približava maksimumu.
 
-Tokom 20,013 s kombinovanog tereta: TCP loopback 300.220.416 B u svakom smeru (oko 120 Mbit/s), stvarno NVMe O_DIRECT čitanje 2.123.694.080 B, pisanje 8.388.608 B, Intel HD 630 GLES2 2015 frejmova za 19,962 s. Ukupni CPU max 43,15%, jezgro 46,94%, disk busy 20,09%, GPU vreme van RC6 max 72,22% (nije isto što i render-engine zauzeće; ono je prosečno bilo 14,53%), fizički mrežni interfejs samo 0,18% nominalnog 1 Gbit/s, temperatura max 64 °C. Svih 20 uzoraka USB ALSA stream-a Running. Ne tvrdimo da je cela mašina bila opterećena 80%. Loopback opterećuje TCP put u hostu, ne fizičku mrežnu vezu.
+Kombinovani teret trajao je 20,013 s. TCP loopback je preneo 300.220.416 B u svakom smeru (oko 120 Mbit/s), stvarno NVMe O_DIRECT čitanje 2.123.694.080 B, pisanje 8.388.608 B, Intel HD 630 GLES2 2015 frejmova za 19,962 s. Ukupni CPU max 43,15%, jezgro 46,94%, disk busy 20,09%, GPU vreme van RC6 max 72,22% (prosečna zauzetost render-engine jedinice bila je 14,53%), fizički mrežni interfejs samo 0,18% nominalnog 1 Gbit/s, temperatura max 64 °C. Svih 20 uzoraka USB ALSA stream-a Running. Ne tvrdimo da je cela mašina bila opterećena 80%. Loopback opterećuje TCP put u hostu, ne fizičku mrežnu vezu.
 
-### Šta znači mikrosekunda?
+### Gde nas sopstvena tabela može prevariti
 
-| Vreme | U milisekundama | U sekundama |
-|---|---:|---:|
-| 2 µs | 0,002 ms | 0,000002 s |
-| 5 µs | 0,005 ms | 0,000005 s |
-| 6 µs | 0,006 ms | 0,000006 s |
-| 18 µs | 0,018 ms | 0,000018 s |
-| 55 µs | 0,055 ms | 0,000055 s |
+Ako hoću da ulepšam rezultat, pokazaću vam kako je pod opterećenjem čekanje PipeWire niti na P99 palo sa 18 na 2 µs. Ako hoću da ga pokvarim, pokazaću vam kako je kod povratne informacije iz USB uređaja P99 porastao sa 15 na 21 µs. Obe rečenice su tačne.
 
-U jednoj sekundi ima milion mikrosekundi. Pri 48 kHz jedan stereo audio frame (po jedan uzorak za svaki kanal) traje približno 20,833 µs. High-speed USB mikroframe na referentnom Amanero interfejsu ima interval 125 µs. 55 µs iz naše tabele je vreme između dva host događaja, manje od tog intervala, ali to **nije** dokaz da svaki pojedinačni USB paket ima upravo toliki rok ili da je taj rok ispunjen. Više pripremljenih zahteva i baferi rade unapred. Ne pretvarati kašnjenje host niti u broj izgubljenih audio uzoraka.
+U snimljenom intervalu procesor je u drugoj probi čak imao niži zabeleženi maksimum. Ukupno 22,19% prema 29,12% u prvoj, a na pojedinačnom jezgru 28,12% prema 30,93%. Desktop radi svoje. Dva kratka snimka nisu dovoljna za zaključak da opterećenje ubrzava ili usporava audio.
 
-Svetlost u vakuumu za 5 µs pređe oko 1,5 km, a za 55 µs oko 16,5 km. To je samo ilustracija vremenske skale, ne putanja signala u DAC-u.
+U sačuvanim događajima procenjeni red audio zahteva nijednom se nije ispraznio. Ukupne dužine zahteva su se poklopile. Na posmatranim čvorovima PipeWire-a u svim očitavanjima stajala je nula u koloni ERR. To što nismo izgubili događaje proverava način snimanja. Za pojedinačne izohrone pakete nemamo završne statuse. Sadržaj primljenih uzoraka i analogni izlaz nismo merili.
 
-### Šta rezultati dokazuju, a šta ne
+## A koliko je na drugim sistemima?
 
-U konkretnom posmatranom PCM toku nije zabeleženo pražnjenje procenjenog reda; ukupne dužine zahteva se slažu, a aktivni PipeWire čvorovi nisu prijavili XRUN ili drugu grešku u zabeleženim uzorcima. Odsustvo izgubljenih trace događaja je kontrola samog mernog postupka. Ne znači da imamo sadržaj primljenih uzoraka ili pojedinačne USB ISO packet statuse. Ovo nije bit-perfect test, nije merenje jittera ili THD+N na analognom izlazu i nije dokaz da nikada neće nastati prekid.
+To bih i ja voleo da znam. Otvorim stranu na kojoj lepo piše da je izmerena latencija. Prvo potražim između koja dva događaja je uključen i zaustavljen sat.
 
-Pored toga, opterećeni trace je imao niži trenutni CPU maksimum od baznog (22,19/28,12% ukupno/jezgro prema 29,12/30,93%). Spontane aktivnosti desktopa nisu identične. P99 feedbacka je porastao 15 na 21 µs; xHCI P99,9 16 na 21 µs. Ne tvrdimo da opterećenje ubrzava audio. Zaključak je da u završenom testu nismo reprodukovali problem koji bi zahtevao intervenciju.
+| Sistem ili projekat | Šta sam našao u javnoj dokumentaciji | Šta još treba za poređenje |
+|---|---|---|
+| AudioLinux | Test CPU latencije na Ryzen 5800X i prikaz DPC testa na Windowsu 11 [18]. | Prosek CPU testa i P99 čekanja konkretne USB niti mere različite stvari. Treba ponoviti isti test na istom računaru. |
+| Snakeoil OS | Opis rada bez monitora, izbor plejera i real-time kernel [19]. | U tom opisu nema raspodele vremena vraćanja i ponovne predaje USB zahteva tokom reprodukcije. |
+| piCorePlayer i Volumio | Dokumentacija opisuje različite namene, uređaje i načine reprodukcije [14, 15]. | Za poređenje bih tražio isti USB interfejs, PCM tok, bafer, opterećenje i definiciju događaja. Razlike u hardveru moraju se navesti. |
+| Windows | U Windows Performance Analyzer-u vidi se koliko je nit provela spremna za izvršavanje. USB drajver ima i zasebne mere kašnjenja [10, 20]. | Treba utvrditi ko obrađuje konkretan zahtev i koje granice intervala odgovaraju našem merenju. |
+| macOS | Instruments u prikazu System Trace razlikuje spremnu nit od one koja se već izvršava [11, 12]. | Potrebni su isti tip posla, uporediv put do DAC-a i isti način računanja percentila. |
 
-## Kako se poredimo sa drugim sistemima?
+U izvorima koje sam pregledao 23. decembra 2026. nisam našao drugu seriju koja pokriva isti hardver, audio put, događaje i uslove naše A/B probe. Moguće je da ju je neko uradio. Ako imate takav rezultat, [stavite ga u temu na forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Uz broj napišite šta je mereno, na čemu, koliko dugo, koliko puta i šta je računar za to vreme radio.
 
-Windows dokumentuje izohrone USB putanje i kašnjenja programiranja/završetka u milisekundama [10]. Apple Instruments prati raspoređivanje i ponašanje audio engine-a [11, 12]. Linux ftrace i OSADL-ova dugoročna RT merenja [7, 9] imaju različite tehnike i uslove. Postoje odlična istraživanja schedulera, a postoje i naučne studije slušne detekcije fizičkog vremenskog jittera [13]. Nećemo uzeti broj iz jednog takvog rada i staviti ga u našu tabelu samo zato što je izražen u mikrosekundama.
+Isto tražim i od sebe. Ako sutra prekrstim kernel u High-End, šta se time promenilo na izlazu mog DAC-a?
 
-Nismo našli javnu seriju merenja sa dovoljno istom metodom, hardverom, konkretnom USB/PCM putanjom i teretom koja bi opravdala rangiranje Windowsa, macOS-a, drugih audio Linuxa i našeg sistema. To ne znači da drugi sistemi imaju lošije rezultate.
+## Zašto ostaje Liquorix
 
-Pritom, namenski sistemi imaju druge prioritete. piCorePlayer na primer radi isključivo na Raspberry Pi-u, iz RAM-a, kao prvenstveno mrežni muzički plejer, sa vrlo malim operativnim sistemom [14]. Volumio nudi namenjene reprodukcijske slike za Raspberry Pi i x86 [15]. Takav appliance može biti odličan izbor. Nije korektno sve takve sisteme zvati firmware-om u strogom smislu: mnogi su Linux operativni sistemi, samo sa užim opsegom funkcija i hardvera. Manje procesa i usko definisan hardver mogu olakšati optimizaciju, ali veličina slike sama ne dokazuje bolju latenciju ili zvuk.
+Uporedili smo USB i sound direktorijume u izvornim stablima 7.3.9 i v7.3.9-lqx5. U pregledanim direktorijumima sadržaj se poklopio. Razlike koje su nas zanimale odnose se pre svega na raspoređivanje niti i konfiguraciju. To poređenje samo za sebe ne potvrđuje poreklo svakog bajta kompajliranog kernela.
 
-Naš zadatak je da računar ostane računar: muzika, film, desktop, različiti drajveri, servisi, mreža i normalna instalacija. Ne postavljamo ni tvrdnju da smo brži od svakog specijalizovanog uređaja, ni da je takav uređaj nepotreban.
+PDS pojedine FIFO prioritete grupiše u isti red. Imali smo razlog da pogledamo da li se niti međusobno zadržavaju. U ovim probama nismo uspeli da izazovemo prekid koji bismo tako objasnili. Za prelazak na PREEMPT_RT trebalo bi ponovo proveriti i grafiku i HDMI. A ako jednom čujem klik pri pauziranju DSD-a, prvo ću probati da ga ponovim. Ovom PCM probom to pitanje ostaje otvoreno.
 
-## Zašto ne menjamo kernel?
+**Ostaju Liquorix 7.3.9-5 i proverena audio podešavanja.** Istraživanje zasebnog kernela ovde završavamo. Ako se pojavi ponovljiv problem, imaćemo od čega da krenemo. Javna verzija u trenutku merenja je R5.1. R5.2 je radna revizija.
 
-Analiza postojećeg Liquorixa i javnih audio zakrpa, zajedno sa fizičkim merenjima, nije pokazala reprodukovan problem koji bi sada opravdao sopstveni kernel. U lokalnom auditu stabla 7.3.9 i v7.3.9-lqx5 pokazala su identične relevantne USB i sound direktorijume; Liquorix razlike od interesa su pre svega u scheduleru i konfiguraciji. PDS grupiše neke FIFO prioritete u iste redove, što je hipoteza o mogućem kontencionom problemu, ne dokaz da je nastao. PREEMPT_RT bi zahtevao posebnu proveru kompatibilnosti grafičkih drajvera i HDMI-ja. Izmena DSD tišine ima smisla samo ako postoji odgovarajući ponovljiv problem pri pauzi; ne dokazuje bolji kontinuirani zvuk. Izvorni audit je u projektnoj dokumentaciji, ne samostalan dokaz reproduktivnog builda binarnog kernela.
+Redovne nadogradnje proveravamo na dva do tri meseca. Slede ispravke konkretnih grešaka i smanjenje ISO-a gde ima smisla. Uštedu merimo na konačnoj slici uz isti SquashFS XZ, blok i rečnik od 1 MiB i x86 BCJ. Proveravamo i Live i instalirani sistem. Posle svega, na tom istom računaru treba i film da se pogleda.
 
-Mogli bismo još nedeljama da menjamo scheduler, bafer, IRQ prioritete i kompajliramo kernele. Ali bez problema koji možemo da reprodukujemo i koristi koju možemo da izmerimo, čemu to služi?
+## Kako proveriti račun
 
-Zadržavamo Liquorix i proverena podešavanja. Plan zasebnog High-End kernela stavljen je na čekanje. Redovno održavanje ostaje na dva do tri meseca, po postojećim pravilima APT-a, uz proveru kompatibilnih nadogradnji i konkretnih bagova. R5.2 je korektivna revizija, ne nova audio arhitektura. U trenutku merenja potvrđena javna baza je R5.1; ne prikazujemo još nevalidirani R5.2 kao objavljenu sliku.
+[Zbirne raspodele u CSV formatu](merenja-2026-12-23.csv) sadrže broj opažanja za svaku celobrojnu mikrosekundu od 0 do 61. Rezolucija zapisa je 1 µs. Nula znači da obe vremenske oznake padaju u istu zabeleženu mikrosekundu. Brojevi u kolonama su učestalosti. Oznaka A je proba bez dodatnog tereta, B sa teretom.
 
-Dalji rad je pre svega ispravljanje anomalija u postojećem okruženju i povremeno smanjenje veličine ISO-a, ako možemo da sačuvamo sve što sada radi. Kešovi, privremeni ostaci i dokazivi duplikati se proveravaju u izdvojenoj radnoj kopiji. Ne uklanjamo aplikacije, servise, firmware, drajvere ili boot opcije radi brojke. Zadržavamo proverenu kompresiju (SquashFS XZ, blok i rečnik 1 MiB, x86 BCJ). Uštedu merimo na finalnoj slici, a ne samo na raspakovanom fajl sistemu. Očuvanje funkcionalnosti proveravamo Live i instalacionim probama.
+Za kolone audio i feedback upareni su vraćanje i naredna predaja istog USB zahteva na istom endpointu. Za xhci, pipewire i pulse upareni su prvo zabeleženo buđenje niti i sledeći prelazak na njeno izvršavanje. Svaki par se broji jednom. Za proveru primera saberite prvih šest redova u koloni B_xhci, od 0 do 5 µs. Dobićete 6.234. Zbir cele kolone je 6.286. P99 je prvi red u kome zbir od početka dostigne 99% ukupnog broja.
 
-Cilj je da korisnik pusti muziku, a ne da provede još jedan vikend prateći ko je šta obećao u nazivu kernela.
+Tako možete proveriti percentile i maksimume iz završne A/B tabele. Zbirna raspodela ne čuva redosled događaja, identifikatore procesa i uređaja ili sadržaj reprodukcije. Iz nje se ne može ponovo rekonstruisati red USB zahteva. Sirovi sistemski tragovi ostali su lokalno.
 
-**Bit-perfect kao princip, otvoren kod i otvorena merenja kao metoda. Bez audiofilske magle, uključujući našu sopstvenu.**
-
-## Izvori i dostupnost merenja
+## Izvori i dalje čitanje
 
 [1] [RME ADI-2 DAC User's Guide, Bit Test (31.15)](https://rme-audio.de/downloads/adi2dac_e.pdf#page=65), praktičan test očuvanja podataka.
 
@@ -189,6 +213,18 @@ Cilj je da korisnik pusti muziku, a ne da provede još jedan vikend prateći ko 
 
 [15] [Volumio OS](https://volumio.com/get-started/), primer namenski pripremljene reprodukcijske slike.
 
-Projektni izvori: [istorijat i distribucija](https://linux.diyaudio.rs/), [tema na forumu od 2023.](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/), [Mikoristov autorski blog](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/), [GitHub](https://github.com/diyaOS/diyaudio-linux).
+[16] [Central Michigan University, brzina zvuka u različitim sredinama](https://people.se.cmich.edu/petko1vg/updated_l37.pdf#page=14), vazduh pri 20 °C.
 
-Rezultati su prepisani iz stvarne lokalne dokumentacije experiments/kernel-r52/README.md, analysis.json u baseline i loaded granama urb-ab-20261223-071521/, ranijih logova i ASTRA-LIQUORIX-REVIEW-20261223.md. Zajedno sa tabelama naveli smo uslove, vrstu događaja, broj uzoraka i izuzetke. Sirovi tragovi i recepti su u lokalnom masteru; javno deljenje tih podataka traži prethodni pregled privatnih identifikatora. Njihova javna dostupnost nije predstavljena kao već potvrđena.
+[17] [NIST, brzina svetlosti u vakuumu](https://physics.nist.gov/cuu/Constants/Value/c.html).
+
+[18] [AudioLinux, CPU latency test](https://www.audio-linux.com/), odeljak o testu na Ryzen 5800X.
+
+[19] [Snakeoil OS, What is Snakeoil?](https://community.snakeoil-os.net/t/what-is-snakeoil/77), pregled sistema i funkcija.
+
+[20] [Microsoft, Understand Critical Path and Wait Analysis](https://learn.microsoft.com/windows-hardware/test/wpt/optimizing-performance-and-responsiveness-exercise-3), prikaz CPU Usage (Precise).
+
+O tome kako je sve počelo pisao sam u tekstu [Zašto sam napravio svoj Linux za audio](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/). U [Bolesti digititisa](https://mikorist.com/bolest-digititisa/) bavio sam se onim što sami ubacimo između snimka i zvučnika. [Audiofilija, zmijsko ulje i infrastruktura zvuka](https://mikorist.com/audiofilija-zmijsko-ulje-i-infrastruktura-zvuka/) i [Patkometrija](https://mikorist.com/patkometrija/) imaju veze i sa ovim brojevima. Čovek se lako zaljubi u spravu koju je sam napravio. Meni za to ne treba ni lemilica. Dovoljno je da sam podesio kernel.
+
+[Urgentni centar za audiofile](https://mikorist.com/urgentni-centar-za-audiofile/) je već za slučaj kad je DAC otvoren na stolu.
+
+[diyaudio.rs Linux](https://linux.diyaudio.rs/) · [Merenja i interaktivni grafikon](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) · [Tema na forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)

@@ -6,6 +6,10 @@ U prethodnom projektu `update_kernel.sh` koristio je antiX/MX alate `unpack-init
 
 Obnovljeni `update_kernel.sh` trenutno radi samo neinvazivnu proveru kernela i modula. Ne ažurira kernel niti prepisuje initrd. Prenos originalnog postupka na samostalni checkout zahteva zasebnu proveru u izdvojenom stablu, uključujući Live start, module za squashfs/overlay/ISO/loop i punu BIOS/UEFI matricu. Do tada build koristi već validirani kernel i initrd iz uparenog boot predloška.
 
-## Zaključak fizičkih merenja (23.12.2026.)
+## Šta je odlučeno posle merenja 23. decembra 2026.
 
-Zadržavamo Liquorix 7.3.9-5 i proverenu audio konfiguraciju. Namenski kernel nije dokaz boljeg zvuka i plan njegove zasebne izrade je stavljen na čekanje, dok se eventualno ne utvrdi konkretan ponovljiv problem. [Bit-perfect bez audiofilske magle: metodologija, fizička merenja i izvori](BIT-PERFECT.md) detaljno objašnjava rezultat. Dalji rad je održavanje, ispravljanje bagova i bezbedno smanjenje ISO-a bez gubitka funkcija ili promene proverenog sistema kompresije.
+Zadržavamo Liquorix 7.3.9-5 i proverena audio podešavanja. Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 tokom PCM reprodukcije nismo ustanovili ponovljiv kvar koji bi opravdao poseban kernel. Ovim je eksperiment završen.
+
+[Izveštaj sa metodom i ograničenjima](BIT-PERFECT.md) · [Raspodele pojedinačnih vremena](merenja-2026-12-23.csv) · [Šta znači 5 µs](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi)
+
+Ako dođe do prekida, uz prijavu treba navesti tačan uređaj, putanju zvuka, frekvenciju, bafer i kako se kvar ponavlja. Promenu proveravamo pod istim uslovima sa postojećim i izmenjenim podešavanjima.

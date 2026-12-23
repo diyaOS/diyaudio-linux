@@ -21,9 +21,27 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 - Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Boot meniji i instalater su na srpskom, latinicom; desktop i aplikacije na engleskom.
 - Conky i Flameshot olakšavaju prijavu problema na forumu. Sistem se može probati sa USB-a pre instalacije.
 
-**Bit-perfect bez audiofilske magle.** Cilj je očuvanje originalnih digitalnih uzoraka i pouzdana isporuka DAC-u, a ne tvrdnja da Linux bolje svira od Windowsa ili macOS-a. Na fizičkom Dellu sa Amanero Combo384 merili smo stvarne USB zahteve i čekanje audio niti, bez dodatnog tereta i pod kombinovanim teretom. Rezultati, dijagram toka, ograničenja i literatura: [Bit-perfect, otvorena merenja i zaključak o kernelu](docs/BIT-PERFECT.md).
+### Šta je čekalo pet mikrosekundi?
 
-Zadržavamo provereni Liquorix. Dalji razvoj je održavanje, ispravljanje konkretnih bagova i smanjenje ISO-a bez žrtvovanja funkcija ili hardverske podrške. AI pomaže pri analizi, testovima i dokumentovanju; odluke o sistemu i slušanje ostaju moje.
+Smanjim ton u plejeru. Na DAC-u je i dalje 44,1 kHz. Promenio sam vrednosti uzoraka, a displej sasvim tačno pokazuje isto što i pre toga. Da bih potvrdio bit-perfect, morao bih da uporedim uzorke na prijemniku. Ovog puta smo gledali na sat.
+
+Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 merili smo čekanje USB niti i ponovnu predaju USB zahteva dok je Chrome puštao muziku preko PipeWire-a. Stereo PCM, 48 kHz, Liquorix 7.3.9-5, 23. decembar 2026.
+
+| Merenje na računaru | Bez dodatnog tereta | Pod teretom |
+|---|---:|---:|
+| Ponovna predaja USB audio zahteva, P99 | 34 µs | 30 µs |
+| Najduže vreme ponovne predaje | 59 µs | 55 µs |
+| Čekanje xHCI niti, P99 | 6 µs | 5 µs |
+| Čekanje PipeWire niti, P99 | 18 µs | 2 µs |
+| Povratna informacija USB uređaja, ponovna predaja, P99 | 15 µs | 21 µs |
+| ERR na oba posmatrana čvora | 0 | 0 |
+| Izgubljeni događaji u završnom snimanju | 0 | 0 |
+
+Od 6.286 buđenja xHCI niti pod teretom, 6.234 su čekala najviše 5 µs. Preostala 52 čekala su duže, najviše 23 µs. Za pet mikrosekundi zvuk u vazduhu na 20 °C pređe oko 1,7 mm. Toliko o veličini broja. Ovde smo merili samo koliko spremna nit čeka procesor. Ukupno kašnjenje zvuka, integritet uzoraka i jitter DAC-a zahtevaju posebne provere.
+
+[Bit-perfect bez audiofilske magle](docs/BIT-PERFECT.md) · [Interaktivni grafikon](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) · [Zbirni podaci u CSV-u](docs/merenja-2026-12-23.csv)
+
+Zadržavamo Liquorix. Propust koji bi tražio poseban kernel nismo uspeli da ponovimo. Dalje sređujemo konkretne bagove i smanjujemo ISO gde to možemo bez gubitka funkcija i podrške za hardver. AI mi pomaže u analizi, probama i dokumentovanju. Šta ostaje u sistemu odlučujem ja.
 
 Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https://linux.diyaudio.rs/sistem/) · [zvuk i slika](https://linux.diyaudio.rs/zvuk/) · [hardver](https://linux.diyaudio.rs/hardver/) · [razvoj i AI](https://linux.diyaudio.rs/razvoj/).
 
@@ -76,7 +94,7 @@ Za probu u QEMU:
 ./test_qemu.sh uefi
 ```
 
-R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Puna instalacija na fizičkom računaru još nije potvrđena. Draft nije javni release. R5.1 snapshot, boot predložak i SHA256 manifest preneti su u zaseban draft `r5.1`; GitHub je potvrdio veličine i digestove. Rekonstrukcija R5.1 iz čistog checkout-a još nije potvrđena. Do objave koristi gotov R5.1 ISO sa Drive-a.
+R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Proba R5 iz tog checkout-a završena je u QEMU-u. Fizička instalacija na Dellu odnosi se na R5.1. Draft nije javni release. R5.1 snapshot, boot predložak i SHA256 manifest preneti su u zaseban draft `r5.1`; GitHub je potvrdio veličine i digestove. Rekonstrukcija R5.1 iz čistog checkout-a još nije potvrđena. Do objave koristi gotov R5.1 ISO sa Drive-a.
 
 ## Kako izgleda
 
@@ -106,4 +124,4 @@ Boot menus and installer: Serbian (Latin script). Desktop and applications: Engl
 
 [Official project website (Serbian)](https://linux.diyaudio.rs/).
 
-[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5.1 ISO is available on Drive. It fixes MX Live USB Maker; BIOS and UEFI Live boot, a full virtual USB write with checksum verification, and boot from the resulting virtual USB passed in QEMU. R5.1 is now installed on the reference Dell PC, where physical PCM/USB audio measurements were conducted on 23 December 2026. This is not a general hardware compatibility claim. See [bit-perfect philosophy and measurement report](docs/BIT-PERFECT.md). The kernel is retained; future maintenance focuses on bug fixes and safe size reductions without sacrificing functionality. The earlier R5 snapshot remains a draft; its clean-checkout reconstruction passed on 22 December 2026. The R5.1 snapshot, boot template and SHA256 manifest have been uploaded to a separate draft release; GitHub asset digests match the local files. Clean-checkout reconstruction of R5.1 is still pending. The boot video and desktop screenshot show the earlier R5 ISO in QEMU.
+[Download the prebuilt diya.iso](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link) (permanent Google Drive link), or see [build documentation](docs/BUILD.md) and use the latest published [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases). The R5.1 ISO is available on Drive. It fixes MX Live USB Maker; BIOS and UEFI Live boot, a full virtual USB write with checksum verification, and boot from the resulting virtual USB passed in QEMU. R5.1 is now installed on the reference Dell PC, where physical PCM/USB audio measurements were conducted on 23 December 2026. This is not a general hardware compatibility claim. In the loaded run 6,234 of 6,286 matched xHCI thread wake-ups waited at most 5 µs for CPU time (maximum 23 µs). End-to-end audio latency, sample integrity and DAC clock jitter require separate tests. See the [measurement report](docs/BIT-PERFECT.md), [interactive chart](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) and [histograms](docs/merenja-2026-12-23.csv). The kernel is retained; future maintenance focuses on bug fixes and safe size reductions without sacrificing functionality. The earlier R5 snapshot remains a draft; its clean-checkout reconstruction passed on 22 December 2026. The R5.1 snapshot, boot template and SHA256 manifest have been uploaded to a separate draft release; GitHub asset digests match the local files. Clean-checkout reconstruction of R5.1 is still pending. The boot video and desktop screenshot show the earlier R5 ISO in QEMU.
