@@ -43,6 +43,8 @@ Za ovo merenje koristili smo R5.1 sa lokalnim ispravkama. Na Dellu OptiPlex 3050
 
 Od 6.286 buđenja xHCI niti pod teretom, 6.234 su čekala najviše 5 µs. Preostala 52 čekala su duže, najviše 23 µs. Za pet mikrosekundi zvuk u vazduhu na 20 °C pređe oko 1,7 mm. Toliko o veličini broja. Ovde smo merili samo koliko spremna nit čeka procesor. Ukupno kašnjenje zvuka, integritet uzoraka i jitter DAC-a zahtevaju posebne provere.
 
+[Šta su izmerili na Windowsu sa Fidelizerom i foobarom, a šta na Snakeoil OS-u, AudioLinuxu i Volumiu?](docs/BIT-PERFECT.md#a-koliko-je-na-drugim-sistemima) Na našem Dellu je posle promene prioriteta najviši P99 po jezgrima pao za 17%, a broj čekanja dužih od 100 µs porastao sa 60 na 73. Isti test, dva podatka. Oba treba pogledati.
+
 [Bit-perfect bez audiofilske magle](docs/BIT-PERFECT.md) · [Interaktivni grafikon](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) · [Zbirni podaci u CSV-u](docs/merenja-2026-12-23.csv)
 
 [Kako je nastao moj DAC i zašto sam ga izabrao](docs/DAC.md) · [Poruke sa oba foruma](https://linux.diyaudio.rs/dac/#forum) · [Radovi po autorima](https://linux.diyaudio.rs/dac/#literatura)

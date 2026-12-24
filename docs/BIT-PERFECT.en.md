@@ -2,7 +2,7 @@
 
 # Bit-perfect playback without the audiophile mystique
 
-Mikorist, diyaudio.rs Linux | 23 December 2026
+Mikorist, diyaudio.rs Linux | Measured on 23 December 2026 · Comparisons updated on 24 December 2026
 
 I play a FLAC file. The DAC reads 44.1 kHz. I turn the volume down a little in the player. It still reads 44.1 kHz.
 
@@ -157,21 +157,74 @@ In the retained events, the estimated audio request queue never ran dry. Total r
 
 ## What about other systems?
 
+If foobar2000 on Windows can deliver the same samples as Linux, why have I spent all this time tinkering? I want to know what happens when I start unpacking a few gigabytes halfway through a record. So I looked at where each person measured. One timed a thread waiting for the CPU. Another read the samples at the digital input. A third recorded the DAC's analogue output.
+
+### How I got a 17% improvement by picking one row
+
+I set a test thread on the Dell to wake up every millisecond. A millisecond (ms) is 1,000 microseconds (µs). If a thread due to wake at 10,000 µs wakes at 10,023 µs, it is 23 µs late. Each main run recorded 30,000 wake-ups per core, 120,000 in all.
+
+At normal priority the thread was more than a millisecond late 36 times. With FIFO priority 10 it never crossed that threshold in these runs. **Those 36 delays belong to the test program.** We would have to check separately for interruptions in the music.
+
+Then I lowered the priority of the programs generating the load. I left the player alone. Sort the delays from shortest to longest. P99 is the value at or below which at least 99% of the observations fall. I calculated it for each core and took the highest of the four. The maximum and the count of long waits cover all four cores.
+
+| Same workload type, FIFO 10 | First run | Load at nice +10 |
+|---|---:|---:|
+| Highest per-core P99 | 18.672 µs | 15.423 µs |
+| Longest wait | 212.555 µs | 245.992 µs |
+| Waits over 100 µs | 60 | 73 |
+
+Publish the first row alone and I have a 17% improvement. I could put an AUDIOPHILE EXTREME MODE button on the desktop. I still have to explain the other two rows. On the strength of these two runs, I wouldn't call the change a success.
+
+### Fidelizer, foobar2000 and JPLAY on Windows
+
+[Fidelizer](https://fidelizer-audio.com/user-guide/) can change priorities, stop selected services and request a system timer resolution of 0.5 ms. That number describes a timer setting. [AudiophileOptimizer](https://www.highend-audiopc.com/PDF/audiophile-optimizer-setup-guide.pdf#page=13) also offers CPU, power and interrupt settings. To see what happened to the audio, we need to look at the output.
+
+[In 2015 Archimago recorded the analogue output of a TEAC UD-501](https://archimago.blogspot.com/2015/08/measurements-audiophile-sound-and.html) through an E-MU 0404 USB. On Windows 10 he ran Fidelizer 6.8 Demo in Extremist mode and adjusted foobar2000 too, including WASAPI event mode and a 50 ms buffer. The process count fell from **59 to 51** and the thread count from **893 to 705**. At 24 bits and 96 kHz he found no significant change in frequency response, noise or intermodulation distortion plus noise. The J-Test spectra were practically identical too.
+
+He also used about 30 seconds of music. Align two recordings of the analogue output and subtract one from the other. The less signal left, the greater the null depth in decibels (dB). He measured about **80 dB** with lossless sources and about **65 dB** with a 320 kb/s MP3 control. The method picked up the change of source. That 15 dB difference tells us nothing about how loud either player was.
+
+In the same report, JPLAY 6.2 Trial at 24 bits and 48 kHz performed worse with ULTRAstream and Kernel Streaming than with Classic and ASIO. For files of this kind played through foobar2000, the [JPLAY manual](https://jplay.eu/manual/) specifies **Force 24** under Bitstream. The article does not show a repeat with that setting. I'd limit the finding to the combination tested at the time.
+
+### What came out of foobar2000 and what came out of the DAC?
+
+[BitPerfect for Mac](https://bitperfectsound.blogspot.com/p/what-is-bitperfect.html) is a player that takes over playback while you choose music in iTunes. When I describe a signal path as bit-perfect, I'm claiming that the receiver got the original sample values. How would I check that?
+
+[In 2022 Jack Whitham connected an oscilloscope to a computer's S/PDIF output](https://www.jwhitham.org/2022/05/spdif.html). He captured part of a known pattern from a test WAV, decoded it and compared it with the original. It matched with foobar2000 and its WASAPI plug-in on Windows, and with aplay and mplayer on Linux. It didn't match with the version of Audacity he tried, even though that used WASAPI too. That's why I want more than a driver name.
+
+[In 2017 Archimago connected three computers to the same TEAC UD-501 USB DAC](https://archimago.blogspot.com/2017/01/measurements-raspberry-pi-3-as-usb.html). This time the measurement point was the analogue output.
+
+| Computer | System and player |
+|---|---|
+| Microsoft Surface Pro 3 | Windows, foobar2000 |
+| Raspberry Pi 3 | Linux, piCorePlayer [14] |
+| ODROID-C2 | Linux, Volumio [15] |
+
+At 16 bits and 44.1 kHz, 24 bits and 96 kHz, and 24 bits and 192 kHz he found no significant differences in that setup. Our Dell and Amanero were outside the scope of that comparison.
+
+### Snakeoil OS, AudioLinux and a mix-up over microseconds
+
+Someone on the [Snakeoil OS forum](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) was worried about a reading of 2,000 when TinyMPD showed only 10. The first figure was in nanoseconds, the second in microseconds. In the same units the two readings were **2 µs and 10 µs**.
+
+In 2022 [forum member snoopy8](https://community.snakeoil-os.net/t/latency-from-cyclic-test-in-nuc/1044/13) ran cyclictest on an Intel NUC 8i5BEH while MPD was playing music. He used a custom 5.10.41-rt42 kernel, BIOS tweaks, CPUset and priority 90. For the standard Snakeoil OS features see [19]. I've converted the nanoseconds in his output to microseconds and kept the original thread numbers.
+
+| Thread | Period | Mean | Maximum |
+|---|---:|---:|---:|
+| 0 | 10 ms | 2.258 µs | 5.748 µs |
+| 1 | 10.5 ms | 2.343 µs | 5.747 µs |
+| 2 | 11 ms | 2.426 µs | 6.335 µs |
+| 3 | 11.5 ms | 2.774 µs | 5.383 µs |
+
+On our Dell the test thread woke up at most 142.253 µs late during music playback, with a 1 ms period and FIFO priority 10. The **5 µs** on our chart is the P99 wait of the actual USB thread. Putting 5 next to 6.335 would compare one thread's percentile with another thread's maximum on different machines doing different jobs.
+
+AudioLinux [18] shows [cyclictest on a Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) at priority 98 with a 100 µs period. The visible rows show maxima from 3 to 7 µs. The [Windows 11 screenshot on the same machine](https://www.audio-linux.com/images/latency.jpg) shows 2,151 µs in DPC Latency Checker. A DPC is work a driver can defer after an interrupt. The tool estimates delays in that processing on Windows. Dividing these numbers won't tell us how much faster either system is.
+
 Two published ETRAN means differ by 59 µs. In our baseline run that same number was the maximum audio resubmission time. [Compare the setups and the results.](https://linux.diyaudio.rs/en/dac/#nis)
 
-I'd like to know too. When I open a page reporting a latency figure, the first thing I look for is what started and stopped the clock.
+### What I would repeat on the same machine
 
-| System or project | What I found in the public documentation | What else a comparison needs |
-|---|---|---|
-| AudioLinux | CPU latency test on a Ryzen 5800X and a DPC test display for Windows 11 [18]. | A CPU test average and the P99 wait of a specific USB thread describe different things. We'd need the same test on the same computer. |
-| Snakeoil OS | Headless operation, a choice of players and a real-time kernel [19]. | That overview gives no distribution of USB request return-to-resubmission times during playback. |
-| piCorePlayer and Volumio | Their documentation covers use cases, devices and playback options [14, 15]. | I'd want the same USB interface, PCM stream, buffer, workload and event definitions. Any hardware differences need to be disclosed. |
-| Windows | Windows Performance Analyzer shows time spent ready to run. The USB driver has separate latency metrics [10, 20]. | We need to identify what handles the request and which interval boundaries correspond to our measurement. |
-| macOS | System Trace in Instruments distinguishes a runnable thread from one already running [11, 12]. | We need the same type of work, a comparable path to the DAC and the same method for computing percentiles. |
+I'd keep the Dell, USB port, Amanero, PCM recording, sample rate, buffer and background work the same. I'd run each test several times for equal periods. In Windows Performance Analyzer [10, 20] and Instruments System Trace on macOS [11, 12], I'd look for the moment the corresponding thread became ready and the moment it got the CPU. I'd check separately whether I could match the same USB request return and resubmission events.
 
-In the sources I reviewed on 23 December 2026 I couldn't find another series matching the hardware, audio path, events and conditions of our A/B test. Somebody may well have done it. If you have such a result, [post it in the forum thread](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Along with the number, say what you measured, on which machine, for how long, how many times and what the computer was doing at the time.
-
-I hold myself to the same standard. If I rename my kernel High-End tomorrow, what changes at the output of my DAC?
+To check sample integrity I'd need to read the PCM at the receiver. For an analogue comparison I'd record the same DAC at the same level. If you have a comparable measurement, [post it in the forum thread](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Please include the workload, duration and the two events that started and stopped the clock.
 
 ## Why we're keeping Liquorix
 

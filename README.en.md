@@ -43,6 +43,8 @@ On 23 December 2026, using R5.1 with local fixes, we traced the USB thread and r
 
 Under load, 6,234 of 6,286 matched xHCI wake-ups waited at most 5 µs. The other 52 waited longer, up to 23 µs. In five microseconds sound travels about 1.7 mm through air at 20 °C. That's the scale of the number. We measured how long a runnable thread waited for CPU time. End-to-end latency, sample integrity and DAC clock jitter each require a separate test.
 
+[What did people measure with Fidelizer and foobar2000 on Windows, Snakeoil OS, AudioLinux and Volumio?](docs/BIT-PERFECT.en.md#what-about-other-systems) On our Dell, lowering the priority of the background load brought the highest per-core P99 down by 17%. The number of waits over 100 µs went up from 60 to 73. Both results came from the same pair of runs.
+
 [Full bit-perfect and timing report](docs/BIT-PERFECT.en.md) · [Interactive chart](https://linux.diyaudio.rs/en/bit-perfect/#pet-mikrosekundi) · [Histogram data (CSV)](docs/merenja-2026-12-23.csv)
 
 [How we built the DAC and why I chose it](docs/DAC.en.md) · [Posts from both forums](https://linux.diyaudio.rs/en/dac/#forum) · [Research by author](https://linux.diyaudio.rs/en/dac/#literatura)

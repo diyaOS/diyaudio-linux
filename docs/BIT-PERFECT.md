@@ -2,7 +2,7 @@
 
 # Bit-perfect bez audiofilske magle
 
-Mikorist, diyaudio.rs Linux | 23. decembar 2026.
+Mikorist, diyaudio.rs Linux | Merenja od 23. decembra 2026. · Poređenja dopunjena 24. decembra 2026.
 
 Pustim FLAC. Na DAC-u piše 44,1 kHz. Smanjim malo ton u plejeru. I dalje piše 44,1 kHz.
 
@@ -153,19 +153,74 @@ U sačuvanim događajima procenjeni red audio zahteva nijednom se nije ispraznio
 
 ## A koliko je na drugim sistemima?
 
-To bih i ja voleo da znam. Otvorim stranu na kojoj lepo piše da je izmerena latencija. Prvo potražim između koja dva događaja je uključen i zaustavljen sat.
+Ako običan foobar2000 na Windowsu može da isporuči iste uzorke kao Linux, čemu sve ovo moje čačkanje? Mene zanima šta se događa kad usred ploče počnem da raspakujem nekoliko gigabajta. Zato sam pogledao gde je ko merio. Jedan prati kad će program dobiti procesor, drugi čita uzorke na digitalnom ulazu, treći snima analogni izlaz DAC-a.
 
-| Sistem ili projekat | Šta sam našao u javnoj dokumentaciji | Šta još treba za poređenje |
-|---|---|---|
-| AudioLinux | Test CPU latencije na Ryzen 5800X i prikaz DPC testa na Windowsu 11 [18]. | Prosek CPU testa i P99 čekanja konkretne USB niti mere različite stvari. Treba ponoviti isti test na istom računaru. |
-| Snakeoil OS | Opis rada bez monitora, izbor plejera i real-time kernel [19]. | U tom opisu nema raspodele vremena vraćanja i ponovne predaje USB zahteva tokom reprodukcije. |
-| piCorePlayer i Volumio | Dokumentacija opisuje različite namene, uređaje i načine reprodukcije [14, 15]. | Za poređenje bih tražio isti USB interfejs, PCM tok, bafer, opterećenje i definiciju događaja. Razlike u hardveru moraju se navesti. |
-| Windows | U Windows Performance Analyzer-u vidi se koliko je nit provela spremna za izvršavanje. USB drajver ima i zasebne mere kašnjenja [10, 20]. | Treba utvrditi ko obrađuje konkretan zahtev i koje granice intervala odgovaraju našem merenju. |
-| macOS | Instruments u prikazu System Trace razlikuje spremnu nit od one koja se već izvršava [11, 12]. | Potrebni su isti tip posla, uporediv put do DAC-a i isti način računanja percentila. |
+### Kako sam mogao da dobijem 17% jednim potezom
 
-U izvorima koje sam pregledao 23. decembra 2026. nisam našao drugu seriju koja pokriva isti hardver, audio put, događaje i uslove naše A/B probe. Moguće je da ju je neko uradio. Ako imate takav rezultat, [stavite ga u temu na forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Uz broj napišite šta je mereno, na čemu, koliko dugo, koliko puta i šta je računar za to vreme radio.
+Na Dellu sam zadao probnoj niti da se budi svake milisekunde. Jedna milisekunda (ms) traje 1.000 mikrosekundi (µs). Ako je trebalo da se probudi 10.000 µs od početka probe, a probudila se posle 10.023 µs, zakasnila je 23 µs. U svakoj glavnoj probi imali smo 30.000 buđenja po jezgru, ukupno 120.000.
 
-Isto tražim i od sebe. Ako sutra prekrstim kernel u High-End, šta se time promenilo na izlazu mog DAC-a?
+Sa običnim prioritetom 36 puta je zakasnila više od cele milisekunde. Sa FIFO prioritetom 10 u tim probama nijednom. **Tih 36 kašnjenja pripada probnom programu.** Prekide muzike bismo morali posebno da utvrdimo.
+
+Onda sam spustio prioritet samo programima kojima sam opteretio računar. Plejer nisam dirao. P99 je granica do koje stigne bar 99% poređanih rezultata. Računao sam je za svako jezgro i ovde pokazujem najveću od četiri vrednosti. Maksimum i broj prekoračenja obuhvataju sva četiri jezgra.
+
+| Isti tip opterećenja, FIFO 10 | Prva proba | Teret uz nice +10 |
+|---|---:|---:|
+| Najviši P99 po jezgrima | 18,672 µs | 15,423 µs |
+| Najduže čekanje | 212,555 µs | 245,992 µs |
+| Čekanja preko 100 µs | 60 | 73 |
+
+Ako objavim samo prvi red, već imam 17% poboljšanja i mogu da nacrtam dugme AUDIOPHILE EXTREME MODE. Još samo da smislim šta ću s druga dva reda. Dve ovakve probe su mi bile dovoljne da promenu ne proglasim uspehom.
+
+### Fidelizer, foobar2000 i JPLAY na Windowsu
+
+[Fidelizer](https://fidelizer-audio.com/user-guide/) može da promeni prioritete, ograniči rad pojedinih servisa i zatraži rezoluciju sistemskog tajmera od 0,5 ms. To je podešavanje tajmera. [AudiophileOptimizer](https://www.highend-audiopc.com/PDF/audiophile-optimizer-setup-guide.pdf#page=13) takođe nudi izmene u upravljanju procesorom, napajanjem i prekidima. Šta se posle toga dogodilo sa zvukom proverava se na izlazu.
+
+[Archimago je 2015. snimio analogni izlaz TEAC-a UD-501](https://archimago.blogspot.com/2015/08/measurements-audiophile-sound-and.html) preko E-MU 0404 USB. Na Windowsu 10 je uz Fidelizer 6.8 Demo u režimu Extremist podesio i foobar2000, uključujući WASAPI event i bafer od 50 ms. Broj procesa pao je sa **59 na 51**, broj niti sa **893 na 705**. Pri reprodukciji 24-bitnog zapisa na 96 kHz nije našao značajnu promenu frekvencijskog odziva, šuma ni intermodulacionih izobličenja sa šumom. I spektri J-Testa bili su praktično isti.
+
+Probao je i sa tridesetak sekundi muzike. Poravnao je dva snimka analognog izlaza i oduzeo jedan od drugog. Što manje ostane, veća je dubina poništavanja u decibelima (dB). Sa zapisima bez gubitaka dobijao je oko **80 dB**, sa kontrolnim MP3 fajlom od 320 kb/s oko **65 dB**. Tako vidimo da je postupak registrovao promenu izvora. To je razlika u podudarnosti snimaka, a jačinu reprodukcije ovde uopšte ne poredimo.
+
+U istom tekstu JPLAY 6.2 Trial u kombinaciji ULTRAstream i Kernel Streaming dao je lošiji rezultat na 24 bita i 48 kHz nego Classic sa ASIO izlazom. [Uputstvo za JPLAY](https://jplay.eu/manual/) za takav fajl preko foobara navodi podešavanje Bitstream na **Force 24**. Test ne prikazuje ponavljanje sa tom postavkom. Zaključak ograničavam na tada isprobanu kombinaciju.
+
+### Šta je izašlo iz foobara, a šta iz DAC-a?
+
+[BitPerfect za Mac](https://bitperfectsound.blogspot.com/p/what-is-bitperfect.html) je ime programa koji preuzima reprodukciju dok u iTunesu birate muziku. Kad za neki prenos kažem da je bit-perfect, tvrdim da su do prijemnika stigle iste vrednosti uzoraka. Kako bih to proverio?
+
+[Jack Whitham je 2022. priključio osciloskop na S/PDIF izlaz](https://www.jwhitham.org/2022/05/spdif.html), snimio deo poznatog obrasca iz testnog WAV-a, dekodirao signal i uporedio ga sa originalom. Poklopio se u plejeru foobar2000 sa WASAPI dodatkom na Windowsu i kod programa aplay i mplayer na Linuxu. Kod verzije Audacityja koju je probao nije, iako je koristio WASAPI. Eto zašto mi ime drajvera nije dovoljno.
+
+[Archimago je 2017. na isti USB DAC TEAC UD-501 povezao tri računara](https://archimago.blogspot.com/2017/01/measurements-raspberry-pi-3-as-usb.html). Ovog puta gledamo analogni izlaz.
+
+| Računar | Sistem i plejer |
+|---|---|
+| Microsoft Surface Pro 3 | Windows, foobar2000 |
+| Raspberry Pi 3 | Linux, piCorePlayer [14] |
+| ODROID-C2 | Linux, Volumio [15] |
+
+Na 16 bita i 44,1 kHz, 24 bita i 96 kHz i 24 bita i 192 kHz u toj postavci nije našao značajne razlike. Naš Dell sa Amanerom nije učestvovao u tom poređenju.
+
+### Snakeoil OS, AudioLinux i nevolje sa mikrosekundama
+
+Na [forumu Snakeoil OS-a](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) čovek prijavi da kod njega piše 2.000, a kod TinyMPD-a samo 10. Prvi rezultat je u nanosekundama, drugi u mikrosekundama. Kad se svedu na istu jedinicu, dobijete **2 µs i 10 µs**.
+
+[Član foruma snoopy8](https://community.snakeoil-os.net/t/latency-from-cyclic-test-in-nuc/1044/13) je 2022. na Intel NUC-u 8i5BEH uz MPD i muziku pokrenuo cyclictest. Koristio je sopstveni kernel 5.10.41-rt42, podešen BIOS, CPUset i prioritet 90. Ovo je njegova postavka. Osnovni opis Snakeoil OS-a je u izvoru [19]. Preračunao sam nanosekunde u mikrosekunde i zadržao njegove oznake niti.
+
+| Nit | Period | Prosek | Maksimum |
+|---|---:|---:|---:|
+| 0 | 10 ms | 2,258 µs | 5,748 µs |
+| 1 | 10,5 ms | 2,343 µs | 5,747 µs |
+| 2 | 11 ms | 2,426 µs | 6,335 µs |
+| 3 | 11,5 ms | 2,774 µs | 5,383 µs |
+
+Na našem Dellu je probna nit uz muziku, sa periodom 1 ms i FIFO prioritetom 10, najviše zakasnila 142,253 µs. Onih **5 µs** iz naslova odnosi se na P99 čekanja stvarne USB niti. Kad bih stavio 5 pored 6,335, poredio bih percentil jedne niti sa maksimumom druge, na različitim mašinama i sa različitim poslovima.
+
+AudioLinux [18] prikazuje [cyclictest na procesoru Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) sa prioritetom 98 i periodom od 100 µs. Na vidljivim redovima maksimumi su od 3 do 7 µs. [Snimak Windowsa 11 na istom računaru](https://www.audio-linux.com/images/latency.jpg) pokazuje 2.151 µs u programu DPC Latency Checker. DPC je posao koji drajver može da odloži posle prekida. Taj alat procenjuje kašnjenje takve obrade u Windowsu. Deljenjem ovih brojeva nećemo saznati koliko je puta jedan sistem brži.
+
+U jednom radu sa ETRAN-a dva proseka razlikuju se za 59 µs. Isti broj kod nas označava najdužu ponovnu predaju audio zahteva u osnovnoj probi. [Pogledajte obe postavke i rezultate.](https://linux.diyaudio.rs/dac/#nis)
+
+### Šta bih ponovio na istom računaru
+
+Za početak bih zadržao Dell, isti USB priključak, Amanero, isti PCM zapis, frekvenciju, bafer i posao u pozadini. Ponovio bih svaku probu više puta, jednako dugo. Na Windowsu bih u Windows Performance Analyzeru [10, 20], a na macOS-u u Instruments System Trace [11, 12], potražio trenutak kad je odgovarajuća nit spremna i trenutak kad je dobila procesor. Posebno bih proverio da li mogu da uparim iste događaje pri vraćanju i ponovnoj predaji USB zahteva.
+
+Za proveru sadržaja potreban mi je očitan PCM na prijemniku. Za poređenje zvuka snimio bih analogni izlaz istog DAC-a pri istom nivou. Ako već imate uporedivo merenje, [stavite ga u temu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Uz rezultat napišite šta je računar radio, koliko dugo i između koja dva događaja ste merili vreme.
 
 ## Zašto ostaje Liquorix
 
