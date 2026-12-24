@@ -6,7 +6,7 @@ R5.4 koristi `7.3.9-5-liquorix-amd64`. U rootfs-u je predviđen jedan kernel sa 
 
 U prethodnom projektu `update_kernel.sh` koristio je antiX/MX alate `unpack-initrd` i `copy-initrd-modules` za prilagođavanje Live initrd-a. Redovan Debian initramfs nije automatska zamena za Live initrd.
 
-Obnovljeni `update_kernel.sh` trenutno radi samo neinvazivnu proveru kernela i modula. Ne ažurira kernel niti prepisuje initrd. Prenos originalnog postupka na samostalni checkout zahteva zasebnu proveru u izdvojenom stablu, uključujući Live start, module za squashfs/overlay/ISO/loop i punu BIOS/UEFI matricu. Do tada build koristi već validirani kernel i initrd iz uparenog boot predloška.
+Skripta `update_kernel.sh` proverava postoji li tačno jedan fajl kernela i odgovarajući direktorijum modula. Ne učitava pojedinačne module. Ne ažurira kernel niti prepisuje initrd. Prenos originalnog postupka na samostalni checkout zahteva zasebnu proveru u izdvojenom stablu, uključujući Live start, module za squashfs/overlay/ISO/loop i punu BIOS/UEFI matricu. Do tada build koristi već validirani kernel i initrd iz uparenog boot predloška.
 
 ## Šta je odlučeno posle merenja 23. decembra 2026.
 

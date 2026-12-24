@@ -6,7 +6,7 @@ Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muz
 
 ## Prvo pokretanje
 
-Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Drugi ekran bira pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.4.md).
+Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.4.md).
 
 ## Šta već imate
 
@@ -31,7 +31,7 @@ Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazume
 2. Otvorite Programi > Mreža > Izaberi veb pregledač…
 3. Kliknite Google Chrome (instaliraj) ili Firefox ESR (instaliraj). Ako već imate odgovarajući pregledač, neće ga ponovo preuzimati.
 4. Na pitanje o instalaciji kliknite Instaliraj. Ako se zatraži administratorska lozinka, unesite je lokalno. Sačekajte završetak.
-5. Izabrani pregledač se otvara i postaje podrazumevan za web linkove i lokalne HTML fajlove. Ako se predomislite, ponovo otvorite isti izbor i kliknite Web ili neki drugi već instaliran pregledač. Za druge instalirane pregledače koristite Xfce podešavanja.
+5. Izabrani pregledač se otvara i postaje podrazumevan za veb veze i lokalne HTML fajlove. Ako se predomislite, ponovo otvorite isti izbor i kliknite Web ili neki drugi već instaliran pregledač. Za druge instalirane pregledače koristite Xfce podešavanja.
 
 Promena podrazumevanog pregledača ne briše prethodni pregledač. Web je već tu; ne morate instalirati ništa da biste ga koristili.
 
@@ -65,7 +65,7 @@ TIDAL nije deo R5.4. Dodatni plejer diyabar2026 je poseban budući projekat.
 
 ## Ručno pokretanje iz terminala
 
-U Xfce-u otvori terminal kao običan korisnik. Izaberi jednu komandu iz tabele i potvrdi instalaciju u prozoru. Ne dodaj sudo. Isti dijalog dobijaš i iz menija Programi. Ako sistem zatraži lozinku, unesi je u tom prozoru.
+U Xfce-u otvorite terminal kao običan korisnik. Izaberite jednu komandu iz tabele i potvrdite instalaciju u prozoru. Ne dodajte `sudo`. Isti dijalog se otvara i iz menija Programi. Ako sistem zatraži lozinku, unesite je u tom prozoru.
 
 | Program | Komanda |
 |---|---|
@@ -75,6 +75,6 @@ U Xfce-u otvori terminal kao običan korisnik. Izaberi jednu komandu iz tabele i
 | GIMP | `/usr/local/bin/diya-app gimp` |
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
 
-Web je već tu. U prozoru za izbor pregledača klikni na Firefox ESR ili Google Chrome i potvrdi dugmetom Instaliraj. Izabrani pregledač preuzima linkove i HTML fajlove. Ako hoćeš da vratiš Web, otvori isti prozor i izaberi Web. Za Viber koristi `viber.sh`, jer komanda `viber` služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekaj da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvori Writer, Calc ili Impress.
+Web je već tu. U prozoru za izbor pregledača kliknite na Firefox ESR ili Google Chrome i potvrdite dugmetom Instaliraj. U istom prozoru možete ponovo da izaberete Web. Za pokretanje Vibera koristite `viber.sh`. Komanda `viber` služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekajte da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvorite Writer, Calc ili Impress.
 
 [Instalacija sistema i programa](https://linux.diyaudio.rs/instalacija/#dodatni-programi) · [Pravljenje ISO-a i proba u QEMU-u](BUILD.md)

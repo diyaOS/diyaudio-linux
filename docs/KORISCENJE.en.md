@@ -57,7 +57,7 @@ If installation fails, check the connection, free space and whether another pack
 
 ## Language and maintenance
 
-The Serbian GUI uses Latin script with available Latin-language or English fallbacks. Chrome and Firefox ESR use English rather than a Cyrillic interface. qBittorrent uses Croatian where needed; Strawberry uses English. Bash and text consoles stay in US English; the terminal application's menus follow the graphical language.
+The Serbian desktop uses the Latin alphabet. When a Serbian translation is unavailable, some applications use Montenegrin, Croatian or English. Chrome and Firefox ESR use English rather than a Cyrillic interface. qBittorrent uses Croatian where needed; Strawberry uses English. Bash and text consoles stay in US English; the terminal application's menus follow the graphical language.
 
 Other Debian/MX applications can be added using the existing MX Package Installer when needed. There is no need to install everything in the repositories. Back up before major upgrades or system changes. The Installer icon remains on the installed desktop for the MX Snapshot workflow and may be removed manually. MX Snapshot does not replace a separate backup of personal files.
 

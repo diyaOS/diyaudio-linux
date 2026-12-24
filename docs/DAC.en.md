@@ -1,8 +1,8 @@
 [SRP · Srpski](DAC.md)  |  **ENG · English**
 
-# What's in that little plastic box?
+# My Pavouk AD1865, from the first build to the last screw
 
-Mikorist · 23 December 2026 · [Interactive edition](https://linux.diyaudio.rs/en/dac/)
+Mikorist · 24 December 2026 · [Interactive edition](https://linux.diyaudio.rs/en/dac/)
 
 When I plug in the USB cable, Linux says Amanero Combo384. You can keep staring at lsusb. The AD1865 will never show up.
 
@@ -20,9 +20,9 @@ In August 2022 I brought a Miro board with PCM63P-Y chips. Đole brought a Pavou
 
 [On 28 January 2024 NIXIE showed what he'd built](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment) from parts left over from experiments. [I told him I'd take it the next day](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453571&do=findComment). Over on the other forum [NIXIE62 described the build while watching the Australian Open out of the corner of his eye](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964). There are five pictures in post 7909. [Here's the follow-up](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7584118).
 
-| Part | What went into this build | What it does |
+| Part | January 2024 build | What it does |
 |---|---|---|
-| USB | [Chinese Amanero-compatible board with SiTime oscillators](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453546&do=findComment) | Receives USB audio and outputs I²S. Our Linux machine reports Combo384. The name alone cannot authenticate the board. |
+| USB | [Chinese Amanero-compatible board with SiTime oscillators](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964) | Receives USB audio and outputs I²S. Our Linux machine reports Combo384. The name alone cannot authenticate the board. |
 | Pavouk | [Board with shift registers](https://www.next.gr/circuits/audio/ad1865-based-audio-dac-with-i2s-input-and-voltage-output-c48388) | Arranges the serial data into left and right channel words and times the latch signals. |
 | Conversion | [Analog Devices AD1865N-K](https://www.analog.com/media/en/technical-documentation/obsolete-data-sheets/AD1865.pdf), stereo, 18 bits per channel | Uses the voltage outputs with the internal amplifiers. This non-oversampling (NOS) design has no digital oversampling stage on the board. |
 | Output | [Four 1 µF MKC capacitors in parallel on each channel](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453545&do=findComment), 4 µF per channel | Coupling capacitors between the chip's voltage outputs and the RCA sockets. No extra external current-to-voltage board or valve stage. |
@@ -31,7 +31,64 @@ In August 2022 I brought a Miro board with PCM63P-Y chips. Đole brought a Pavou
 
 [I listened to it on 4 February](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453726&do=findComment). [By the 6th it was playing at my place](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453847&do=findComment). [On the 11th I compared the AD1862, PCM63 and AD1865](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=454141&do=findComment). I particularly liked the little one with electronic music. [I explained my choice in September](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=461414&do=findComment). I liked this output arrangement and the way it worked with the Amanero. I could just as easily have called it a day with the PCM63. Fortunately nobody on the forum keeps count of how often we call it a day.
 
-This is the unit documented in the build thread. The Dell trace from 23 December 2026 ends at the host controller. It cannot tell us how the inside of the box is wired today or whether any parts have changed.
+The table describes the plastic unit from January 2024. Nixie took it back later that year. I listen to a second unit in a metal enclosure today. Linux identifies the USB receiver. To see what comes after it, we had to take the lid off.
+
+## How this Pavouk ended up on my desk
+
+Look at the tape holding the display in place and the reel of solder on the bench. I like that picture better than any brochure.
+
+[Nixie posted the first five photos on Hi-Files, #91, 28 January 2024](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/#comment-845743) and described the build on [diyAudio.rs, #6544](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment). A 10 VA transformer, USB receiver, AD1865N-K converter board and display fit inside a 160 × 160 × 65 mm plastic case. On 7 February [I quoted all five photos in post #127 as Mikorist](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/6/#comment-846164) and confirmed that this was the unit I had bought.
+
+[![Top view. Eight yellow capacitors on the right, USB input and RCA pair at the back.](pavouk/02-pavouk.jpg)](pavouk/02-pavouk.jpg)
+
+1. [Top view. Eight yellow capacitors on the right, USB input and RCA pair at the back.](pavouk/02-pavouk.jpg)
+2. [During assembly, with the transformer and display board at the front.](pavouk/01-sklapanje.jpg)
+3. [Rear panel. USB, RCA outputs, power switch and mains inlet.](pavouk/03-panel.jpg)
+4. [On the bench. The OLED reads PCM 384 kHz.](pavouk/04-oled.jpg)
+5. [The DAC connected and running with the lid off.](pavouk/05-proba.jpg)
+6. [On my WHAMMY headphone amplifier. The display reads PCM 44.1 kHz.](pavouk/06-whammy.jpg)
+
+[My photo from 7 July 2024, Mikorist #277](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/#comment-855006), shows the DAC on top of my WHAMMY headphone amplifier. A four-centimetre interconnect links the two. The display reads 44.1 kHz. An earlier photo on Nixie’s bench shows 384 kHz. The Dell trace from December 2026 used 48 kHz. Those are three separate occasions.
+
+Photos 1 to 5 © Nixie. Photo 6 © Mikorist. Published with permission. [Gallery and ZIP](https://linux.diyaudio.rs/en/dac/#moj-pavouk)
+
+## The metal Pavouk I listen to today
+
+In July the black plastic DAC was sitting on my WHAMMY. In September a silver one appeared in its place. Did we just swap the enclosure? [Nixie settled that question on 26 August 2024, Hi-Files #519](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857534). He took the plastic unit back and built the metal one for me. Same basic design, larger display. He mentions [a Chinese enclosure, #524](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857551).
+
+[On 3 September, #526](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858071), Nixie showed the finished unit. Leonardo machined the openings for the switch and display and made the acrylic window. [Two days later I posted my photo, #528](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858168). In [my October photo, #584](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/#comment-861528), the DAC sits between a Fosi V3 and the WHAMMY.
+
+[![Top view of the finished Pavouk](pavouk/20-metal.jpg)](pavouk/20-metal.jpg)
+
+- [Before machining the front panel](pavouk/13-metal.jpg)
+- [Inside the metal enclosure in August](pavouk/14-metal.jpg)
+- [USB, RCA outputs and mains inlet](pavouk/15-metal.jpg)
+- [Finished front panel, 3 September](pavouk/16-metal.jpg)
+- [Looking in from the front](pavouk/17-metal.jpg)
+- [Looking in from the back](pavouk/18-metal.jpg)
+- [The output board seen from the side](pavouk/19-metal.jpg)
+- [Top view of the finished Pavouk](pavouk/20-metal.jpg)
+- [On my WHAMMY, 5 September](pavouk/21-metal.jpg)
+- [Between a Fosi V3 and the WHAMMY, 31 October](pavouk/22-fosi.jpg)
+
+
+Bench photos © Nixie. Photos on the WHAMMY © Mikorist. Published with permission.
+
+We often look for older Nichicon and ELNA series on KupujemProdajem and buy parts from Mouser and HiFi Collective. The silk people mention is quite literal. In [ELNA’s SILMIC II datasheet](https://www.tech.juaneda.com/download/Elna_Silmic_II.pdf) it refers to the fibres in the separator paper. The photos do not identify the series of every capacitor in this build.
+
+### Ringing in the power supply
+
+I specifically asked Nixie to test the toroidal transformer. I can confirm the Schottky rectifier diodes and ELNA electrolytics. The 10 VA rating and Quasimodo test below are documented for the January build. The eight yellow capacitors in the photo belong to the analogue output, four per channel.
+
+When the rectifier switches, leakage inductance and stray capacitance can produce a short burst of ringing. A scope will show its frequency and how quickly it dies away. Copying 100 Ω and 100 nF from another schematic tells me very little about this transformer. [NIXIE62, #7909, 29 January 2024](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964), describes using [Mark Johnson’s Quasimodo test jig](https://www.diyaudio.com/community/threads/simple-no-math-transformer-snubber-using-quasimodo-test-jig.243100/) to select the snubbers for these particular secondaries. The jig excites the winding so you can see the response as you adjust the damping.
+
+The rectifier, filter, capacitor ESR, wiring, current return paths and grounding all matter in the finished supply. [NIXIE mentioned PSUD2 in the GM70 discussion, #120, 22 November 2023](https://www.diyaudio.rs/topic/10786-gm70/?comment=450305&do=findComment). That is an example of modelling a supply. For this DAC I have his account of the bench test, but no simulation file, final component values or before-and-after scope captures of the secondaries.
+
+The shape of the core is only one part of a power supply. I want to know whether the hum comes from the box or the speakers. Then I want to see how the chassis is earthed where the design calls for it, where the shield is connected and where the charging currents return. The original enclosure was plastic. For that build Nixie describes both the earthed screen between the windings and the magnetic shield around the transformer.
+
+An [EMI/RFI filter](https://www.mouser.com/pdfDocs/schaffner-engineers-guide-designing-emi-filters1-13-17.pdf) addresses conducted interference. A [DC blocker](https://sound-au.com/articles/xfmr-dc.htm) may help if an offset on the mains is driving the core towards saturation. Those are design options. I have no record of either being fitted here.
+
+Cable resistance, contacts and routing can all be checked. Before blaming the last metre of cable I want to know what happens inside the box. A scope reading needs a stated test point and a reference. [Tektronix explains why the protective earth must stay connected](https://www.tek.com/en/documents/application-note/three-facets-floating-measurement-solutions).
 
 ## Linux says 32 bits. The chip takes 18.
 
@@ -55,6 +112,54 @@ If 96 kHz actually reached the converter, a 20 kHz tone gets 4.8 samples per cyc
 
 That's a prediction from [Figure 14 of MT-013](https://www.analog.com/media/cn/training-seminars/tutorials/mt-013.pdf). To test it we'd need to know the instrument bandwidth and capture fast enough. A 96 kHz ADC only covers frequencies up to 48 kHz. Resolving 76 kHz requires wider bandwidth and suitable anti-alias filtering. Neither the shape of a trace nor a file name tells us the THD+N of this unit.
 
+### Six scope captures. Check the scales first.
+
+[NIXIE62, #4750, 9 August 2022](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092199). The nominal signal was a 20 kHz sine at 24 bits and 96 kHz. Yellow shows the waveform, red the spectrum. Both time bases are 50 µs per division. One vertical division on the second FFT represents five times the voltage of a division on the first. Do not compare red peak heights by eye.
+
+[![Topping D10s · 2.03 V RMS · FFT 100 mV/div](pavouk/07-topping.jpg)](pavouk/07-topping.jpg)
+
+Topping D10s · 2.03 V RMS · FFT 100 mV/div
+
+[![Pavouk AD1865 · 2.20 V RMS · FFT 500 mV/div](pavouk/08-ad1865.jpg)](pavouk/08-ad1865.jpg)
+
+Pavouk AD1865 · 2.20 V RMS · FFT 500 mV/div
+
+[NIXIE62, #6818, 5 June 2023](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368936). The nominal tones and formats below come from the attachment names. The scope’s frequency counter gives its own estimate. Both the test tone and the time base change between captures.
+
+[![Pavouk AD1865 · 10 kHz, 24/96 · 50 µs/div](pavouk/09-pavouk.jpg)](pavouk/09-pavouk.jpg)
+
+Pavouk AD1865 · 10 kHz, 24/96 · 50 µs/div
+
+[![PCM63 · 20 kHz, 24/192 · 20 µs/div](pavouk/10-pcm63.jpg)](pavouk/10-pcm63.jpg)
+
+PCM63 · 20 kHz, 24/192 · 20 µs/div
+
+[NIXIE62, #4757](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092243) and [#4758](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092250), 9 August 2022. The same DDDAC1794 with a coupling capacitor and then a transformer. The scope reads 1.15 and 2.10 V RMS. The voltage difference is about 5.23 dB, calculated as 20 log₁₀(2.10/1.15). That is a good reason to match levels before listening. The figures tell us nothing about playback volume at the listening session.
+
+[![DDDAC1794 · capacitor output · 1.15 V RMS](pavouk/11-dddac.jpg)](pavouk/11-dddac.jpg)
+
+DDDAC1794 · capacitor output · 1.15 V RMS
+
+[![DDDAC1794 · Cinemag 600:600 Ω · 2.10 V RMS](pavouk/12-cinemag.jpg)](pavouk/12-cinemag.jpg)
+
+DDDAC1794 · Cinemag 600:600 Ω · 2.10 V RMS
+
+Scope captures © NIXIE62, used with permission. All six show audio outputs. None shows the secondary of the transformer in my unit.
+
+On 24 December 2026 I called the build technically perfect in the Linux thread [Mikorist, #836](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=480530&do=findComment). That was my assessment. The Dell traces describe data delivery. I did not measure noise or distortion at the RCA outputs of this unit. The scope captures from 2022 and 2023 predate both of my 2024 units.
+
+[NIXIE, #837, the same day](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=480531&do=findComment), describes how different boards and receivers sounded to him. He preferred the softer presentation he heard with the Amanero in some pairings. The 16-bit, 96 kHz limit he mentions is specific to the PCM56 board by Miro. This Pavouk uses an AD1865N-K.
+
+I joined the discussion on diyAudio.com in [#4754](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092236) and [#4756](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092239), and again the following year in [#6819](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368959). Hi-Files preserved the photographs. The thread on diyAudio.rs tells how the unit came to live here. Nixie and I can disagree about the sound and still take each other’s measurements seriously. To me that is high-end DIY. Some of us live a few streets apart, others half a world away.
+
+### What I heard
+
+In [post #6819 on diyAudio.com, 5 June 2023](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368959), I reminded Nixie that three of us had listened to the output of my motherboard and a PCM63P and could not tell them apart on that occasion. I see no reason to leave that part out.
+
+[On 7 September 2024, Hi-Files #542](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858229), I was already describing the Pavouk playing through my Linux setup. [On 18 September, #552](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/#comment-858581), I explained my choice. I had lived with the PCM63 for two years, swapped at least ten op-amps and tried the AD1862. What stayed with me about the AD1865 was the bass and the sound straight from its voltage output.
+
+I have listened to DACs costing anywhere from €400 to €5,000. This handmade one is in a class of its own for me. After all those measurements, how would I describe it? Analogue. Ask a hundred listeners and you have two hundred ears.
+
 ## The experiments in Niš
 
 [Ana Đorđević, Marko Jelenković and Marko Ličanin, IEEESTEC 2010](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). They ran a 20-second sine sweep through an electrical loop and a room, using built-in audio and an external M-Audio ProFire 610. For each setup they took the earliest of 20 responses as the reference and measured the offsets of the remaining 19. The external interface produced smaller offsets in that setup. If all 20 arrive equally late the relative offset is zero even if the system has a considerable delay.
@@ -68,7 +173,7 @@ That's a prediction from [Figure 14 of MT-013](https://www.analog.com/media/cn/t
 | INMP441, MEMS over I²S | 25.473 ms | 13.383 ms | 12.090 ms |
 | BeyerDynamic, Tascam US-1x2 over USB | 47.771 ms | 13.442 ms | 34.329 ms |
 
-Read across each row first. The mean offset fell by 12.090 ms for the MEMS microphone and 34.329 ms for the Tascam path. We calculated the differences in the last column from the published means. The caption describes latency relative to the least delayed response.
+Read across each row first. The mean offset fell by 12.090 ms for the MEMS microphone and 34.329 ms for the Tascam path. We calculated the differences in the last column from the published means. Each set of ten recordings has its own zero, the earliest response in that set. In the Tascam setup the same interface handles playback and recording (Section II B, Figure 2). Subtracting the rounded means for these two signal paths cannot isolate the delay due to USB.
 
 Now read down the GUI-off column. 13.442 ms − 13.383 ms = 0.059 ms = 59 µs. On the Dell running R5.1 only one of 3,749 USB audio resubmissions took that long. At least half took 12 µs or less and at least 99% took 34 µs or less. Under additional load the maximum was 55 µs across 3,702 resubmissions.
 
@@ -76,7 +181,7 @@ Now read down the GUI-off column. 13.442 ms − 13.383 ms = 0.059 ms = 59 µs. O
 
 [Interactive chart with the USB data and the Niš results](https://linux.diyaudio.rs/en/dac/#dva-merenja) · [PNG](https://linux.diyaudio.rs/media/59us-en.png) · [CSV](merenja-2026-12-23.csv)
 
-In Niš, 59 µs separates two means. On the Dell it was the single longest interval from a request being returned to the driver to its resubmission. To find out what came out of the DAC, we would have to measure its analogue outputs.
+In Niš, 59 µs separates two means. On the Dell it was the longest gap between the giveback and next enqueue tracepoints for the same request. To find out what came out of the DAC, we would have to measure its analogue outputs.
 
 Switching off the desktop also changed how the researchers launched the script. They switched from the desktop to SSH. On the Dell I'd start both runs from the same SSH terminal and change only whether the desktop is running. I haven't done that test yet. It'll take more than somebody else's graph to make me remove Xfce.
 
@@ -106,7 +211,7 @@ Winning on paper is easy. Take our five microseconds, find somebody else's seven
 
 | Source | What was measured | How to read it |
 |---|---|---|
-| [diyaudio.rs Linux, Dell, 48 kHz](https://linux.diyaudio.rs/en/bit-perfect/#grafikon) | Time from a matched xHCI thread wake-up until it ran. Loaded P99 was 5 µs, maximum 23 µs. | 6,234 of 6,286 events took at most 5 µs. The remaining 52 took longer. One 10.003-second loaded window. |
+| [diyaudio.rs Linux, Dell, 48 kHz](https://linux.diyaudio.rs/en/bit-perfect/#grafikon) | Time from a matched xHCI thread wake-up until it ran. Loaded P99 was 5 µs, maximum 23 µs. | 6,234 of 6,286 events took at most 5 µs. The remaining 52 took longer. The loaded capture lasted 10.003 s. The analysis covers 9.871891 s. |
 | [Same Dell, USB requests](merenja-2026-12-23.csv) | P99 audio resubmission went from 34 to 30 µs. Feedback resubmission went from 15 to 21 µs. | One got shorter, the other longer. One pair of runs doesn't show that extra load improves sound. |
 | [Cucinotta, Faggioli and Bagnoli, LAC 2011, Table 1](https://retis.santannapisa.it/~tommaso/publications/LAC-2011.pdf) | JACK without clients, 128 frames at 96 kHz. Nominal period 1,333.33 µs. Reported maxima for CFS and FIFO were 1,555 and 1,423 µs. | The authors compare driver cycle intervals under different scheduling policies. Their clock includes the wait for the next period. |
 | [Linux-Sound, Table 1](https://wiki.linuxaudio.org/wiki/jack_latency_results), [method](https://wiki.linuxaudio.org/wiki/jack_latency_tests) | Edirol UA-25, synchronous JACK, two periods of 64 frames at 48 kHz. Two entries give 7.88 and 7.87 ms. | The signal travelled out and back in. On our setup we'd need to connect the output to a characterised ADC and measure the return. |
@@ -121,9 +226,9 @@ Winning on paper is easy. Take our five microseconds, find somebody else's seven
 
 This is a proposed experiment. So far we've recorded kernel events on the physical Dell. We don't yet have our own analogue measurements of this unit.
 
-1. Controls. Keep the Dell, USB port, cable, DAC and level fixed. Use known local PCM. Run separate series at 44.1 and 48 kHz. Record the player, system version, output path, format, period size and count, gain, DSP and load. If the kernel changes, keep everything else fixed.
+1. Controls. Keep the Dell, USB port, cable, DAC and level fixed. Use known local PCM. Run separate series at 44.1 and 48 kHz. Record the player, system version, output path, format, period size and count, gain, DSP and load. I will label the kernels K1 and K2 in a future test. In the published experiment, A and B refer to different workloads on the same kernel.
 
-2. Repetition. Start with ten 60-second runs per condition in matched pairs, randomising the order within each pair. Run idle and loaded series separately, then repeat after reboot. Publish every pair, event counts, P50, P99, P99.9, maximum, xruns and trace losses. Flag and repeat invalid captures.
+2. Repetition. Start with ten pairs of 60-second runs, one run per kernel (K1 and K2) in each pair, randomising the order within each pair. Run idle and loaded series separately, then repeat after reboot. Publish every pair, event counts, P50, P99, P99.9, maximum, xruns and trace losses. Flag and repeat invalid captures.
 
 3. Bits. Send the same known sequence through direct ALSA and through PipeWire. Capture I²S after the USB interface and the words at the AD1865 inputs with their latch. Compare channels, alignment and each sample against the expected format. Use a separate sequence that changes only the lowest six bits of a 24-bit word. Report where identity ends.
 
@@ -134,6 +239,16 @@ This is a proposed experiment. So far we've recorded kernel events on the physic
 ## Who said what on the forums
 
 The number beside a username links to the post. The page link opens the surrounding discussion. The notes below summarise the originals. Usernames follow the spelling on each forum.
+
+### Hi-Files · AD1865 DAC (blast from the past)
+
+- [Nixie #91](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/#comment-845743) · 2024-01-28 · [page 4](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/). Five pictures of the first build.
+- [Mikorist #277](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/#comment-855006) · 2024-07-07 · [page 12](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/). The plastic unit on my WHAMMY.
+- [Nixie #519](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857534) · 2024-08-26 · [page 21](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/). Which unit went to whom.
+- [Nixie #526](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858071) · 2024-09-03 · [page 22](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/). The finished metal unit and Leonardo’s front panel work.
+- [Mikorist #528](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858168) · 2024-09-05 · [page 22](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/). The new unit at my place.
+- [Mikorist #542](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/#comment-858581) · 2024-09-07 · [page 23](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/). Why I liked the AD1865.
+- [Mikorist #584](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/#comment-861528) · 2024-10-31 · [page 24](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/). Fosi V3, Pavouk and WHAMMY.
 
 ### diyAudio.rs · AD1865 / AD1862 / PCM63P NOS USB DAC (blast from the past)
 
@@ -222,7 +337,7 @@ Original titles are retained, with Cyrillic titles transliterated for lookup. Th
 
 ## Sources and scope
 
-Review closed on 23 December 2026. The search started in Serbian, in both Latin and Cyrillic scripts, across ETF Belgrade, FTN Novi Sad, the Faculty of Electronic Engineering in Niš, ETRAN, IEEESTEC and INFOTEH. It then covered FER Zagreb, Hrčak, ETF Sarajevo and international sources for unresolved questions. Terms included D/A conversion, USB audio, I²S, latency, repeatability, impulse response and jitter. Priority went to work describing the setup and outcome. Teaching material, data sheets and forum posts are linked beside the claims they support.
+Sources updated on 24 December 2026. The search started in Serbian, in both Latin and Cyrillic scripts, across ETF Belgrade, FTN Novi Sad, the Faculty of Electronic Engineering in Niš, ETRAN, IEEESTEC and INFOTEH. It then covered FER Zagreb, Hrčak, ETF Sarajevo and international sources for unresolved questions. Terms included D/A conversion, USB audio, I²S, latency, repeatability, impulse response and jitter. Priority went to work describing the setup and outcome. Teaching material, data sheets and forum posts are linked beside the claims they support.
 
 This is a selection of publicly verifiable sources. The conclusions apply to the setups described. Some forum attachments require a login. The Pavouk logic is described from the available circuit account and the [I²S discussion](https://www.diyaudio.com/community/threads/i2s-to-ad1865.262991/post-4080571). The original schematic page was unavailable for checking the board revision. Source titles are translated for convenience. The links open the originals.
 

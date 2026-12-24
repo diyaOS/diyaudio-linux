@@ -95,9 +95,11 @@ The active ALSA period was 512 frames (10.667 ms), buffer capacity 32,768 frames
 
 ### How late did the test thread wake up?
 
-A separate CLOCK_MONOTONIC probe running at a target interval of 1 ms measured the difference between scheduled and actual wake-up (30,000 samples per core, 120,000 per main run). These figures concern the test thread. The next table covers real USB requests. The P99 range spans the individual cores. Maxima and exceedance counts cover the whole run.
+The probe reads `CLOCK_MONOTONIC` on return from sleep and subtracts the scheduled wake-up time. Deadlines are 1 ms apart. If the next deadline has already passed, the probe schedules a new one 1 ms ahead. Each row covers 120,000 wake-ups on four cores. The first two rows each combine three runs of 10,000 wake-ups per core. Each remaining row covers one run of 30,000 per core.
 
-| Condition | P99 across cores (µs) | Max (µs) | Over 100 µs | Over 1 ms |
+The probe in `wakeup.c` sorts the delays and uses zero-based index `floor(0.99 × n)` for P99. For 10,000 wake-ups this selects the 9,901st value. The table shows the range of P99 values across those runs and cores, the overall maximum and the sum of the exceedance counts. The summaries cannot yield a pooled P99 for all 120,000 wake-ups.
+
+| Condition | P99 range (µs) | Max (µs) | Over 100 µs | Over 1 ms |
 |---|---|---|---|---|
 | Standard probe | 18.620 to 59.162 | 2014.707 | 524 | 36 |
 | FIFO 10 | 8.838 to 27.496 | 186.626 | 3 | 0 |
@@ -114,7 +116,7 @@ In the first complete 45-second combined run, peak total CPU usage was 49.62%, p
 
 A USB Request Block (URB) is the structure a driver uses to submit work to the USB subsystem. Isochronous audio transfers use a queue of prepared blocks. Once a block completes, the request is submitted again. The Linux USB documentation describes the mechanism [8].
 
-For audio OUT to the Amanero and its feedback IN endpoint, we traced `xhci_urb_enqueue` and `xhci_urb_giveback`. For thread scheduling we used `sched_wakeup` and `sched_switch`. We measure resubmission time from the moment the USB subsystem returns a request to the driver until the driver submits it again. Packet timing on the wire and DAC clock jitter are outside this measurement. We inferred the pending request count from the sequence of events without reading a hardware register.
+For both endpoints I paired each `xhci_urb_giveback` with the next `xhci_urb_enqueue` for the same URB on that endpoint. The interval includes work in the USB stack. Neither tracepoint timestamps a packet on the wire. For thread wait times I paired `sched_wakeup` with the next `sched_switch` to that thread. The trace clock was `mono`. I inferred the number of outstanding requests from the event sequence without reading the hardware queue.
 
 In a passive 29.024-second run the ALSA format stayed unchanged in 29 of 29 observations. Both PipeWire nodes were active in all 30 readings, ERR zero. The driver reported an instantaneous feedback rate of 48,000 Hz 21 times and 48,001 Hz eight times. These readings don't measure the physical oscillator. In a separate 20.023-second cumulative schedstat observation, mean wait per timeslice was 1.279 µs for xHCI, 1.161 µs for PipeWire, 1.276 µs for pipewire-pulse and 1.142 and 1.297 µs for two renderer threads. These are averages.
 
@@ -143,7 +145,7 @@ We repeated the measurement with 4 MiB per core. Both final recordings lasted 10
 
 [Compare the two latency distributions on the same scale](https://linux.diyaudio.rs/en/bit-perfect/#sta-smo-merili).
 
-We measured the interval between a recorded wake-up and the thread being switched onto the CPU [9]. P99 is the observation at position 0.99 times the sample count, rounded up. With fewer than 1,000 samples, P99.9 says little about the tail of the distribution and approaches the maximum.
+For USB and scheduling events [9] I used the nearest-rank method. For P99, multiply the number of pairs by 0.99, round up and count from one. With fewer than 1,000 pairs, the same rule at 0.999 always selects the maximum. That explains the identical PipeWire P99.9 and maximum. Two switches to the PipeWire thread in A and one in B had no matching wake-up and were excluded.
 
 The combined load lasted 20.013 seconds. TCP loopback carried 300,220,416 bytes in each direction (about 120 Mbit/s). NVMe O_DIRECT reads totalled 2,123,694,080 bytes and writes 8,388,608 bytes. Intel HD 630 rendered 2,015 GLES2 frames in 19.962 seconds. Peak CPU use was 43.15% overall and 46.94% on a single core. Disk busy time reached 20.09%, GPU time outside RC6 peaked at 72.22% and render-engine utilisation averaged 14.53%. The physical network interface used only 0.18% of its nominal 1 Gbit/s. Peak temperature was 64 °C. All 20 USB ALSA stream readings showed Running. This was well short of an 80% load across the whole machine. Loopback exercises the host TCP stack while leaving the physical link largely idle.
 
@@ -154,6 +156,26 @@ To make the result look good, I could show you the PipeWire thread's P99 wait dr
 Within the trace window the second run actually had lower recorded CPU peaks. Overall CPU use peaked at 22.19% compared with 29.12% in the first run. Single-core peaks were 28.12% and 30.93% respectively. A desktop has a life of its own. Two short recordings aren't enough to conclude that load speeds up or slows down audio.
 
 In the retained events, the estimated audio request queue never ran dry. Total request lengths matched. Every reading of the observed PipeWire nodes showed zero in the ERR column. Zero lost trace events tells us about recording quality. We don't have final statuses for individual isochronous packets. We didn't measure received sample content or the analogue output.
+
+### Where did 47 requests go?
+
+I counted 3,749 audio request resubmissions during ordinary playback and 3,702 with extra work running. The first thing I checked was when I started the clock.
+
+Both recordings lasted 10.003 s. I counted from the first point at which all four cores had appeared in the trace through the last recorded event. In the second recording one core first appeared about 128 ms after the first core. The analysis windows differ by 125.777 ms, enough for about 47 resubmissions at 375 per second.
+
+Take just the first nine seconds of each window and the counts match at **3,375 each**. P99 is then 33 and 30 µs, compared with 34 and 30 µs over the full windows. This is a check on the choice of window using the same two recordings.
+
+[Change the time window on the chart](https://linux.diyaudio.rs/en/bit-perfect/#isti-interval)
+
+Over the full windows, 65 of 3,749 resubmissions in A (1.73%) and 30 of 3,702 in B (0.81%) took more than 30 µs. I picked 30 µs because it was the P99 in B. It has no special significance as a dropout threshold. For the xHCI thread, even the direction of the change depends on the percentile. P99 fell from 6 to 5 µs while the seventh-longest wait, P99.9 in both runs, rose from 16 to 21 µs.
+
+How much time was left before an underrun? Stereo S32_LE uses eight bytes per frame. The requests carried 1,008, 1,016 or 1,056 bytes, corresponding to 126, 127 or 132 frames. At 48 kHz that averages about 2.67 ms of audio per request. Some work is already in progress. Multiplying by the number of requests cannot tell us how much unplayed audio is left at each stage at a given instant.
+
+Did the CPU spend less time in deep idle states in the second run? Possibly. I did not capture actual frequency or idle-state residency alongside the events. The [CPU frequency policy](https://docs.kernel.org/admin-guide/pm/cpufreq.html) alone cannot answer that question. I would repeat the runs in pairs, randomise the order within each pair and record [hardware residency counters](https://docs.kernel.org/admin-guide/pm/cpuidle.html). I left the system settings unchanged.
+
+In the [per-second CSV](windows-2026-12-23.csv), each interval belongs to the second in which it ended. The last second is partial. Count its duration once, even though it appears on every row for that second. Omitted bins have zero counts. The [verification script](check_windows.py) uses only the Python 3 standard library. Both datasets are aggregates. They cannot reconstruct individual packets.
+
+`python3 docs/check_windows.py`
 
 ## What about other systems?
 
@@ -193,6 +215,8 @@ In the same report, JPLAY 6.2 Trial at 24 bits and 48 kHz performed worse with U
 
 [In 2017 Archimago connected three computers to the same TEAC UD-501 USB DAC](https://archimago.blogspot.com/2017/01/measurements-raspberry-pi-3-as-usb.html). This time the measurement point was the analogue output.
 
+He measured the Surface and ODROID almost five months before the Raspberry Pi.
+
 | Computer | System and player |
 |---|---|
 | Microsoft Surface Pro 3 | Windows, foobar2000 |
@@ -203,7 +227,7 @@ At 16 bits and 44.1 kHz, 24 bits and 96 kHz, and 24 bits and 192 kHz he found no
 
 ### Snakeoil OS, AudioLinux and a mix-up over microseconds
 
-Someone on the [Snakeoil OS forum](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) was worried about a reading of 2,000 when TinyMPD showed only 10. The first figure was in nanoseconds, the second in microseconds. In the same units the two readings were **2 µs and 10 µs**.
+A [Snakeoil OS forum post](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) reports an average near 2,000 ns, which is 2 µs. The poster says TinyMPD showed no more than 10 µs without identifying the statistic. We cannot compare the two as averages.
 
 In 2022 [forum member snoopy8](https://community.snakeoil-os.net/t/latency-from-cyclic-test-in-nuc/1044/13) ran cyclictest on an Intel NUC 8i5BEH while MPD was playing music. He used a custom 5.10.41-rt42 kernel, BIOS tweaks, CPUset and priority 90. For the standard Snakeoil OS features see [19]. I've converted the nanoseconds in his output to microseconds and kept the original thread numbers.
 
@@ -216,9 +240,9 @@ In 2022 [forum member snoopy8](https://community.snakeoil-os.net/t/latency-from-
 
 On our Dell the test thread woke up at most 142.253 µs late during music playback, with a 1 ms period and FIFO priority 10. The **5 µs** on our chart is the P99 wait of the actual USB thread. Putting 5 next to 6.335 would compare one thread's percentile with another thread's maximum on different machines doing different jobs.
 
-AudioLinux [18] shows [cyclictest on a Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) at priority 98 with a 100 µs period. The visible rows show maxima from 3 to 7 µs. The [Windows 11 screenshot on the same machine](https://www.audio-linux.com/images/latency.jpg) shows 2,151 µs in DPC Latency Checker. A DPC is work a driver can defer after an interrupt. The tool estimates delays in that processing on Windows. Dividing these numbers won't tell us how much faster either system is.
+The [AudioLinux screenshot](https://www.audio-linux.com/images/latency_linux.jpg) [18] shows cyclictest on a Ryzen 5800X at priority 98 with a 100 µs period and 600,000 iterations per visible thread. The maxima range from 3 to 7 µs. The 0 µs beside `/dev/cpu_dma_latency` is a [PM QoS request](https://docs.kernel.org/admin-guide/pm/cpuidle.html#power-management-quality-of-service-for-cpus) that constrains CPU idle-state selection. The [Windows 11 screenshot](https://www.audio-linux.com/images/latency.jpg) shows 2,151 µs in the Absolute Maximum field. [Klippel documents](https://www.klippel.de/dm/?page=details&pid=3639) limited functionality of DPC Latency Checker from Windows 10 onwards. I exclude that figure from comparisons.
 
-In the 2021 ETRAN paper, the mean offsets for the two microphone paths with the desktop off differ by 59 µs. On the Dell, just one of the 3,749 USB resubmissions in the baseline run reached that maximum. Try changing the Raspberry Pi desktop setting and the Dell workload in the chart.
+In the 2021 ETRAN paper, the rounded mean offsets for the two signal paths with the desktop off differ by 59 µs. On the Dell, just one of the 3,749 USB resubmissions in the baseline run reached that maximum. Try changing the Raspberry Pi desktop setting and the Dell workload in the chart.
 
 [Niš studies](https://linux.diyaudio.rs/en/dac/#nis) · [ETF Belgrade and FTN Novi Sad](https://linux.diyaudio.rs/en/dac/#srbija) · [Interactive 59 µs chart](https://linux.diyaudio.rs/en/dac/#dva-merenja)
 

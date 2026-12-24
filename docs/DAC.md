@@ -1,8 +1,8 @@
 **SRP · Srpski**  |  [ENG · English](DAC.en.md)
 
-# Šta je u onoj plastičnoj kutiji?
+# Moj Pavouk AD1865, od prve kutije do poslednjeg šrafa
 
-Mikorist · 23. decembar 2026. · [Interaktivna verzija](https://linux.diyaudio.rs/dac/)
+Mikorist · 24. decembar 2026. · [Interaktivna verzija](https://linux.diyaudio.rs/dac/)
 
 Kad utaknem USB kabl, Linux prijavi Amanero Combo384. E sad, možete da gledate u lsusb do sutra. AD1865 se neće pojaviti.
 
@@ -20,18 +20,75 @@ U avgustu 2022. ja sam doneo Miro sa PCM63P-Y. Đole je doneo Pavouk sa AD1865, 
 
 [NIXIE je 28. januara 2024. pokazao šta je sastavio](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment) od delova koji su mu ostali od eksperimenata. Sutradan sam mu [javio da je kupljeno](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453571&do=findComment). Istog dana na drugom forumu [NIXIE62 objašnjava šta je radio dok je jednim okom pratio Australian Open](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964). Ima i pet fotografija. [Ovde je nastavak](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7584118).
 
-| Deo | Šta je ugrađeno | Šta tu radi |
+| Deo | Prvi primerak, januar 2024. | Šta tu radi |
 |---|---|---|
-| USB | [Amanero tip, kineska izvedba sa SiTime oscilatorima](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453546&do=findComment) | Prima USB audio i daje I²S. Combo384 je ime koje vidi naš Linux. Samo ime ne identifikuje proizvođača pločice. |
+| USB | [Amanero tip, kineska izvedba sa SiTime oscilatorima](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964) | Prima USB audio i daje I²S. Combo384 je ime koje vidi naš Linux. Samo ime ne identifikuje proizvođača pločice. |
 | Pavouk | [Ploča sa pomeračkim registrima](https://www.next.gr/circuits/audio/ad1865-based-audio-dac-with-i2s-input-and-voltage-output-c48388) | Iz serijskog toka priprema reči za levi i desni kanal i trenutak kada ih čip preuzima. |
 | Konverzija | [Analog Devices AD1865N-K](https://www.analog.com/media/en/technical-documentation/obsolete-data-sheets/AD1865.pdf), stereo, 18 bita po kanalu | Koristi se naponski izlaz sa internim pojačavačem. Ova NOS izvedba radi bez digitalnog naduzorkovanja na ploči. |
 | Izlaz | [Četiri paralelna MKC kondenzatora od 1 µF po kanalu](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453545&do=findComment), ukupno 4 µF po kanalu | Sprežni kondenzatori između izlaza čipa i RCA priključaka. Bez dodatne spoljne I/V ploče ili lampe. |
-| Napajanje | [Trafomatic 10 VA, elektrostatički i magnetni oklop](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment) | [Za sekundare je NIXIE62 odredio RC članove pomoću Quasimoda](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964). U tako maloj kutiji trafo je komšija svima. |
+| Napajanje | [Trafomatic 10 VA, elektrostatički i magnetni oklop](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment) | [NIXIE62 je odredio prigušenje na sekundarima pomoću Quasimoda](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964). U tako maloj kutiji trafo je komšija svima. |
 | Kućište | Plastika, 160 × 160 × 65 mm, mali OLED | Prikazuje frekvenciju uzorkovanja. [Na kraju je utvrđeno da pri paljenju piše Ready](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453584&do=findComment). |
 
 [Četvrtog februara sam ga slušao](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453726&do=findComment), a [šestog sam već pisao kako svira kod mene](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453847&do=findComment). [Jedanaestog sam poredio AD1862, PCM63 i AD1865](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=454141&do=findComment). Za elektroniku mi je naročito legao ovaj mali. [U septembru sam objasnio i zašto](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=461414&do=findComment). Više mi se dopalo kako je ovde rešen izlaz, a prijala mi je i kombinacija sa Amanerom. Mogao sam komotno da završim priču još kod PCM63. Srećom, niko na forumu ne vodi evidenciju koliko smo puta završili.
 
-Ovo je opis primerka iz prepiske. USB trag sa Della od 23. decembra 2026. završava se kod kontrolera. Čime je kutija danas ožičena i da li je u međuvremenu nešto menjano ne može se pročitati iz tog traga.
+Tabela opisuje plastični primerak iz januara 2024. On je kasnije vraćen Nixiju. Danas slušam drugi, u metalnoj kutiji. Linux prepoznaje USB prijemnik. Da bismo videli šta je iza njega, morali smo da skinemo poklopac.
+
+## Kako je ovaj Pavouk završio kod mene
+
+Pogledajte čime je pričvršćen displej dok se sprava još pravila. Na jednoj slici se vidi i kotur kalaja na stolu. To mi je draže od fabričkog prospekta.
+
+Prvih pet fotografija objavio je [Nixie na Hi-Filesu, #91, 28. januara 2024.](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/#comment-845743) i opisao sklop u [temi na diyAudio.rs, #6544](https://www.diyaudio.rs/topic/10517-ad1865-ad1862-pcm63p-nos-usb-dac-blast-from-the-past/?comment=453539&do=findComment). U plastičnu kutiju od 160 × 160 × 65 mm stali su transformator od 10 VA, USB prijemnik, pretvarač sa AD1865N-K i displej. [Sedmog februara sam citirao svih pet slika, Mikorist #127](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/6/#comment-846164). Tada je kod mene bio taj primerak.
+
+[![Pogled odozgo. Desno je osam žutih kondenzatora, pozadi USB ulaz i dva činča.](pavouk/02-pavouk.jpg)](pavouk/02-pavouk.jpg)
+
+1. [Pogled odozgo. Desno je osam žutih kondenzatora, pozadi USB ulaz i dva činča.](pavouk/02-pavouk.jpg)
+2. [Dok je kutija još otvorena. Napred su trafo i pločica displeja.](pavouk/01-sklapanje.jpg)
+3. [Zadnja strana. Sleva USB, analogni izlazi, prekidač i mrežni priključak.](pavouk/03-panel.jpg)
+4. [Proba na stolu. Na OLED-u se vidi PCM 384 kHz.](pavouk/04-oled.jpg)
+5. [Povezan DAC u radu, pre zatvaranja kutije.](pavouk/05-proba.jpg)
+6. [Kod mene na WHAMMY-ju. Na displeju PCM 44,1 kHz.](pavouk/06-whammy.jpg)
+
+Na [mojoj slici od 7. jula 2024, Mikorist #277](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/#comment-855006), DAC je na pojačalu za slušalice WHAMMY. Između njih četiri centimetra interkonekta. Na displeju piše 44,1 kHz. Na ranijoj slici kod Nixija piše 384 kHz. Kad sam u decembru 2026. snimao događaje na Dellu, išlo je 48 kHz. Tri prilike. Da sam ostavio samo slike bez datuma, sad bih i sam morao da pogađam šta sam kad pustio.
+
+Fotografije 1 do 5 © Nixie. Fotografija 6 © Mikorist. Objavljeno uz dozvolu autora. [Galerija i ZIP](https://linux.diyaudio.rs/dac/#moj-pavouk)
+
+## Metalni Pavouk koji danas slušam
+
+U julu mi na WHAMMY-ju stoji crna plastična kutija. U septembru na istom mestu srebrna. Čovek bi rekao da smo samo preselili elektroniku. Onda nađem šta je [Nixi napisao 26. avgusta 2024. na Hi-Filesu, #519](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857534). Plastični uzima nazad sebi, a ovaj u metalnoj kutiji ide meni. Ista zamisao, malo veći displej. Za kutiju kaže [da je kineska, #524](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857551).
+
+[Trećeg septembra Nixie pokazuje završen DAC, #526](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858071). Leonardo je obradio prednju ploču za prekidač i displej i napravio prozorče od klirita. [Petog septembra kačim sliku kod mene, #528](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858168). A [31. oktobra, #584](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/#comment-861528), pored malenog Fosi V3 i ovaj moj DAC ispade grdosija.
+
+[![Završeni Pavouk odozgo](pavouk/20-metal.jpg)](pavouk/20-metal.jpg)
+
+- [Pre obrade prednje ploče](pavouk/13-metal.jpg)
+- [Unutrašnjost metalne kutije u avgustu](pavouk/14-metal.jpg)
+- [USB, činčevi i mrežni priključak](pavouk/15-metal.jpg)
+- [Završena prednja ploča, 3. septembar](pavouk/16-metal.jpg)
+- [Pogled spreda u otvorenu kutiju](pavouk/17-metal.jpg)
+- [Pogled sa zadnje strane](pavouk/18-metal.jpg)
+- [Izlazna pločica sa strane](pavouk/19-metal.jpg)
+- [Završeni Pavouk odozgo](pavouk/20-metal.jpg)
+- [Kod mene na WHAMMY-ju, 5. septembar](pavouk/21-metal.jpg)
+- [Između Fosi V3 i WHAMMY-ja, 31. oktobar](pavouk/22-fosi.jpg)
+
+
+Fotografije sa stola © Nixie. Fotografije na WHAMMY-ju © Mikorist. Objavljeno uz dozvolu.
+
+Za starije serije Nichicona i ELNA elektrolita obično se raspitamo kod majstora na KupujemProdajem. Kad treba, naručujemo i sa Mousera i HiFi Collectivea. A oni svileni kondovi stvarno imaju svilu. Kod [ELNA SILMIC II](https://www.tech.juaneda.com/download/Elna_Silmic_II.pdf) svilena vlakna su u papiru separatora. Koja je tačno serija svakog elektrolita u ovoj kutiji ne bih pogađao sa slike.
+
+### Šta zvoni kad muzika ne svira
+
+Kad mi je Nixi pravio DAC, posebno sam ga zamolio da izmeri trafo. U ispravljaču su Schottky diode, elektroliti su ELNA. Za januarski primerak Nixi je zabeležio i snagu torusa motanog po narudžbini, 10 VA, i kako je odredio prigušenje. Onih osam žutih desno na prvoj pločici su sprežni kondenzatori na izlazu, po četiri za svaki kanal.
+
+Kad dioda prestane da provodi, rasipna induktivnost trafoa i parazitne kapacitivnosti mogu da zazvone. Na osciloskopu lepo vidiš na kojoj frekvenciji i koliko traje dok se ne smiri. E sad, mogu ja da prepišem sa neke šeme 100 oma i 100 nanofarada. Samo što onaj čovek na šemi nije merio moj trafo. [NIXIE62 je 29. januara 2024. u poruci #7909](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7582964) napisao kako je odredio snubere za sekundare baš ovog torusa. Koristili smo [Quasimodo koji je napravio Mark Johnson](https://www.diyaudio.com/community/threads/simple-no-math-transformer-snubber-using-quasimodo-test-jig.243100/). Pobudiš namotaj i na osciloskopu pratiš šta se događa sa zvonjenjem dok podešavaš prigušenje.
+
+U gotovom ispravljaču ulaze u račun i diode, filtracija, ESR elektrolita, raspored vodova, kuda se vraćaju struje i gde je vezana masa. Ako si to sklepao, džaba ti trafo od pola plate. [NIXIE u temi o GM70, #120 od 22. novembra 2023.](https://www.diyaudio.rs/topic/10786-gm70/?comment=450305&do=findComment), pominje PSUD2 za simulaciju napajanja. Za ovaj DAC imam opis merenja Quasimodom. Nemam sačuvanu simulaciju, konačne vrednosti R i C ni slike sekundara pre i posle prigušenja.
+
+Čekaj, je l’ bruji kutija ili bruji iz zvučnika? Meni je to prvo pitanje, a mi se već raspravljamo kog je oblika gvožđe.
+
+Kod metalne šasije gledam i kako je izvedeno zaštitno uzemljenje. Za prvu, plastičnu kutiju Nixi je dokumentovao kako je urađen trafo. Tu su uzemljen elektrostatički štit između primara i sekundara i poseban magnetni oklop. [EMI/RFI filter](https://www.mouser.com/pdfDocs/schaffner-engineers-guide-designing-emi-filters1-13-17.pdf) služi za smetnje koje se prenose vodovima. [DC blocker](https://sound-au.com/articles/xfmr-dc.htm) ima smisla kad jednosmerna komponenta u mreži tera jezgro prema zasićenju. Za ta dva dodatka nemam podatak da su ugrađena kod mene.
+
+I napojni kabl ima otpor, kontakte i putanju kojom si ga provukao pored drugih vodova. Sve to može da se proveri. Lakše je, naravno, kupiti kabl od tri kvadrata nego ustanoviti šta se događa u kutiji. A kad mi neko pokaže oscilogram, zanima me i gde je zakačio masu sonde. [Tektronix objašnjava zašto se zaštitno uzemljenje osciloskopa ne prekida.](https://www.tek.com/en/documents/application-note/three-facets-floating-measurement-solutions)
 
 ## Linux kaže 32 bita. U kutiji ih je 18.
 
@@ -55,6 +112,54 @@ Ako je do pretvarača zaista stiglo 96 kHz, na jedan period tona od 20 kHz dolaz
 
 To je predviđanje iz [modela na slici 14 u MT-013](https://www.analog.com/media/cn/training-seminars/tutorials/mt-013.pdf). Za proveru nam trebaju poznat propusni opseg instrumenta i dovoljno brza akvizicija. ADC na 96 kHz pokriva samo do 48 kHz. Za 76 kHz treba nam veći opseg i odgovarajući antialias filter. Ni izgled krive ni ime slike ne govore koliki je THD+N ovog primerka.
 
+### Šest slika sa osciloskopa. Prvo pogledaj skalu.
+
+[NIXIE62, #4750, 9. avgust 2022.](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092199) Zadat je sinus od 20 kHz pri 24 bita i 96 kHz. Žuto je signal u vremenu, crveno spektar. Vremenska baza je na oba snimka 50 µs po podeljku. Za crvenu krivu jedan podeljak na drugoj slici vredi pet puta više nego na prvoj. Bez čitanja skale dobiješ poređenje dva crteža.
+
+[![Topping D10s · 2,03 V RMS · FFT 100 mV/podeljak](pavouk/07-topping.jpg)](pavouk/07-topping.jpg)
+
+Topping D10s · 2,03 V RMS · FFT 100 mV/podeljak
+
+[![Pavouk AD1865 · 2,20 V RMS · FFT 500 mV/podeljak](pavouk/08-ad1865.jpg)](pavouk/08-ad1865.jpg)
+
+Pavouk AD1865 · 2,20 V RMS · FFT 500 mV/podeljak
+
+[NIXIE62, #6818, 5. jun 2023.](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368936) Ton i format prepisani su iz naziva priloga. Na prvom je zadato 10 kHz, na drugom 20 kHz. Brojač osciloskopa daje sopstvenu procenu. Ni pobuda ni vremenska baza nisu iste.
+
+[![Pavouk AD1865 · 10 kHz, 24/96 · 50 µs/podeljak](pavouk/09-pavouk.jpg)](pavouk/09-pavouk.jpg)
+
+Pavouk AD1865 · 10 kHz, 24/96 · 50 µs/podeljak
+
+[![PCM63 · 20 kHz, 24/192 · 20 µs/podeljak](pavouk/10-pcm63.jpg)](pavouk/10-pcm63.jpg)
+
+PCM63 · 20 kHz, 24/192 · 20 µs/podeljak
+
+[NIXIE62, #4757](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092243) i [#4758](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092250), 9. avgust 2022. Isti DDDAC1794, prvo preko kondenzatora, zatim preko izlaznog transformatora. Sa ekrana čitam 1,15 i 2,10 V RMS. Račun 20 log₁₀(2,10/1,15) daje oko 5,23 dB razlike u naponu. Eto zašto bih pre slušanja izjednačio nivoe. Koliko je glasno sviralo kod Nixija tog dana ne možeš da pročitaš sa ovih slika.
+
+[![DDDAC1794 · izlaz preko kondenzatora · 1,15 V RMS](pavouk/11-dddac.jpg)](pavouk/11-dddac.jpg)
+
+DDDAC1794 · izlaz preko kondenzatora · 1,15 V RMS
+
+[![DDDAC1794 · Cinemag 600:600 Ω · 2,10 V RMS](pavouk/12-cinemag.jpg)](pavouk/12-cinemag.jpg)
+
+DDDAC1794 · Cinemag 600:600 Ω · 2,10 V RMS
+
+Snimci © NIXIE62, uz dozvolu autora. Na svih šest je audio izlaz. Nijedan ne prikazuje zvonjenje sekundara mog trafoa.
+
+U temi o Linuxu sam 24. decembra 2026. napisao da je DAC tehnički savršeno napravljen [Mikorist, #836](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=480530&do=findComment). Trag koji sam snimio dan ranije pokazuje šta je radio računar. Na činčevima nisam merio ni šum ni izobličenje. Snimci iz 2022. i 2023. stariji su od oba primerka iz 2024.
+
+[NIXIE, #837, istog dana](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=480531&do=findComment), opisuje kako mu se slažu različite pločice i prijemnici. Njemu Amanero zvuči mekše. Kad pominje 16 bita i 96 kHz uz PCM56, govori o Mirovoj pločici. To je drugi sklop. U ovom Pavouku je AD1865N-K.
+
+Na [diyAudio.com sam se umešao u priču u #4754](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092236) i [#4756](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7092239). Godinu dana kasnije opet u [#6819](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368959). Na Hi-Filesu su ostale fotografije, na diyAudio.rs priča kako je sprava završila kod mene. Ne moramo Nixi i ja da se složimo oko toga šta lepše svira. Zato i kačimo slike, šeme i merenja da svako može da pogleda. Za mene je ovo haj-end ručni rad. A društvo je isto, ovde i napolju. Audio ludaci.
+
+### Sto ljudi, dvesta ušiju
+
+[Petog juna 2023. sam na diyAudio.com, #6819](https://www.diyaudio.com/community/threads/dac-ad1862-almost-tht-i2s-input-nos-r-2r.354078/post-7368959), podsetio Nixija da smo jednom nas trojica sedeli i slušali izlaz sa moje matične ploče i PCM63P. Nismo uspeli da ih razlikujemo. E sad, što bih tu poruku preskočio?
+
+[Sedmog septembra 2024. na Hi-Filesu, #542](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858229), već pišem kako mi Pavouk svira na mom Linuxu. A [18. septembra, #552](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/#comment-858581), zašto sam se odlučio za njega. Dve godine sam slušao PCM63. Izmenjao sam na njemu najmanje deset operacionih pojačavača. Nixi mi je davao i AD1862 da slušam. Kod AD1865 mi je najviše legao bas. I na kraju mi se najviše dopalo ono što izlazi direktno iz samog čipa.
+
+Slušao sam razne DAC-ove od 400 do 5.000 evra. Ovaj u metalnoj kutiji je meni priča za sebe. I posle svih ovih tabela i oscilograma pitaš me kako svira. Analogno. Sto ljudi, dvesta ušiju.
+
 ## Šta su merili u Nišu
 
 [Ana Đorđević, Marko Jelenković i Marko Ličanin, IEEESTEC 2010](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). Pustili su sinusni signal promenljive frekvencije u trajanju od 20 sekundi. Merili su električnu vezu i odziv prostorije sa integrisanim karticama i eksternom M-Audio ProFire 610. Od 20 snimaka po postavci uzeli su najraniji za referencu i izračunali pomeraj preostalih 19. Na toj postavci eksterna kartica imala je manje pomeraje. Ako svih 20 zakasni isto, ovakva relativna mera biće nula iako ceo sistem kasni.
@@ -68,7 +173,7 @@ To je predviđanje iz [modela na slici 14 u MT-013](https://www.analog.com/media
 | INMP441, MEMS preko I²S | 25,473 ms | 13,383 ms | 12,090 ms |
 | BeyerDynamic, Tascam US-1x2 preko USB-a | 47,771 ms | 13,442 ms | 34,329 ms |
 
-Prvo čitam tabelu po redovima. Za MEMS je srednji pomak manji za 12,090 ms, za putanju preko Tascama za 34,329 ms. Te razlike u poslednjoj koloni izračunali smo iz objavljenih proseka. U potpisu slike autori vezuju kašnjenje za najmanje zakašnjeni odziv.
+Prvo čitam tabelu po redovima. Za MEMS je srednji pomak manji za 12,090 ms, za putanju preko Tascama za 34,329 ms. Te razlike u poslednjoj koloni izračunali smo iz objavljenih proseka. U svakoj seriji od deset snimaka najraniji odziv je njena sopstvena nula. Kod Tascama preko istog interfejsa idu i reprodukcija i snimanje (odeljak II B, slika 2). Porede se dve cele postavke. Iz razlike zaokruženih proseka ne možemo izdvojiti kašnjenje USB-a.
 
 Sad čitam kolonu „GUI isključen“ odozgo nadole. 13,442 ms − 13,383 ms = 0,059 ms = 59 µs. Na Dellu sa R5.1 je samo jedna od 3.749 ponovnih predaja USB audio zahteva trajala toliko. Bar polovina je završena za najviše 12 µs, a 99% za najviše 34 µs. Pod dodatnim opterećenjem maksimum je bio 55 µs u 3.702 predaje.
 
@@ -76,7 +181,7 @@ Sad čitam kolonu „GUI isključen“ odozgo nadole. 13,442 ms − 13,383 ms = 
 
 [Infografika sa stvarnim USB podacima i rezultatima iz Niša](https://linux.diyaudio.rs/dac/#dva-merenja) · [PNG](https://linux.diyaudio.rs/media/59us-sr.png) · [CSV](merenja-2026-12-23.csv)
 
-U Nišu je to razlika dva proseka. Na Dellu je to jedan najduži interval od vraćanja zahteva drajveru do ponovne predaje. Podudarile su se cifre. Da bismo saznali šta izlazi iz DAC-a, morali bismo da merimo i na njegovim analognim izlazima.
+U Nišu je to razlika dva proseka. Na Dellu je to najduži interval između dve xHCI oznake za isti zahtev, giveback i sledeće enqueue. Podudarile su se cifre. Da bismo saznali šta izlazi iz DAC-a, morali bismo da merimo i na njegovim analognim izlazima.
 
 Kad su isključili grafičko okruženje, promenili su i način pokretanja skripte. Sa desktopa su prešli na SSH. Na Dellu bih u obe probe pokrenuo istu skriptu iz istog SSH terminala i menjao samo stanje grafičkog okruženja. To još nisam probao. Za brisanje Xfce-a iz distribucije trebaće malo više od tuđeg grafikona.
 
@@ -106,7 +211,7 @@ Na papiru je lako pobediti. Uzmeš svojih pet mikrosekundi, nađeš nekome sedam
 
 | Izvor | Šta je mereno | Kako čitam rezultat |
 |---|---|---|
-| [diyaudio.rs Linux, Dell, 48 kHz](https://linux.diyaudio.rs/bit-perfect/#grafikon) | Od buđenja uparene xHCI niti do njenog izvršavanja. P99 pod opterećenjem 5 µs, maksimum 23 µs. | U 6.234 od 6.286 događaja čekanje je bilo do 5 µs. Preostala 52 su trajala duže. Jedan prozor pod opterećenjem od 10,003 s. |
+| [diyaudio.rs Linux, Dell, 48 kHz](https://linux.diyaudio.rs/bit-perfect/#grafikon) | Od buđenja uparene xHCI niti do njenog izvršavanja. P99 pod opterećenjem 5 µs, maksimum 23 µs. | U 6.234 od 6.286 događaja čekanje je bilo do 5 µs. Preostala 52 su trajala duže. Snimanje pod teretom trajalo je 10,003 s. Račun obuhvata 9,871891 s. |
 | [Isti Dell, USB zahtevi](merenja-2026-12-23.csv) | P99 ponovne predaje audio zahteva pao je sa 34 na 30 µs, a za povratne zahteve porastao sa 15 na 21 µs. | U jednom smeru kraće, u drugom duže. Iz jednog para proba ne proglašavam opterećenje korisnim za zvuk. |
 | [Cucinotta, Faggioli i Bagnoli, LAC 2011, tabela 1](https://retis.santannapisa.it/~tommaso/publications/LAC-2011.pdf) | JACK bez klijenata, 128 uzoraka na 96 kHz. Nominalni period 1.333,33 µs. Objavljeni maksimumi za CFS i FIFO su 1.555 i 1.423 µs. | Gledaju razmak između ciklusa drajvera pri različitim politikama raspoređivanja. Štoperica im radi i dok se čeka naredni period. |
 | [Linux-Sound, tabela 1](https://wiki.linuxaudio.org/wiki/jack_latency_results), [postupak](https://wiki.linuxaudio.org/wiki/jack_latency_tests) | Edirol UA-25, JACK u sinhronom režimu, dva perioda po 64 na 48 kHz. Dva rezultata su 7,88 i 7,87 ms. | Signal je otišao na izlaz i vratio se na ulaz. Za sličan broj kod nas moramo povezati izlaz i poznat ADC i izmeriti povratak. |
@@ -121,9 +226,9 @@ Na papiru je lako pobediti. Uzmeš svojih pet mikrosekundi, nađeš nekome sedam
 
 Ovo je predlog naredne probe. Na stvarnom Dellu do sada smo snimali događaje u kernelu. Na analognom izlazu ove kutije još nemamo svoja merenja.
 
-1. Kontrola. Isti Dell, port, kabl, DAC i nivo. Lokalni PCM poznatog sadržaja. Posebne serije na 44,1 i 48 kHz. Zapisati plejer, verziju sistema, način izlaza, format, period, broj perioda, glasnoću, DSP i opterećenje. Ako testiramo kernel, ostalo ostaje isto.
+1. Kontrola. Isti Dell, port, kabl, DAC i nivo. Lokalni PCM poznatog sadržaja. Posebne serije na 44,1 i 48 kHz. Zapisati plejer, verziju sistema, način izlaza, format, period, broj perioda, glasnoću, DSP i opterećenje. U budućem testu dve verzije kernela zvaću K1 i K2. U objavljenom merenju A i B označavaju dve probe na istom kernelu, bez dodatnog posla i sa njim.
 
-2. Ponavljanje. Za početak deset parova A/B po 60 sekundi za svaku pojedinačnu probu, sa nasumičnim redosledom unutar para, zasebno u mirovanju i pod teretom. Ponoviti posle ponovnog pokretanja. Objaviti svaki par, broj događaja, P50, P99, P99,9, maksimum, XRUN i gubitke traga. Neispravan trag označiti i ponoviti.
+2. Ponavljanje. Za početak deset parova K1/K2 po 60 sekundi za svaki kernel, sa nasumičnim redosledom unutar para, zasebno u mirovanju i pod teretom. Ponoviti posle ponovnog pokretanja. Objaviti svaki par, broj događaja, P50, P99, P99,9, maksimum, XRUN i gubitke traga. Neispravan trag označiti i ponoviti.
 
 3. Bitovi. Jedan poznat niz kroz direktan ALSA izlaz i kroz PipeWire. Snimiti I²S iza USB interfejsa i reči na ulazu AD1865 uz signal za upis. Proveriti kanale, poravnanje i svaki uzorak prema očekivanom formatu. Poseban niz menja samo šest najnižih bita 24-bitnog zapisa. Navesti na kojoj tački identičnost prestaje.
 
@@ -134,6 +239,16 @@ Ovo je predlog naredne probe. Na stvarnom Dellu do sada smo snimali događaje u 
 ## Ko je šta napisao na forumu
 
 Broj uz nadimak vodi na poruku. Poseban link otvara stranu teme sa ostatkom razgovora. Navodnici označavaju kratke izvorne reči. Ostalo su sažeci. Nadimke sam ostavio kako ih koji forum prikazuje.
+
+### Hi-Files · AD1865 DAC (blast from the past)
+
+- [Nixie #91](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/#comment-845743) · 2024-01-28 · [strana 4](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/4/). Pet fotografija prvog primerka.
+- [Mikorist #277](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/#comment-855006) · 2024-07-07 · [strana 12](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/12/). Plastični Pavouk na WHAMMY-ju.
+- [Nixie #519](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/#comment-857534) · 2024-08-26 · [strana 21](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/21/). Kome ide koji primerak.
+- [Nixie #526](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858071) · 2024-09-03 · [strana 22](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/). Gotova metalna kutija i Leonardov rad na prednjoj ploči.
+- [Mikorist #528](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/#comment-858168) · 2024-09-05 · [strana 22](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/22/). Metalni Pavouk kod mene.
+- [Mikorist #542](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/#comment-858581) · 2024-09-07 · [strana 23](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/23/). Zašto mi se dopao AD1865.
+- [Mikorist #584](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/#comment-861528) · 2024-10-31 · [strana 24](https://www.hi-files.com/forum/index.php?/topic/40702-ad1865-dac-blast-from-the-past/page/24/). Fosi V3, Pavouk i WHAMMY.
 
 ### diyAudio.rs · AD1865 / AD1862 / PCM63P NOS USB DAC (blast from the past)
 
@@ -222,7 +337,7 @@ Naslovi su navedeni u originalu ili latinicom. Uz rad na ćirilici ostavio sam v
 
 ## Odakle je šta
 
-Pregled zaključen 23. decembra 2026. Najpre su traženi radovi na srpskom, latinicom i ćirilicom, u zbirkama ETF-a, FTN-a, Elektronskog fakulteta u Nišu, ETRAN-a, IEEESTEC-a i INFOTEH-a. Zatim FER, Hrčak, ETF Sarajevo i međunarodni izvori za pitanja koja su ostala otvorena. Traženi su i D/A konverzija, USB audio, I²S, latencija, ponovljivost, impulsni odziv i džiter. Prednost imaju radovi sa opisanom postavkom i rezultatom. Nastavni materijali, tehnička dokumentacija i forumski zapisi imaju svoje mesto uz tvrdnju koju potkrepljuju.
+Pregled izvora dopunjen 24. decembra 2026. Najpre su traženi radovi na srpskom, latinicom i ćirilicom, u zbirkama ETF-a, FTN-a, Elektronskog fakulteta u Nišu, ETRAN-a, IEEESTEC-a i INFOTEH-a. Zatim FER, Hrčak, ETF Sarajevo i međunarodni izvori za pitanja koja su ostala otvorena. Traženi su i D/A konverzija, USB audio, I²S, latencija, ponovljivost, impulsni odziv i džiter. Prednost imaju radovi sa opisanom postavkom i rezultatom. Nastavni materijali, tehnička dokumentacija i forumski zapisi imaju svoje mesto uz tvrdnju koju potkrepljuju.
 
 Ovo je izbor javno dostupnih izvora koje sam mogao da proverim. Zaključci su ograničeni na opisane postavke. Deo priloga na forumima traži prijavu. Opis Pavouk logike potiče iz dostupnog opisa sklopa i [razgovora o I²S ulazu](https://www.diyaudio.com/community/threads/i2s-to-ad1865.262991/post-4080571). Originalna stranica sa šemom nije bila dostupna za proveru revizije ploče.
 

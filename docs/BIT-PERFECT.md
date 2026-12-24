@@ -93,9 +93,11 @@ U aktivnom toku ALSA period je iznosio 512 frejmova (10,667 ms), kapacitet bafer
 
 ### Koliko kasni probna nit
 
-Poseban program sa CLOCK_MONOTONIC i planiranim periodom 1 ms (30.000 uzoraka po jezgru, ukupno 120.000 po glavnoj probi) merio je razliku između planiranog i stvarnog buđenja test niti. Ovde merimo buđenje probne niti. Do stvarnog USB zahteva dolazimo u sledećoj tabeli. P99 je prikazan kao raspon po jezgrima. Maksimum i prekoračenja su iz cele probe.
+Probna nit čita `CLOCK_MONOTONIC` kad se vrati iz spavanja. Od tog vremena oduzimamo planirani termin. Razmak između termina je 1 ms. Ako je i sledeći već prošao, program zakazuje novi za milisekundu. Svaki red obuhvata 120.000 buđenja na četiri jezgra. Prva dva reda imaju po tri serije od 10.000 po jezgru, ostali po jednu od 30.000.
 
-| Uslov | P99 po jezgrima (µs) | Max (µs) | Preko 100 µs | Preko 1 ms |
+U programu `wakeup.c` P99 je element sortiranog niza sa indeksom `floor(0,99 × n)`, brojeći od nule. Za 10.000 buđenja to je 9.901. vrednost. Tabela daje raspon tih P99 iz dvanaest ili četiri sažetka, najveće kašnjenje i zbir prekoračenja. Iz sažetaka se ne može dobiti jedan P99 svih 120.000 buđenja.
+
+| Uslov | Raspon P99 (µs) | Max (µs) | Preko 100 µs | Preko 1 ms |
 |---|---:|---:|---:|---:|
 | Obična sonda | 18,620 do 59,162 | 2014,707 | 524 | 36 |
 | FIFO 10 | 8,838 do 27,496 | 186,626 | 3 | 0 |
@@ -112,7 +114,7 @@ U prvom punom kombinovanom testu od 45 sekundi zabeležili smo ukupni CPU max 49
 
 URB (USB Request Block) je struktura kojom drajver predaje posao USB podsistemu. Izohroni audio transferi koriste red zahteva, sa unapred pripremljenim blokovima, pa se nakon završetka bloka zahtev ponovo predaje. Linux USB dokumentacija opisuje taj mehanizam [8].
 
-Za izlaz prema Amaneru (audio OUT) i njegov povratni kanal (feedback IN) pratili smo događaje `xhci_urb_enqueue` i `xhci_urb_giveback`. Za raspoređivanje niti koristili smo `sched_wakeup` i `sched_switch`. Vreme ponovne predaje (resubmit) računamo od trenutka kad USB podsistem vrati zahtev drajveru do trenutka kad ga drajver ponovo preda. Vreme paketa na žici i jitter takta DAC-a ovde ne merimo. Broj pending zahteva procenjen je iz sledova događaja, nije čitan direktno iz hardverskog registra.
+U oba smera uparujem `xhci_urb_giveback` sa sledećim `xhci_urb_enqueue` za isti URB na istom endpointu. Razmak obuhvata i rad USB podsistema. Oznake u kernelu ne govore kada je paket prošao kablom. Za čekanje niti uparujem `sched_wakeup` sa prvim sledećim `sched_switch` na tu nit. Sat traga je `mono`. Iz redosleda predaja i povrataka procenjujem broj zahteva u radu. Stanje hardverskog reda nisam čitao.
 
 Pasivna proba od 29,024 s dala je 29/29 nepromenjenih ALSA formata, 30/30 aktivnih uzoraka oba PipeWire čvora, ERR 0. Prijavljena momentna frekvencija feedbacka bila je 48.000 Hz 21 put, 48.001 Hz 8 puta. To je indikacija drajvera, ne fizičko merenje oscilatora. Odvojeno smo tokom 20,023 s pratili kumulativni schedstat. Za xHCI je srednje čekanje po timeslice 1,279 µs, PipeWire 1,161 µs, pipewire-pulse 1,276 µs, dve renderer niti 1,142 i 1,297 µs. To nisu percentili.
 
@@ -139,7 +141,7 @@ Ponovili smo merenje sa 4 MiB prostora po jezgru. U konačnoj probi oba snimanja
 | PipeWire ERR, oba aktivna čvora (11/11 uzoraka po čvoru) | 0 | 0 |
 | Izgubljeni događaji u tragu | 0 | 0 |
 
-Vreme čekanja mereno je između zabeleženog buđenja i prelaska na izvršavanje niti [9]. Za P99 uzet je element na poziciji 0,99 × broj merenja, zaokruženoj naviše. Kod manje od 1.000 uzoraka P99,9 slabo opisuje rep raspodele i praktično se približava maksimumu.
+Za trag USB-a i čekanja niti [9] koristim drugi račun. Za P99 množim broj uparenih događaja sa 0,99, zaokružim naviše i brojim od jedan. Isti postupak sa 0,999 za manje od 1.000 merenja uvek bira maksimum. Zato je kod PipeWire-a P99,9 jednak maksimumu. Dva prelaska na PipeWire nit u A i jedan u B bez uparenog buđenja izostavljeni su iz raspodele.
 
 Kombinovani teret trajao je 20,013 s. TCP loopback je preneo 300.220.416 B u svakom smeru (oko 120 Mbit/s), stvarno NVMe O_DIRECT čitanje 2.123.694.080 B, pisanje 8.388.608 B, Intel HD 630 GLES2 2015 frejmova za 19,962 s. Ukupni CPU max 43,15%, jezgro 46,94%, disk busy 20,09%, GPU vreme van RC6 max 72,22% (prosečna zauzetost render-engine jedinice bila je 14,53%), fizički mrežni interfejs samo 0,18% nominalnog 1 Gbit/s, temperatura max 64 °C. Svih 20 uzoraka USB ALSA stream-a Running. Ne tvrdimo da je cela mašina bila opterećena 80%. Loopback opterećuje TCP put u hostu, ne fizičku mrežnu vezu.
 
@@ -150,6 +152,26 @@ Ako hoću da ulepšam rezultat, pokazaću vam kako je pod opterećenjem čekanje
 U snimljenom intervalu procesor je u drugoj probi čak imao niži zabeleženi maksimum. Ukupno 22,19% prema 29,12% u prvoj, a na pojedinačnom jezgru 28,12% prema 30,93%. Desktop radi svoje. Dva kratka snimka nisu dovoljna za zaključak da opterećenje ubrzava ili usporava audio.
 
 U sačuvanim događajima procenjeni red audio zahteva nijednom se nije ispraznio. Ukupne dužine zahteva su se poklopile. Na posmatranim čvorovima PipeWire-a u svim očitavanjima stajala je nula u koloni ERR. To što nismo izgubili događaje proverava način snimanja. Za pojedinačne izohrone pakete nemamo završne statuse. Sadržaj primljenih uzoraka i analogni izlaz nismo merili.
+
+### Gde nestade 47 zahteva?
+
+Bez dodatnog posla izbrojao sam 3.749 ponovnih predaja audio zahteva. Kad sam opteretio računar, 3.702. Prvo sam pogledao gde sam uključio štopericu.
+
+U oba slučaja snimao sam 10,003 s. Za račun sam uzeo vreme od trenutka kad se i poslednje od četiri jezgra prvi put pojavi u tragu do poslednjeg događaja. U drugoj probi jedno jezgro se prvi put javilo oko 128 ms posle prvog. Razlika u trajanju dva obračuna iznosi 125,777 ms. Pri 375 predaja u sekundi u taj razmak stane oko 47 predaja.
+
+Kad odsečem sve posle prvih devet sekundi svakog obračuna, dobijem **po 3.375 predaja**. P99 je tada 33 i 30 µs. U punim intervalima bio je 34 i 30 µs. Promenio sam granicu brojanja na istim snimcima.
+
+[Promeni trajanje na grafikonu](https://linux.diyaudio.rs/bit-perfect/#isti-interval)
+
+U punom intervalu 30 µs je premašilo 65 od 3.749 predaja u A (1,73%) i 30 od 3.702 u B (0,81%). Izabrao sam 30 µs jer je to P99 u B. To nije granica na kojoj zvuk puca. Za xHCI nit čak i smer razlike zavisi od toga koji red gledam. P99 je pao sa 6 na 5 µs, a sedmo najduže čekanje, ovde P99,9, poraslo je sa 16 na 21 µs.
+
+Koliko onda imam lufta? Na stereo izlazu S32_LE jedan frejm zauzima osam bajtova. U tragu sam našao zahteve od 1.008, 1.016 i 1.056 bajtova. To je 126, 127 ili 132 frejma, prosečno oko 2,67 ms muzike na 48 kHz. Deo posla je već u toku. Broj zahteva pomnožen tim prosekom ne daje rok do prekida. Za njega bih morao da znam koliko neodsviranih frejmova u tom trenutku zaista čeka i gde.
+
+Da li je drugi put procesor ređe ulazio u dublja stanja mirovanja? Moguće. U istim intervalima nisam beležio stvarnu frekvenciju i vreme provedeno u pojedinim stanjima. [Podešeni režim rada procesora](https://docs.kernel.org/admin-guide/pm/cpufreq.html) sam po sebi ne daje taj podatak. Za proveru bih ponovio probe nasumičnim redom u parovima uz [hardverske brojače vremena u stanjima mirovanja](https://docs.kernel.org/admin-guide/pm/cpuidle.html). U ovoj proveri nisam menjao sistem.
+
+U [CSV-u po sekundama](windows-2026-12-23.csv) interval pripada sekundi u kojoj se završio. Poslednja je nepotpuna. Trajanje se ponavlja u svakom redu iste sekunde i broji se jednom. Izostavljene učestalosti su nule. [Provera računa](check_windows.py) radi u Pythonu 3 bez dodatnih paketa. Obe tabele su zbirne. Iz njih se ne mogu rekonstruisati pojedinačni paketi.
+
+`python3 docs/check_windows.py`
 
 ## A koliko je na drugim sistemima?
 
@@ -189,6 +211,8 @@ U istom tekstu JPLAY 6.2 Trial u kombinaciji ULTRAstream i Kernel Streaming dao 
 
 [Archimago je 2017. na isti USB DAC TEAC UD-501 povezao tri računara](https://archimago.blogspot.com/2017/01/measurements-raspberry-pi-3-as-usb.html). Ovog puta gledamo analogni izlaz.
 
+Surface i ODROID je merio gotovo pet meseci pre Raspberry Pi-ja.
+
 | Računar | Sistem i plejer |
 |---|---|
 | Microsoft Surface Pro 3 | Windows, foobar2000 |
@@ -199,7 +223,7 @@ Na 16 bita i 44,1 kHz, 24 bita i 96 kHz i 24 bita i 192 kHz u toj postavci nije 
 
 ### Snakeoil OS, AudioLinux i nevolje sa mikrosekundama
 
-Na [forumu Snakeoil OS-a](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) čovek prijavi da kod njega piše 2.000, a kod TinyMPD-a samo 10. Prvi rezultat je u nanosekundama, drugi u mikrosekundama. Kad se svedu na istu jedinicu, dobijete **2 µs i 10 µs**.
+Na [forumu Snakeoil OS-a](https://community.snakeoil-os.net/t/huge-latency-snakeoil-iso-1-0-0/770) čoveka zabrine prosek oko 2.000. Uz TinyMPD pominje najviše 10. Preračunam 2.000 ns i dobijem 2 µs. Ostaje da saznamo šta je onih 10 µs. U poruci ne piše da je i to prosek.
 
 [Član foruma snoopy8](https://community.snakeoil-os.net/t/latency-from-cyclic-test-in-nuc/1044/13) je 2022. na Intel NUC-u 8i5BEH uz MPD i muziku pokrenuo cyclictest. Koristio je sopstveni kernel 5.10.41-rt42, podešen BIOS, CPUset i prioritet 90. Ovo je njegova postavka. Osnovni opis Snakeoil OS-a je u izvoru [19]. Preračunao sam nanosekunde u mikrosekunde i zadržao njegove oznake niti.
 
@@ -212,9 +236,9 @@ Na [forumu Snakeoil OS-a](https://community.snakeoil-os.net/t/huge-latency-snake
 
 Na našem Dellu je probna nit uz muziku, sa periodom 1 ms i FIFO prioritetom 10, najviše zakasnila 142,253 µs. Onih **5 µs** iz naslova odnosi se na P99 čekanja stvarne USB niti. Kad bih stavio 5 pored 6,335, poredio bih percentil jedne niti sa maksimumom druge, na različitim mašinama i sa različitim poslovima.
 
-AudioLinux [18] prikazuje [cyclictest na procesoru Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) sa prioritetom 98 i periodom od 100 µs. Na vidljivim redovima maksimumi su od 3 do 7 µs. [Snimak Windowsa 11 na istom računaru](https://www.audio-linux.com/images/latency.jpg) pokazuje 2.151 µs u programu DPC Latency Checker. DPC je posao koji drajver može da odloži posle prekida. Taj alat procenjuje kašnjenje takve obrade u Windowsu. Deljenjem ovih brojeva nećemo saznati koliko je puta jedan sistem brži.
+Na [snimku AudioLinuxa](https://www.audio-linux.com/images/latency_linux.jpg) [18] vidim Ryzen 5800X, cyclictest, prioritet 98, period 100 µs i 600.000 ciklusa po prikazanoj niti. Maksimumi su od 3 do 7 µs. Onih 0 µs uz `/dev/cpu_dma_latency` je [zahtev PM QoS](https://docs.kernel.org/admin-guide/pm/cpuidle.html#power-management-quality-of-service-for-cpus) koji ograničava izbor stanja mirovanja. [Slika Windowsa 11](https://www.audio-linux.com/images/latency.jpg) pokazuje 2.151 µs u polju Absolute Maximum. [Klippel upozorava](https://www.klippel.de/dm/?page=details&pid=3639) da DPC Latency Checker od Windowsa 10 radi ograničeno. Taj broj izostavljam iz poređenja.
 
-U radu sa ETRAN-a iz 2021. prosečni pomaci dva mikrofonska ulaza bez grafičkog okruženja razlikuju se za 59 µs. Na Dellu je toliko trajala najsporija od 3.749 ponovnih predaja USB zahteva u osnovnoj probi. Na grafikonu možete da menjate stanje grafičkog okruženja na Raspberry Pi-ju i opterećenje Della.
+U radu sa ETRAN-a iz 2021. zaokruženi prosečni pomaci dve merne putanje bez grafičkog okruženja razlikuju se za 59 µs. Na Dellu je toliko trajala najsporija od 3.749 ponovnih predaja USB zahteva u osnovnoj probi. Na grafikonu možete da menjate stanje grafičkog okruženja na Raspberry Pi-ju i opterećenje Della.
 
 [Radovi iz Niša](https://linux.diyaudio.rs/dac/#nis) · [ETF Beograd i FTN Novi Sad](https://linux.diyaudio.rs/dac/#srbija) · [Infografika o 59 µs](https://linux.diyaudio.rs/dac/#dva-merenja)
 

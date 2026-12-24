@@ -6,7 +6,7 @@ R5.4 uses `7.3.9-5-liquorix-amd64`. The root filesystem should contain a single 
 
 The previous project's `update_kernel.sh` adapted the Live initrd with the antiX/MX tools `unpack-initrd` and `copy-initrd-modules`. A standard Debian initramfs cannot automatically replace the Live initrd.
 
-The restored `update_kernel.sh` currently checks the kernel and modules without changing them. It never updates the kernel or overwrites the initrd. Restoring the original procedure for a standalone checkout requires a separate test in an isolated tree. Check Live boot, the squashfs, overlay, ISO and loop modules and the complete BIOS and UEFI matrix. Until then the build uses the already validated kernel and initrd from the matching boot template.
+The `update_kernel.sh` script checks that the restored filesystem contains exactly one kernel image and a matching module directory. It does not load or test individual modules. It never updates the kernel or overwrites the initrd. Restoring the original procedure for a standalone checkout requires a separate test in an isolated tree. Check Live boot, the squashfs, overlay, ISO and loop modules and the complete BIOS and UEFI matrix. Until then the build uses the already validated kernel and initrd from the matching boot template.
 
 ## Decision after the measurements on 23 December 2026
 

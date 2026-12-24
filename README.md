@@ -47,9 +47,11 @@ Od 6.286 buđenja xHCI niti pod teretom, 6.234 su čekala najviše 5 µs. Preost
 
 [Bit-perfect bez audiofilske magle](docs/BIT-PERFECT.md) · [Interaktivni grafikon](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi) · [Zbirni podaci u CSV-u](docs/merenja-2026-12-23.csv)
 
-[Kako je nastao moj DAC i zašto sam ga izabrao](docs/DAC.md) · [Poruke sa oba foruma](https://linux.diyaudio.rs/dac/#forum) · [Radovi po autorima](https://linux.diyaudio.rs/dac/#literatura)
+[Kako je nastao moj DAC i zašto sam ga izabrao](docs/DAC.md) · [Poruke sa tri foruma](https://linux.diyaudio.rs/dac/#forum) · [Radovi po autorima](https://linux.diyaudio.rs/dac/#literatura)
 
 [Radovi iz Niša](https://linux.diyaudio.rs/dac/#nis) · [ETF Beograd i FTN Novi Sad](https://linux.diyaudio.rs/dac/#srbija) · [Infografika o 59 µs](https://linux.diyaudio.rs/dac/#dva-merenja)
+
+[Metalni Pavouk, 16 fotografija i šest oscilograma](https://linux.diyaudio.rs/dac/#metalni-pavouk) · [Gde nestade 47 zahteva?](https://linux.diyaudio.rs/bit-perfect/#isti-interval) · [Provera podataka](docs/check_windows.py)
 
 Zadržavamo Liquorix. Propust koji bi tražio poseban kernel nismo uspeli da ponovimo. Dalje sređujemo konkretne bagove i smanjujemo ISO gde to možemo bez gubitka funkcija i podrške za hardver. AI mi pomaže u analizi, probama i dokumentovanju. Šta ostaje u sistemu odlučujem ja.
 
@@ -63,18 +65,18 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 [Preuzmi diya.iso sa Google Drive-a](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link)
 
-Stalni link i naziv ISO-a ne menjaju se; autor ručno rotira verzije.
+Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
 | ISO sa Drive-a | R5.4, 23. decembar 2026. |
 |---|---|
 | GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24. decembar 2026. |
 | Fajl | `diya.iso` |
-| Veličina | 1.625.030.656 bajta (1,51 GiB) |
+| Veličina | 1.625.030.656 bajtova (1,51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
 | MD5 | `27e64130392b17b77d6a521f8a08e3b2` |
 | SHA256 | `1bb18ad48a21bd7288b69dabe5d0e185946fe1b70bfe4bd3da28364a564a5d4c` |
 
-R5.4 je dvojezično izdanje, isprobano u QEMU-u i instalirano na autorovom Dellu. Od R5.1 je manje za 398.458.880 bajta (oko 19,7%). Vidi [beleške o izdanju](docs/R5.4.md) za obim i ograničenja proba.
+R5.4 je dvojezično izdanje, isprobano u QEMU-u i instalirano na autorovom Dellu. Od R5.1 je manje za 398.458.880 bajtova (oko 19,7%). Vidi [beleške o izdanju](docs/R5.4.md) za obim i ograničenja proba.
 
 Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
 
@@ -85,7 +87,7 @@ md5sum diya.iso
 sha256sum diya.iso
 ```
 
-ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi MX Live USB Maker, Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
+Live sistem možeš da probaš bez instalacije na disk. Sačuvaj podatke sa fleša i proveri koji uređaj biraš. Za upis slike koristi MX Live USB Maker, Rufus ili balenaEtcher. Ako na flešu već imaš [Ventoy](https://www.ventoy.net/en/doc_start.html), samo kopiraj `diya.iso` na particiju sa ostalim slikama. Prva instalacija Ventoya može obrisati fleš.
 
 ## Napravi ISO bez GitHub naloga
 

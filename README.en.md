@@ -23,7 +23,7 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 - Xfce with a custom theme, fonts, icons and panel. Select English (USA, default) or Serbian (Latin script) at boot; the Live desktop, installer and installed GUI follow the selected language. The shell and text console remain US English. Some upstream applications use Croatian or English where Serbian Latin is unavailable.
 - Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
 
-The Serbian GUI uses natural terminology (Copy, Paste, Tab, Sound Mixer and Browse Network), with reviewed MX Updater, Qt and Flameshot translations. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
+In Serbian, Xfce uses labels such as Kopiraj (Copy), Nalepi (Paste) and Pregled mreže (Browse Network). We also reviewed the translations in MX Updater, Qt applications and Flameshot. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
 
 ### What waited five microseconds?
 
@@ -47,9 +47,11 @@ Under load, 6,234 of 6,286 matched xHCI wake-ups waited at most 5 µs. The other
 
 [Full bit-perfect and timing report](docs/BIT-PERFECT.en.md) · [Interactive chart](https://linux.diyaudio.rs/en/bit-perfect/#pet-mikrosekundi) · [Histogram data (CSV)](docs/merenja-2026-12-23.csv)
 
-[How we built the DAC and why I chose it](docs/DAC.en.md) · [Posts from both forums](https://linux.diyaudio.rs/en/dac/#forum) · [Research by author](https://linux.diyaudio.rs/en/dac/#literatura)
+[How we built the DAC and why I chose it](docs/DAC.en.md) · [Posts from all three forums](https://linux.diyaudio.rs/en/dac/#forum) · [Research by author](https://linux.diyaudio.rs/en/dac/#literatura)
 
 [Niš studies](https://linux.diyaudio.rs/en/dac/#nis) · [ETF Belgrade and FTN Novi Sad](https://linux.diyaudio.rs/en/dac/#srbija) · [Interactive 59 µs chart](https://linux.diyaudio.rs/en/dac/#dva-merenja)
+
+[The metal Pavouk, 16 photos and six scope captures](https://linux.diyaudio.rs/en/dac/#metalni-pavouk) · [Where did 47 requests go?](https://linux.diyaudio.rs/en/bit-perfect/#isti-interval) · [Verify the data](docs/check_windows.py)
 
 We're keeping Liquorix. We couldn't reproduce a fault that would justify a custom kernel. Maintenance now focuses on specific bugs and reducing image size while retaining features and hardware support. I use AI to help with analysis, testing and documentation. I decide what ships.
 
@@ -85,7 +87,7 @@ md5sum diya.iso
 sha256sum diya.iso
 ```
 
-You can try the Live system without installing it to disk. Write the image with MX Live USB Maker, Rufus, balenaEtcher or Ventoy. Check the target drive first. Writing the image can erase the contents of the USB stick.
+Try the live system without installing it. Back up your USB stick and check which drive you selected. Write the image with MX Live USB Maker, Rufus or balenaEtcher. If the stick already runs [Ventoy](https://www.ventoy.net/en/doc_start.html), copy `diya.iso` to the partition containing your other images. Installing Ventoy for the first time can erase the stick.
 
 ## Build the ISO without a GitHub account
 

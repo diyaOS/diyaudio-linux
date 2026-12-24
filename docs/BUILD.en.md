@@ -2,7 +2,7 @@
 
 # Building diyaudio.rs Linux
 
-This process restores the approach used by the earlier project, described in [Mikorist's blog](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/) and on the [forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Both originals are in Serbian.
+These steps rebuild an ISO from the published snapshot. The original approach is documented on [Mikorist's blog](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/) and on the [forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/). Both originals are in Serbian.
 
 ## Prebuilt ISO
 
@@ -45,7 +45,7 @@ The clone includes `manifests/r5.4.sha256`. Setup downloads the root filesystem 
 
 With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.4` command uses the public release URLs directly.
 
-The files stay in `downloads/r5.4/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks for matching modules and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
+The files stay in `downloads/r5.4/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
 
 ### Verify the local image
 
@@ -58,6 +58,8 @@ The result is `output/diya.iso`. Stay in the `diyaudio-linux` directory and chec
 A successful build prints `ISO created:` and the path. It checks the boot layout, then reads `linuxfs`, `vmlinuz` and `initrd.gz` back from the finished image and compares them with the inputs. The final output identifies the `.build-*` directory containing the checks.
 
 ### Graphical test in QEMU
+
+The `test_qemu.sh` script boots a live system with no installation target. We captured the installer screenshots in a separate virtual machine with a disk attached.
 
 For a graphical test, install all three packages. `qemu-system-x86` runs the virtual machine, `qemu-system-gui` provides the window and `ovmf` supplies UEFI firmware. Skip this step if you only want to build the ISO.
 

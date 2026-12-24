@@ -2,7 +2,7 @@
 
 # Izgradnja diyaudio.rs Linux
 
-Postupak vraćen prema nekadašnjem projektu, opisanom u [Mikoristovom blogu](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/) i na [forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/).
+Ovako od objavljenog snimka sistema pravimo ISO. Kako je nastao prvi postupak opisao sam [na blogu](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/) i na [forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/).
 
 ## Gotov ISO
 
@@ -45,7 +45,7 @@ Klon već sadrži manifest `manifests/r5.4.sha256`. Skripta preuzima rootfs i bo
 
 Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.4` koristi javne adrese tog izdanja direktno.
 
-Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava module i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
+Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
 
 ### Provera lokalne slike
 
@@ -58,6 +58,8 @@ Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri
 Uspešan build ispisuje `ISO created:` i putanju. Pre toga proverava raspored pokretanja, čita iz gotovog ISO-a `linuxfs`, `vmlinuz` i `initrd.gz` i poredi ih sa ulazima. Pomoćni fajlovi ostaju u direktorijumu `.build-*` navedenom na kraju ispisa.
 
 ### Grafička proba u QEMU-u
+
+Skripta `test_qemu.sh` pokreće Live sistem bez ciljnog diska. Slike instalatera u galeriji snimljene su u zasebnoj virtuelnoj mašini sa priključenim diskom.
 
 Za probu u grafičkoj sesiji instaliraj sva tri paketa. `qemu-system-x86` pokreće mašinu, `qemu-system-gui` daje prozor, a `ovmf` omogućava UEFI. Za samu izradu ISO-a možeš preskočiti ovaj korak.
 
