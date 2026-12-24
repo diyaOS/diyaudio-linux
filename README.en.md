@@ -29,7 +29,7 @@ The Serbian GUI uses natural terminology (Copy, Paste, Tab, Sound Mixer and Brow
 
 I turn the volume down in the player. The DAC still says 44.1 kHz. I've changed the sample values and the display is quite correctly showing what it showed before. To verify bit-perfect playback I'd have to compare samples at the receiver. This time we were looking at timing.
 
-On 23 December 2026 we traced the USB thread and request resubmission on a Dell OptiPlex 3050 Micro with an Amanero Combo384. Chrome was playing stereo PCM via PipeWire at 48 kHz on Liquorix 7.3.9-5.
+On 23 December 2026, using R5.1 with local fixes, we traced the USB thread and request resubmission on a Dell OptiPlex 3050 Micro with an Amanero Combo384. Chrome was playing stereo PCM via PipeWire at 48 kHz on Liquorix 7.3.9-5.
 
 | Host measurement | No added load | Under load |
 |---|---:|---:|
@@ -55,14 +55,15 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 ## Download
 
-**1. Get the prebuilt ISO**
+### Prebuilt ISO on Drive
 
 [Download diya.iso from Google Drive](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link)
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Current ISO | R5.4, 23 December 2026 |
+| Drive ISO | R5.4, 23 December 2026 |
 |---|---|
+| GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24 December 2026 |
 | File | `diya.iso` |
 | Size | 1,625,030,656 bytes (1.51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
@@ -82,13 +83,22 @@ sha256sum diya.iso
 
 You can try the Live system without installing it to disk. Write the image with MX Live USB Maker, Rufus, balenaEtcher or Ventoy. Check the target drive first. Writing the image can erase the contents of the USB stick.
 
-**2. Build your own ISO**
-
-[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [rootfs, boot ISO, SHA256](manifests/r5.4.sha256)
+## Build the ISO without a GitHub account
 
 If I can build an ISO only in my own working directory, what I have is a well-configured computer. When I can start in an empty directory, I also have a way to rebuild the distribution.
 
-On Debian or MX Linux install the tools in the [build guide](docs/BUILD.en.md), then run
+[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [SHA256](manifests/r5.4.sha256) · [Full build guide](docs/BUILD.en.md)
+
+### Build tools
+
+The download uses public HTTPS. No GitHub account, token, SSH key or `gh` client is needed. On Debian 13 or MX 25, use a regular account with local `sudo` privileges. Allow at least 20 GB of free space on a Linux filesystem such as ext4.
+
+```bash
+sudo apt update
+sudo apt install bash ca-certificates coreutils curl diffutils gawk git python3 sed squashfs-tools tar xorriso zstd
+```
+
+Start in a directory that does not already contain a `diyaudio-linux` folder. Run each line in order and stop if a command fails. Run both scripts as your regular user, without a `sudo` prefix.
 
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
@@ -97,22 +107,36 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-`setup_root.sh` locates the latest published stable [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases), downloads the root filesystem archive and boot template, checks SHA256 and extracts them. `build.sh` produces `output/diya.iso` with MD5 and SHA256 checksums.
+The clone includes the manifest. `./setup_root.sh r5.4` selects R5.4 and downloads two files. Without an argument, the script asks GitHub for the latest stable release. If `sudo` prompts you, enter your local Linux password.
 
-To try it in QEMU, run
+The result is `output/diya.iso`. Stay in the `diyaudio-linux` directory and check both local checksums. Both checks should report success, for example “diya.iso: OK” in English. The SHA256 and MD5 on the download page apply only to the ready-made Drive ISO. A local build can have a different size and different checksums.
 
 ```bash
-./test_qemu.sh bios
-./test_qemu.sh uefi
+(cd output && sha256sum -c diya.iso.sha256 && md5sum -c diya.iso.md5)
 ```
 
-On 24 December 2026 we rebuilt the ISO from a clean clone using the r5.4 release files. It reached Xfce offline in QEMU with both BIOS and UEFI. All regular files in SquashFS match the master byte for byte. Modification times differ on 12 directories. Use the published ISO checksum for the Drive download. A local build has its own checksum.
+### Graphical test in QEMU
+
+For a graphical test, install all three packages. `qemu-system-x86` runs the virtual machine, `qemu-system-gui` provides the window and `ovmf` supplies UEFI firmware. Skip this step if you only want to build the ISO.
+
+```bash
+sudo apt install qemu-system-x86 qemu-system-gui ovmf
+```
+
+Start the BIOS test first. Once Xfce appears, shut down the guest from its menu before starting UEFI. Each test uses 4 GiB of RAM and four virtual CPUs. The `--offline` option disables networking. The script boots a live session without an installation disk.
+
+```bash
+./test_qemu.sh bios --offline
+./test_qemu.sh uefi --offline
+```
+
+On 24 December 2026, after publication, we started in an empty directory without GitHub credentials or cached archives. We cloned the repository, verified both SHA256 checksums, restored the root filesystem and built the ISO using these instructions. The new ISO reached Xfce in both offline QEMU tests, in English with BIOS and in Serbian Latin with UEFI.
 
 ## R5.4 in QEMU
 
 ![Xfce R5.4](screenshots/bios-desktop.jpg)
 
-[R5.4 in QEMU](screenshots/README.en.md) · [From the BIOS menu to the desktop (MP4, 35 s, 941393 B)](assets/diyaudio-linux-r54-boot.mp4)
+[R5.4 in QEMU](screenshots/README.en.md) · [From the BIOS menu to the desktop (MP4, 35 s, 941,393 B)](assets/diyaudio-linux-r54-boot.mp4)
 
 Captured offline from the final ISO. The video shows a sped-up boot in Serbian Latin. The installer shows a virtual disk.
 

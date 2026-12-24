@@ -2,7 +2,7 @@
 
 # Kernel i Live initrd
 
-Distribucija koristi poslednji kompatibilni Liquorix kernel. U rootfs-u je predviđen jedan kernel sa pripadajućim modulima. Live `antiX/vmlinuz` i `antiX/initrd.gz` moraju poticati iz iste proverene generacije kao rootfs.
+R5.4 koristi `7.3.9-5-liquorix-amd64`. U rootfs-u je predviđen jedan kernel sa pripadajućim modulima. Live `antiX/vmlinuz` i `antiX/initrd.gz` moraju poticati iz iste proverene generacije kao rootfs.
 
 U prethodnom projektu `update_kernel.sh` koristio je antiX/MX alate `unpack-initrd` i `copy-initrd-modules` za prilagođavanje Live initrd-a. Redovan Debian initramfs nije automatska zamena za Live initrd.
 
@@ -10,7 +10,7 @@ Obnovljeni `update_kernel.sh` trenutno radi samo neinvazivnu proveru kernela i m
 
 ## Šta je odlučeno posle merenja 23. decembra 2026.
 
-Zadržavamo Liquorix 7.3.9-5 i proverena audio podešavanja. Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 tokom PCM reprodukcije nismo ustanovili ponovljiv kvar koji bi opravdao poseban kernel. Ovim je eksperiment završen.
+Zadržavamo Liquorix 7.3.9-5 i proverena audio podešavanja. Na R5.1 sa lokalnim ispravkama, na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 tokom PCM reprodukcije nismo ustanovili ponovljiv kvar koji bi opravdao poseban kernel. Ovim je eksperiment završen.
 
 [Izveštaj sa metodom i ograničenjima](BIT-PERFECT.md) · [Raspodele pojedinačnih vremena](merenja-2026-12-23.csv) · [Šta znači 5 µs](https://linux.diyaudio.rs/bit-perfect/#pet-mikrosekundi)
 

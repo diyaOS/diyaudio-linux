@@ -179,7 +179,9 @@ We compared the USB and sound directories in the 7.3.9 and v7.3.9-lqx5 source tr
 
 PDS groups some FIFO priorities in the same queue. We had good reason to check whether the threads were holding each other up. We couldn't reproduce a dropout attributable to that in these tests. Switching to PREEMPT_RT would also require retesting graphics and HDMI. If I hear a click when pausing DSD, I'll first try to reproduce it. The PCM test leaves that question open.
 
-**We're keeping Liquorix 7.3.9-5 and the tested audio settings.** This concludes our investigation of a separate kernel. We have a starting point if a repeatable issue turns up. At the time of testing R5.1 is the public release. R5.2 is a working revision.
+**We're keeping Liquorix 7.3.9-5 and the tested audio settings.** This concludes our investigation of a separate kernel. We have a starting point if a repeatable issue turns up.
+
+We measured USB and PipeWire on 23 December 2026 using R5.1 with local fixes. After installing R5.4 on the same Dell, I listened to music under maximum load without interruption. The tables report the R5.1 measurements.
 
 We check routine updates every two to three months. Next come specific bug fixes and reductions in ISO size where practical. We measure the finished image, keeping SquashFS XZ, 1 MiB blocks and dictionary and the x86 BCJ filter. We check both live and installed systems. After all, I still want to watch a movie on that same computer.
 

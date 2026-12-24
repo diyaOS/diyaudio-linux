@@ -75,4 +75,6 @@ U Xfce-u otvori terminal kao običan korisnik. Izaberi jednu komandu iz tabele i
 | GIMP | `/usr/local/bin/diya-app gimp` |
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
 
-Web je već tu. U prozoru za izbor pregledača klikni na Firefox ESR ili Google Chrome i potvrdi dugmetom Instaliraj. Izabrani pregledač preuzima linkove i HTML fajlove. Ako hoćeš da vratiš Web, otvori isti prozor i izaberi Web. Za Viber koristi viber.sh, jer komanda viber služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekaj da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvori Writer, Calc ili Impress.
+Web je već tu. U prozoru za izbor pregledača klikni na Firefox ESR ili Google Chrome i potvrdi dugmetom Instaliraj. Izabrani pregledač preuzima linkove i HTML fajlove. Ako hoćeš da vratiš Web, otvori isti prozor i izaberi Web. Za Viber koristi `viber.sh`, jer komanda `viber` služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekaj da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvori Writer, Calc ili Impress.
+
+[Instalacija sistema i programa](https://linux.diyaudio.rs/instalacija/#dodatni-programi) · [Pravljenje ISO-a i proba u QEMU-u](BUILD.md)

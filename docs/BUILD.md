@@ -17,30 +17,72 @@ sha256sum diya.iso
 
 GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok je Google Drive namenjen gotovom ISO-u.
 
-## Status
+## R5.4 iz čistog klona
 
-R5.4, 23. decembar 2026: 1.625.030.656 bajta. Isti Liquorix 7.3.9-5 i XZ recept, dvojezični Live i instalater. Lokalni integritet proverili smo, a fizičku instalaciju autor je potvrdio.
+ISO je napravljen 23. decembra 2026. GitHub izdanje r5.4 objavljeno je 24. decembra 2026. [Izdanje i fajlovi](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
 
-Od fajlova iz izdanja r5.4 napravili smo ISO iz čistog klona 24. decembra 2026. U QEMU-u je stigao do Xfce-a i preko BIOS-a i preko UEFI-ja, bez mreže. Sadržaj svih redovnih fajlova u SquashFS-u poklapa se sa masterom. Razlikuju se vremena izmene 12 direktorijuma. Za proveru gotovog ISO-a sa Drive-a koristi njegov SHA256. Lokalni build ima drugu sumu. [Rezultati i ograničenja](R5.4.md).
+### Alati za izradu ISO-a
 
-## Kako se koristi nakon objavljivanja release-a
+Za preuzimanje je dovoljan HTTPS. Ne treba ti GitHub nalog, token, SSH ključ ni `gh`. Na Debianu 13 ili MX 25 koristi običan korisnički nalog sa pravom na `sudo`. Planiraj bar 20 GB slobodnog prostora na Linux particiji, recimo ext4.
 
-Na Debian/MX sistemu potrebni su Git, curl, Python 3, GNU tar, zstd, squashfs-tools, xorriso, sudo, QEMU i opcioni OVMF za UEFI. Pre instalacije zavisnosti proveriti pakete svoje distribucije. Potrebno je više slobodnog prostora od veličine samog završnog ISO-a; planirati najmanje 20 GB za preuzete arhive, raspakovani sistem i privremene provere.
+```bash
+sudo apt update
+sudo apt install bash ca-certificates coreutils curl diffutils gawk git python3 sed squashfs-tools tar xorriso zstd
+```
+
+### Kloniranje i izrada
+
+Počni u direktorijumu u kome nema fascikle `diyaudio-linux`. Pokreći komande redom, jednu po jednu. Ako neka prijavi grešku, tu stani. Obe skripte pokreni bez `sudo` ispred imena.
 
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
 ./setup_root.sh r5.4
 ./build.sh
-./test_qemu.sh bios
-./test_qemu.sh uefi
 ```
 
-`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Za R5.4 pokreni `./setup_root.sh r5.4`. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
+Klon već sadrži manifest `manifests/r5.4.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.722.611.472 bajta, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
 
-`build.sh` proverava uparenost kernela i Live predloška, pakuje rootfs u SquashFS i preuzima postojeću BIOS/UEFI strukturu iz boot predloška. Izlaz je `output/diya.iso`, uz SHA256 i MD5. Ne menja instalirani sistem niti boot predložak.
+Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.4` koristi javne adrese tog izdanja direktno.
 
-`test_qemu.sh` otvara ISO bez povezivanja fizičkog diska. Podrazumevani je NAT; opcija `--offline` isključuje mrežu. Ovo nije zamena za punu instalacionu matricu ili proveru na stvarnom hardveru.
+Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava module i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
+
+### Provera lokalne slike
+
+Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri obe sume. Za obe provere očekuj „diya.iso: U redu“ ili „diya.iso: OK“, zavisno od jezika terminala. SHA256 i MD5 na stranici za preuzimanje važe samo za gotov ISO sa Drive-a. Lokalno napravljena slika može imati drugu veličinu i druge sume.
+
+```bash
+(cd output && sha256sum -c diya.iso.sha256 && md5sum -c diya.iso.md5)
+```
+
+Uspešan build ispisuje `ISO created:` i putanju. Pre toga proverava raspored pokretanja, čita iz gotovog ISO-a `linuxfs`, `vmlinuz` i `initrd.gz` i poredi ih sa ulazima. Pomoćni fajlovi ostaju u direktorijumu `.build-*` navedenom na kraju ispisa.
+
+### Grafička proba u QEMU-u
+
+Za probu u grafičkoj sesiji instaliraj sva tri paketa. `qemu-system-x86` pokreće mašinu, `qemu-system-gui` daje prozor, a `ovmf` omogućava UEFI. Za samu izradu ISO-a možeš preskočiti ovaj korak.
+
+```bash
+sudo apt install qemu-system-x86 qemu-system-gui ovmf
+```
+
+Pokreni prvo BIOS. Kad vidiš Xfce, ugasi virtuelnu mašinu iz njenog menija. Tek tada pokreni UEFI. Svaka proba koristi 4 GiB RAM-a i četiri virtuelna procesora. Opcija `--offline` isključuje mrežu. Skripta pokreće Live sistem bez diska za instalaciju.
+
+```bash
+./test_qemu.sh bios --offline
+./test_qemu.sh uefi --offline
+```
+
+Bez `--offline` gost dobija NAT. Skripta koristi KVM kada je dostupan, inače sporiju softversku emulaciju. Ako nema prozora, proveri `qemu-system-x86_64 -display help`. Potraži `gtk` ili `sdl`. Ako vidiš samo `none` i `curses`, proveri da li je instaliran `qemu-system-gui`.
+
+### Ako ponavljaš postupak
+
+Ako se preuzimanje prekine pre raspakivanja, ponovi `./setup_root.sh r5.4`. Skripta ponovo proverava već preuzete fajlove. Ako je obnova već uspela, za nastavak koristi `./build.sh`. Skripte neće prepisati postojeći `root-mx25/`, `.release-tag` ili završne fajlove u `output/`. Za potpuno novu probu koristi drugi prazan direktorijum.
+
+### Šta smo proverili
+
+Posle objave smo 24. decembra 2026. krenuli od praznog direktorijuma, bez GitHub naloga i keširanih arhiva. Kloniranje, provera SHA256, vraćanje rootfs-a i izrada ISO-a prošli su po ovom uputstvu. Novi ISO smo bez mreže podigli do Xfce-a u QEMU-u, preko BIOS-a na engleskom i preko UEFI-ja na srpskom.
+
+ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovom SquashFS-u sadržaj svih redovnih fajlova poklopio se sa masterom. Razlikovala su se vremena izmene 12 direktorijuma. Veličina iz ove probe nije uslov za uspešan build. [Rezultati i ograničenja](R5.4.md)
 
 ## Stalni format
 
@@ -50,7 +92,7 @@ cd diyaudio-linux
 - ISO: SquashFS sa XZ, blok 1 MiB, rečnik 1 MiB, x86 BCJ. Maksimalna veličina 2039099392 bajta. Kompresija distribucije ostaje ista.
 - Rootfs za prenos se pakuje Zstandard-om kao i ranije. GitHub zahteva da pojedinačni release asset bude manji od 2 GiB. Tačan nivo Zstandard kompresije bira se merenjem na odobrenoj kopiji, bez gubitka metapodataka. Ako jedan fajl ne stane, potreban je posebno testiran format delova; sadašnji pokretač očekuje jedan snapshot.
 
-## Validacija pre prvog javnog release-a
+## Provere za naredna izdanja
 
 1. Potvrditi lokalni master i veličinu ISO-a.
 2. Napraviti javni rootfs i boot predložak iz iste potvrđene slike. Ne prenositi privatne korisničke konfiguracije, pristupne podatke niti komponente čija redistribucija nije dozvoljena.

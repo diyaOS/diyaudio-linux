@@ -4,7 +4,7 @@
 
 Captured offline from the final ISO. The video shows a sped-up boot in Serbian Latin. The installer shows a virtual disk.
 
-[From the BIOS menu to the desktop (MP4, 35 s, 941393 B)](../assets/diyaudio-linux-r54-boot.mp4)
+[From the BIOS menu to the desktop (MP4, 35 s, 941,393 B)](../assets/diyaudio-linux-r54-boot.mp4)
 
 | | BIOS · English | UEFI · Srpski |
 |---|---|---|
@@ -13,3 +13,5 @@ Captured offline from the final ISO. The video shows a sped-up boot in Serbian L
 | Desktop | [EN](bios-desktop.jpg) | [SR](uefi-desktop.jpg) |
 | Installer | [EN](bios-installer.jpg) | [SR](uefi-installer.jpg) |
 | Disk selection | [EN](bios-disk.jpg) | [SR](uefi-disk.jpg) |
+
+[Website gallery](https://linux.diyaudio.rs/en/gallery/)

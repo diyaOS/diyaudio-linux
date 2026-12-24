@@ -173,7 +173,9 @@ Uporedili smo USB i sound direktorijume u izvornim stablima 7.3.9 i v7.3.9-lqx5.
 
 PDS pojedine FIFO prioritete grupiše u isti red. Imali smo razlog da pogledamo da li se niti međusobno zadržavaju. U ovim probama nismo uspeli da izazovemo prekid koji bismo tako objasnili. Za prelazak na PREEMPT_RT trebalo bi ponovo proveriti i grafiku i HDMI. A ako jednom čujem klik pri pauziranju DSD-a, prvo ću probati da ga ponovim. Ovom PCM probom to pitanje ostaje otvoreno.
 
-**Ostaju Liquorix 7.3.9-5 i proverena audio podešavanja.** Istraživanje zasebnog kernela ovde završavamo. Ako se pojavi ponovljiv problem, imaćemo od čega da krenemo. Javna verzija u trenutku merenja je R5.1. R5.2 je radna revizija.
+**Ostaju Liquorix 7.3.9-5 i proverena audio podešavanja.** Istraživanje zasebnog kernela ovde završavamo. Ako se pojavi ponovljiv problem, imaćemo od čega da krenemo.
+
+USB i PipeWire smo merili 23. decembra 2026. na R5.1 sa lokalnim ispravkama. Na istom Dellu sam posle instalacije R5.4 slušao muziku pod maksimalnim opterećenjem bez prekida. Brojke u tabelama ostaju rezultati merenja na R5.1.
 
 Redovne nadogradnje proveravamo na dva do tri meseca. Slede ispravke konkretnih grešaka i smanjenje ISO-a gde ima smisla. Uštedu merimo na konačnoj slici uz isti SquashFS XZ, blok i rečnik od 1 MiB i x86 BCJ. Proveravamo i Live i instalirani sistem. Posle svega, na tom istom računaru treba i film da se pogleda.
 

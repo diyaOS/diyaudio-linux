@@ -13,7 +13,7 @@ Select English (USA), the default, or Serbian Latin on the first boot screen. Th
 - GNOME Web (Epiphany), the default web browser, is included even on the live USB. It opens local HTML files offline; remote sites require a connection.
 - Strawberry Music Player, Album Player, VLC and the existing audio outputs are available for music and movies. Check your selected audio device and volume before playback.
 - Thunar handles files with picture and video thumbnails. Ristretto opens pictures and Mousepad opens text. Your home folder includes the blue Projects folder.
-- FileZilla, qBittorrent, Flameshot and the other included tools are in their respective Applications menu categories.
+- FileZilla, qBittorrent, Flameshot and the other included tools are in their respective Apps menu categories.
 
 ## Add applications without the terminal
 
@@ -75,4 +75,6 @@ Open a terminal as your regular user in Xfce. Run one command from the table and
 | GIMP | `/usr/local/bin/diya-app gimp` |
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
 
-Web is already installed. Select Firefox ESR or Google Chrome in the chooser and click Install. The chosen browser handles links and HTML files. Select Web again to switch back. Use viber.sh to launch Viber. The command viber manages backup and restore. For LibreOffice, wait for MX to install Java and the suite, then open Writer, Calc or Impress from Office.
+Web is already installed. Select Firefox ESR or Google Chrome in the chooser and click Install. The chosen browser handles links and HTML files. Select Web again to switch back. Use `viber.sh` to launch Viber. The command `viber` manages backup and restore. For LibreOffice, wait for MX to install Java and the suite, then open Writer, Calc or Impress from Office.
+
+[Installing the system and applications](https://linux.diyaudio.rs/en/installation/#dodatni-programi) · [Building the ISO and testing in QEMU](BUILD.en.md)

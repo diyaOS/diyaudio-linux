@@ -4,7 +4,7 @@
 
 Snimljeno sa konačnog ISO-a, bez mreže. Video prikazuje ubrzano pokretanje na srpskom. Disk u instalateru je virtuelan.
 
-[Od BIOS menija do radne površine (MP4, 35 s, 941393 B)](../assets/diyaudio-linux-r54-boot.mp4)
+[Od BIOS menija do radne površine (MP4, 35 s, 941.393 B)](../assets/diyaudio-linux-r54-boot.mp4)
 
 | | BIOS · English | UEFI · Srpski |
 |---|---|---|
@@ -13,3 +13,5 @@ Snimljeno sa konačnog ISO-a, bez mreže. Video prikazuje ubrzano pokretanje na 
 | Radna površina | [EN](bios-desktop.jpg) | [SR](uefi-desktop.jpg) |
 | Instalater | [EN](bios-installer.jpg) | [SR](uefi-installer.jpg) |
 | Izbor diska | [EN](bios-disk.jpg) | [SR](uefi-disk.jpg) |
+
+[Galerija na sajtu](https://linux.diyaudio.rs/galerija/)

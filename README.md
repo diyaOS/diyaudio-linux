@@ -29,7 +29,7 @@ Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Preg
 
 Smanjim ton u plejeru. Na DAC-u je i dalje 44,1 kHz. Promenio sam vrednosti uzoraka, a displej sasvim tačno pokazuje isto što i pre toga. Da bih potvrdio bit-perfect, morao bih da uporedim uzorke na prijemniku. Ovog puta smo gledali na sat.
 
-Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 merili smo čekanje USB niti i ponovnu predaju USB zahteva dok je Chrome puštao muziku preko PipeWire-a. Stereo PCM, 48 kHz, Liquorix 7.3.9-5, 23. decembar 2026.
+Za ovo merenje koristili smo R5.1 sa lokalnim ispravkama. Na Dellu OptiPlex 3050 Micro sa Amanerom Combo384 merili smo čekanje USB niti i ponovnu predaju USB zahteva dok je Chrome puštao muziku preko PipeWire-a. Stereo PCM, 48 kHz, Liquorix 7.3.9-5, 23. decembar 2026.
 
 | Merenje na računaru | Bez dodatnog tereta | Pod teretom |
 |---|---:|---:|
@@ -55,14 +55,15 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 ## Preuzimanje
 
-**1. Gotov ISO (najjednostavnije)**
+### Gotov ISO sa Drive-a
 
 [Preuzmi diya.iso sa Google Drive-a](https://drive.google.com/file/d/14fCpKDDwaYW9FMTdBL4Veb6XSttrpHS-/view?usp=share_link)
 
 Stalni link i naziv ISO-a ne menjaju se; autor ručno rotira verzije.
 
-| Trenutni ISO | R5.4, 23. decembar 2026. |
+| ISO sa Drive-a | R5.4, 23. decembar 2026. |
 |---|---|
+| GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24. decembar 2026. |
 | Fajl | `diya.iso` |
 | Veličina | 1.625.030.656 bajta (1,51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
@@ -82,13 +83,22 @@ sha256sum diya.iso
 
 ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis na USB koristi MX Live USB Maker, Rufus, balenaEtcher ili Ventoy. Proveri koji disk biraš: zapis slike može obrisati sadržaj fleša.
 
-**2. Napravi ISO sam**
-
-[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [rootfs, boot ISO, SHA256](manifests/r5.4.sha256)
+## Napravi ISO bez GitHub naloga
 
 Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
-Na Debian/MX Linux sistemu, prvo instaliraj potrebne alate prema [uputstvu za build](docs/BUILD.md), zatim:
+[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [SHA256](manifests/r5.4.sha256) · [Detaljno uputstvo](docs/BUILD.md)
+
+### Alati za izradu ISO-a
+
+Za preuzimanje je dovoljan HTTPS. Ne treba ti GitHub nalog, token, SSH ključ ni `gh`. Na Debianu 13 ili MX 25 koristi običan korisnički nalog sa pravom na `sudo`. Planiraj bar 20 GB slobodnog prostora na Linux particiji, recimo ext4.
+
+```bash
+sudo apt update
+sudo apt install bash ca-certificates coreutils curl diffutils gawk git python3 sed squashfs-tools tar xorriso zstd
+```
+
+Počni u direktorijumu u kome nema fascikle `diyaudio-linux`. Pokreći komande redom, jednu po jednu. Ako neka prijavi grešku, tu stani. Obe skripte pokreni bez `sudo` ispred imena.
 
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
@@ -97,22 +107,36 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-Bez argumenta `setup_root.sh` automatski pronalazi poslednji objavljeni stabilni [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases), preuzima rootfs arhivu i boot predložak, proverava SHA256 i raspakuje ih. `build.sh` pravi `output/diya.iso`, uz MD5 i SHA256.
+Klon sadrži manifest. `./setup_root.sh r5.4` bira baš R5.4 i preuzima dve datoteke. Bez argumenta skripta traži najnovije stabilno izdanje na GitHubu. Ako `sudo` traži lozinku, to je lozinka lokalnog Linux naloga.
 
-Za probu u QEMU:
+Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri obe sume. Za obe provere očekuj „diya.iso: U redu“ ili „diya.iso: OK“, zavisno od jezika terminala. SHA256 i MD5 na stranici za preuzimanje važe samo za gotov ISO sa Drive-a. Lokalno napravljena slika može imati drugu veličinu i druge sume.
 
 ```bash
-./test_qemu.sh bios
-./test_qemu.sh uefi
+(cd output && sha256sum -c diya.iso.sha256 && md5sum -c diya.iso.md5)
 ```
 
-Od fajlova iz izdanja r5.4 napravili smo ISO iz čistog klona 24. decembra 2026. U QEMU-u je stigao do Xfce-a i preko BIOS-a i preko UEFI-ja, bez mreže. Sadržaj svih redovnih fajlova u SquashFS-u poklapa se sa masterom. Razlikuju se vremena izmene 12 direktorijuma. Za proveru gotovog ISO-a sa Drive-a koristi njegov SHA256. Lokalni build ima drugu sumu.
+### Grafička proba u QEMU-u
+
+Za probu u grafičkoj sesiji instaliraj sva tri paketa. `qemu-system-x86` pokreće mašinu, `qemu-system-gui` daje prozor, a `ovmf` omogućava UEFI. Za samu izradu ISO-a možeš preskočiti ovaj korak.
+
+```bash
+sudo apt install qemu-system-x86 qemu-system-gui ovmf
+```
+
+Pokreni prvo BIOS. Kad vidiš Xfce, ugasi virtuelnu mašinu iz njenog menija. Tek tada pokreni UEFI. Svaka proba koristi 4 GiB RAM-a i četiri virtuelna procesora. Opcija `--offline` isključuje mrežu. Skripta pokreće Live sistem bez diska za instalaciju.
+
+```bash
+./test_qemu.sh bios --offline
+./test_qemu.sh uefi --offline
+```
+
+Posle objave smo 24. decembra 2026. krenuli od praznog direktorijuma, bez GitHub naloga i keširanih arhiva. Kloniranje, provera SHA256, vraćanje rootfs-a i izrada ISO-a prošli su po ovom uputstvu. Novi ISO smo bez mreže podigli do Xfce-a u QEMU-u, preko BIOS-a na engleskom i preko UEFI-ja na srpskom.
 
 ## R5.4 u QEMU-u
 
 ![Xfce R5.4](screenshots/uefi-desktop.jpg)
 
-[R5.4 u QEMU-u](screenshots/README.md) · [Od BIOS menija do radne površine (MP4, 35 s, 941393 B)](assets/diyaudio-linux-r54-boot.mp4)
+[R5.4 u QEMU-u](screenshots/README.md) · [Od BIOS menija do radne površine (MP4, 35 s, 941.393 B)](assets/diyaudio-linux-r54-boot.mp4)
 
 Snimljeno sa konačnog ISO-a, bez mreže. Video prikazuje ubrzano pokretanje na srpskom. Disk u instalateru je virtuelan.
 
