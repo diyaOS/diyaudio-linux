@@ -49,6 +49,8 @@ Od 6.286 buđenja xHCI niti pod teretom, 6.234 su čekala najviše 5 µs. Preost
 
 [Kako je nastao moj DAC i zašto sam ga izabrao](docs/DAC.md) · [Poruke sa oba foruma](https://linux.diyaudio.rs/dac/#forum) · [Radovi po autorima](https://linux.diyaudio.rs/dac/#literatura)
 
+[Radovi iz Niša](https://linux.diyaudio.rs/dac/#nis) · [ETF Beograd i FTN Novi Sad](https://linux.diyaudio.rs/dac/#srbija) · [Infografika o 59 µs](https://linux.diyaudio.rs/dac/#dva-merenja)
+
 Zadržavamo Liquorix. Propust koji bi tražio poseban kernel nismo uspeli da ponovimo. Dalje sređujemo konkretne bagove i smanjujemo ISO gde to možemo bez gubitka funkcija i podrške za hardver. AI mi pomaže u analizi, probama i dokumentovanju. Šta ostaje u sistemu odlučujem ja.
 
 Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https://linux.diyaudio.rs/sistem/) · [zvuk i slika](https://linux.diyaudio.rs/zvuk/) · [hardver](https://linux.diyaudio.rs/hardver/) · [razvoj i AI](https://linux.diyaudio.rs/razvoj/).

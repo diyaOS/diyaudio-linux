@@ -214,7 +214,9 @@ Na našem Dellu je probna nit uz muziku, sa periodom 1 ms i FIFO prioritetom 10,
 
 AudioLinux [18] prikazuje [cyclictest na procesoru Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) sa prioritetom 98 i periodom od 100 µs. Na vidljivim redovima maksimumi su od 3 do 7 µs. [Snimak Windowsa 11 na istom računaru](https://www.audio-linux.com/images/latency.jpg) pokazuje 2.151 µs u programu DPC Latency Checker. DPC je posao koji drajver može da odloži posle prekida. Taj alat procenjuje kašnjenje takve obrade u Windowsu. Deljenjem ovih brojeva nećemo saznati koliko je puta jedan sistem brži.
 
-U jednom radu sa ETRAN-a dva proseka razlikuju se za 59 µs. Isti broj kod nas označava najdužu ponovnu predaju audio zahteva u osnovnoj probi. [Pogledajte obe postavke i rezultate.](https://linux.diyaudio.rs/dac/#nis)
+U radu sa ETRAN-a iz 2021. prosečni pomaci dva mikrofonska ulaza bez grafičkog okruženja razlikuju se za 59 µs. Na Dellu je toliko trajala najsporija od 3.749 ponovnih predaja USB zahteva u osnovnoj probi. Na grafikonu možete da menjate stanje grafičkog okruženja na Raspberry Pi-ju i opterećenje Della.
+
+[Radovi iz Niša](https://linux.diyaudio.rs/dac/#nis) · [ETF Beograd i FTN Novi Sad](https://linux.diyaudio.rs/dac/#srbija) · [Infografika o 59 µs](https://linux.diyaudio.rs/dac/#dva-merenja)
 
 ### Šta bih ponovio na istom računaru
 

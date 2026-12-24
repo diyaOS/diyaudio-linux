@@ -49,6 +49,8 @@ Under load, 6,234 of 6,286 matched xHCI wake-ups waited at most 5 µs. The other
 
 [How we built the DAC and why I chose it](docs/DAC.en.md) · [Posts from both forums](https://linux.diyaudio.rs/en/dac/#forum) · [Research by author](https://linux.diyaudio.rs/en/dac/#literatura)
 
+[Niš studies](https://linux.diyaudio.rs/en/dac/#nis) · [ETF Belgrade and FTN Novi Sad](https://linux.diyaudio.rs/en/dac/#srbija) · [Interactive 59 µs chart](https://linux.diyaudio.rs/en/dac/#dva-merenja)
+
 We're keeping Liquorix. We couldn't reproduce a fault that would justify a custom kernel. Maintenance now focuses on specific bugs and reducing image size while retaining features and hardware support. I use AI to help with analysis, testing and documentation. I decide what ships.
 
 [History](https://linux.diyaudio.rs/en/history/) · [System](https://linux.diyaudio.rs/en/system/) · [Audio and video](https://linux.diyaudio.rs/en/audio/) · [Hardware](https://linux.diyaudio.rs/en/hardware/) · [Development and AI](https://linux.diyaudio.rs/en/development/)

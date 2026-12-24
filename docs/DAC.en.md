@@ -57,29 +57,37 @@ That's a prediction from [Figure 14 of MT-013](https://www.analog.com/media/cn/t
 
 ## The experiments in Niš
 
-[Ana Đorđević, Marko Jelenković and Marko Ličanin, IEEESTEC 2010](https://ieee.elfak.rs/wp-content/uploads/2025/08/2010.pdf#page=91). They ran a 20-second sine sweep through an electrical loop and a room, using built-in audio and an external M-Audio ProFire 610. For each setup they took the earliest of 20 responses as the reference and measured the offsets of the remaining 19. The external interface produced smaller offsets in that setup. If all 20 arrive equally late the relative offset is zero even if the system has a considerable delay.
+[Ana Đorđević, Marko Jelenković and Marko Ličanin, IEEESTEC 2010](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). They ran a 20-second sine sweep through an electrical loop and a room, using built-in audio and an external M-Audio ProFire 610. For each setup they took the earliest of 20 responses as the reference and measured the offsets of the remaining 19. The external interface produced smaller offsets in that setup. If all 20 arrive equally late the relative offset is zero even if the system has a considerable delay.
 
 [Jelenković, Ćirić, Ličanin and Đorđević, ETRAN 2011](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=125). They aligned the responses in time and compared waveforms. Differences persisted after alignment. For our experiment we'd keep both the original capture and the aligned copy. Keep only the second and we've thrown away the timing evidence.
 
-[Marko Ličanin, Dejan Ćirić, Darko Mihajlov and Momir Praščević, ETRAN 2021, AK1.4](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). Raspberry Pi 4, two signal paths, ten captures in each of four conditions. These four means come from Figure 4 on pages 3 and 4.
+[Marko Ličanin, Dejan Ćirić, Darko Mihajlov and Momir Praščević, ETRAN 2021, AK1.4](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). Researchers from the Faculty of Electronic Engineering and the Faculty of Occupational Safety at the University of Niš used a Raspberry Pi 4 to record room impulse responses. They took ten recordings for each of two signal paths with the desktop on and another ten per path with it off. These four means come from Figure 4 on pages 3 and 4.
 
 | Measurement path | GUI on | GUI off | Difference of means |
 |---|---|---|---|
 | INMP441, MEMS over I²S | 25.473 ms | 13.383 ms | 12.090 ms |
 | BeyerDynamic, Tascam US-1x2 over USB | 47.771 ms | 13.442 ms | 34.329 ms |
 
-We computed the last column. The caption describes latency relative to the least delayed response. With the GUI off, the two published means are only 0.059 ms apart, or 59 µs. That is a difference between two means. In our baseline run 59 µs was the longest interval before an audio request was resubmitted. Exactly the same number. What does that prove about the sound? Nothing.
+Read across each row first. The mean offset fell by 12.090 ms for the MEMS microphone and 34.329 ms for the Tascam path. We calculated the differences in the last column from the published means. The caption describes latency relative to the least delayed response.
 
-They also launched the script differently, from the desktop or via SSH. It's worth repeating the test on the Dell under controlled conditions. It'll take more than somebody else's graph to make me remove Xfce.
+Now read down the GUI-off column. 13.442 ms − 13.383 ms = 0.059 ms = 59 µs. On the Dell running R5.1 only one of 3,749 USB audio resubmissions took that long. At least half took 12 µs or less and at least 99% took 34 µs or less. Under additional load the maximum was 55 µs across 3,702 resubmissions.
+
+[![Niš and Dell. Two mean offsets differ by 59 µs on the Raspberry Pi. One USB resubmission took that long on the Dell.](https://linux.diyaudio.rs/media/59us-en.png)](https://linux.diyaudio.rs/en/dac/#dva-merenja)
+
+[Interactive chart with the USB data and the Niš results](https://linux.diyaudio.rs/en/dac/#dva-merenja) · [PNG](https://linux.diyaudio.rs/media/59us-en.png) · [CSV](merenja-2026-12-23.csv)
+
+In Niš, 59 µs separates two means. On the Dell it was the single longest interval from a request being returned to the driver to its resubmission. To find out what came out of the DAC, we would have to measure its analogue outputs.
+
+Switching off the desktop also changed how the researchers launched the script. They switched from the desktop to SSH. On the Dell I'd start both runs from the same SSH terminal and change only whether the desktop is running. I haven't done that test yet. It'll take more than somebody else's graph to make me remove Xfce.
 
 ## Belgrade, Novi Sad and other Serbian sources
 
-When a paper mentions a DAC, look at the block diagram. In one experiment the converter is under test. In the next it simply drives a speaker so someone can measure a hall.
+The first four sources below are from the School of Electrical Engineering (ETF), University of Belgrade. When a paper mentions a DAC, look at the block diagram. In one experiment the converter is under test. In the next it simply drives a speaker so someone can measure a hall.
 
-- [Dragana Šumarac Pavlović, Electroacoustics laboratory manual, University of Belgrade, 2013](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf). Figure V7.7 shows how the audio interface is wired when measuring loudspeaker impedance. Move the return connection and the measurement covers a different circuit.
-- [Dušica Lukić, Measurement of the scattering coefficient, Belgrade, INFOTEH 2010](https://infoteh.etf.ues.rs.ba/zbornik/2010/radovi/F/F-13.pdf). A maximum-length sequence excites a physical model of a room. The captured response includes the space the sound travelled through.
-- [Jovana Protić, Miloš Bjelić and Miomir Mijić, Belgrade, INFOTEH 2018](https://infoteh.etf.ues.rs.ba/zbornik/2018/radovi/RSS-1/RSS-1-2.pdf). Their software maps direct sound coverage in a venue. Microphone position affects the result. To compare two kernels I'd start with an electrical loop.
-- [Đorđe Panin and colleagues, Belgrade, INFOTEH 2019](https://infoteh.etf.ues.rs.ba/zbornik/2019/radovi/SUP/SUP-3.pdf). A robotic arm, shaker, microphone and AD/DA interface measure musical instruments. The useful lesson here is to make positions reproducible and automate the test sequence.
+- [Dragana Šumarac Pavlović, Electroacoustics laboratory manual, ETF Belgrade, 2013](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf#page=81). Figure V7.7 shows how the audio interface is wired when measuring loudspeaker impedance. Move the return connection and the measurement covers a different circuit.
+- [Dušica Lukić, Measurement of the scattering coefficient, ETF Belgrade, INFOTEH 2010](https://infoteh.etf.ues.rs.ba/zbornik/2010/radovi/F/F-13.pdf). A maximum-length sequence excites a physical model of a room. The captured response includes the space the sound travelled through.
+- [Jovana Protić, Miloš Bjelić and Miomir Mijić, ETF Belgrade, INFOTEH 2018](https://infoteh.etf.ues.rs.ba/zbornik/2018/radovi/RSS-1/RSS-1-2.pdf). Their software maps direct sound coverage in a venue. Microphone position affects the result. To compare two kernels I'd start with an electrical loop.
+- [Đorđe Panin and colleagues, ETF Belgrade, INFOTEH 2019](https://infoteh.etf.ues.rs.ba/zbornik/2019/radovi/SUP/SUP-3.pdf). A robotic arm, shaker, microphone and AD/DA interface measure musical instruments. The useful lesson here is to make positions reproducible and automate the test sequence.
 - [Milan Vuletić, University of Novi Sad, bachelor's thesis, 2018](https://www.rt-rk.uns.ac.rs/sites/default/files/%D0%B7%D0%B0%D0%B2%D1%80%D1%88%D0%BD%D0%B8-%D1%80%D0%B0%D0%B4-%D0%9C%D0%B8%D0%BB%D0%B0%D0%BD-%D0%92%D1%83%D0%BB%D0%B5%D1%82%D0%B8%D1%9B_0.pdf). The verification setup for a Cirrus Logic CDB46L60-A1 USB-C audio platform varies modes, formats and operating systems across Windows 7, Windows 10, Mac OS X and Linux. Figure 8 includes an APx analyser. This is the closest match here for a compatibility test matrix. It doesn't report our P99 distribution.
 - [Bogdan Todorović, Novi Sad, 2026](https://zbornik.ftn.uns.ac.rs/index.php/zbornik/article/download/4447/4001/14838). An STM32 sound recorder with WAV storage, playback and an LM4871 amplifier. A compact example of how many stages remain even when we take the PC out of the picture.
 - [Dejan Ćirić, Audio systems, University of Niš](https://cit2018.elfak.ni.ac.rs/files/2-course/IAA_02_Audio_sistemi_ppt.pdf) and [Digital sound processing, RAF](https://raf.edu.rs/citaliste/clanci/multimedija/digitalna-obrada-zvuka/). Teaching and introductory material on sampling, harmonic distortion and intermodulation.
@@ -182,10 +190,10 @@ The number beside a username links to the post. The page link opens the surround
 
 Original titles are retained, with Cyrillic titles transliterated for lookup. The links lead to the original documents. Institutions or sites are credited where an individual byline could not be verified.
 
-- Ana Đorđević, Marko Jelenković, Marko Ličanin. [Ispitivanje latencije prilikom merenja impulsnog odziva prostorije kao akustičkog sistema](https://ieee.elfak.rs/wp-content/uploads/2025/08/2010.pdf#page=91). IEEESTEC, Niš, 2010, III and IV.
+- Ana Đorđević, Marko Jelenković, Marko Ličanin. [Ispitivanje latencije prilikom merenja impulsnog odziva prostorije kao akustičkog sistema](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). IEEESTEC, Niš, 2010, III and IV.
 - Marko Jelenković, Dejan Ćirić, Marko Ličanin, Ana Đorđević. [Ponovljivost merenja impulsnog odziva prostorije](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=125). ETRAN, Banja Vrućica, 2011, Figs. 5 and 6.
 - Marko Ličanin, Dejan Ćirić, Darko Mihajlov, Momir Praščević. [Analiza upotrebljivosti ekonomičnog audio hardvera prilikom snimanja impulsnih odziva prostorije](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). ETRAN 2021, AK1.4, Fig. 4, pp. 3 and 4.
-- Dragana Šumarac Pavlović. [Praktikum iz elektroakustike](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf). ETF Beograd, 2013, V7.7, ISBN 978-86-7225-053-4.
+- Dragana Šumarac Pavlović. [Praktikum iz elektroakustike](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf#page=81). ETF Beograd, 2013, V7.7, ISBN 978-86-7225-053-4.
 - Dušica Lukić. [Merenje koeficijenta difuznosti refleksija](https://infoteh.etf.ues.rs.ba/zbornik/2010/radovi/F/F-13.pdf). INFOTEH Jahorina, 2010, F-13, 1051-1055.
 - Jovana Protić, Miloš Bjelić, Miomir Mijić. [Softver za merenje pokrivanja direktnim zvukom u sistemima za ozvučavanje](https://infoteh.etf.ues.rs.ba/zbornik/2018/radovi/RSS-1/RSS-1-2.pdf). INFOTEH Jahorina, 2018, RSS-1-2.
 - Đorđe Panin, Aleksandar Jocić, Nikola Knežević, Miloš Bjelić, Kosta Jovanović, Dragana Šumarac Pavlović. [Realizacija automatizovanog sistema za snimanje akustičkih karakteristika muzičkih instrumenata sa rezonatorskom kutijom pomoću robotske ruke](https://infoteh.etf.ues.rs.ba/zbornik/2019/radovi/SUP/SUP-3.pdf). INFOTEH Jahorina, 2019, SUP-3, Fig. 2.

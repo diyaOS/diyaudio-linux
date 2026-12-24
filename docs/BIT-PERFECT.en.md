@@ -218,7 +218,9 @@ On our Dell the test thread woke up at most 142.253 µs late during music playba
 
 AudioLinux [18] shows [cyclictest on a Ryzen 5800X](https://www.audio-linux.com/images/latency_linux.jpg) at priority 98 with a 100 µs period. The visible rows show maxima from 3 to 7 µs. The [Windows 11 screenshot on the same machine](https://www.audio-linux.com/images/latency.jpg) shows 2,151 µs in DPC Latency Checker. A DPC is work a driver can defer after an interrupt. The tool estimates delays in that processing on Windows. Dividing these numbers won't tell us how much faster either system is.
 
-Two published ETRAN means differ by 59 µs. In our baseline run that same number was the maximum audio resubmission time. [Compare the setups and the results.](https://linux.diyaudio.rs/en/dac/#nis)
+In the 2021 ETRAN paper, the mean offsets for the two microphone paths with the desktop off differ by 59 µs. On the Dell, just one of the 3,749 USB resubmissions in the baseline run reached that maximum. Try changing the Raspberry Pi desktop setting and the Dell workload in the chart.
+
+[Niš studies](https://linux.diyaudio.rs/en/dac/#nis) · [ETF Belgrade and FTN Novi Sad](https://linux.diyaudio.rs/en/dac/#srbija) · [Interactive 59 µs chart](https://linux.diyaudio.rs/en/dac/#dva-merenja)
 
 ### What I would repeat on the same machine
 

@@ -57,26 +57,34 @@ To je predviđanje iz [modela na slici 14 u MT-013](https://www.analog.com/media
 
 ## Šta su merili u Nišu
 
-[Ana Đorđević, Marko Jelenković i Marko Ličanin, IEEESTEC 2010](https://ieee.elfak.rs/wp-content/uploads/2025/08/2010.pdf#page=91). Pustili su sinusni signal promenljive frekvencije u trajanju od 20 sekundi. Merili su električnu vezu i odziv prostorije sa integrisanim karticama i eksternom M-Audio ProFire 610. Od 20 snimaka po postavci uzeli su najraniji za referencu i izračunali pomeraj preostalih 19. Na toj postavci eksterna kartica imala je manje pomeraje. Ako svih 20 zakasni isto, ovakva relativna mera biće nula iako ceo sistem kasni.
+[Ana Đorđević, Marko Jelenković i Marko Ličanin, IEEESTEC 2010](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). Pustili su sinusni signal promenljive frekvencije u trajanju od 20 sekundi. Merili su električnu vezu i odziv prostorije sa integrisanim karticama i eksternom M-Audio ProFire 610. Od 20 snimaka po postavci uzeli su najraniji za referencu i izračunali pomeraj preostalih 19. Na toj postavci eksterna kartica imala je manje pomeraje. Ako svih 20 zakasni isto, ovakva relativna mera biće nula iako ceo sistem kasni.
 
 [Jelenković, Ćirić, Ličanin i Đorđević, ETRAN 2011](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=125). Poravnali su početke odziva i pogledali koliko se razlikuje talasni oblik. Razlika je ostala i posle poravnanja. Za našu probu to znači da se čuvaju i original i poravnata kopija. Ako sačuvamo samo drugu, izbrisali smo podatak koji smo došli da izmerimo.
 
-[Marko Ličanin, Dejan Ćirić, Darko Mihajlov i Momir Praščević, ETRAN 2021, AK1.4](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). Raspberry Pi 4, dve putanje, po deset snimaka u svakoj od četiri varijante. Ove četiri srednje vrednosti su sa slike 4, strane 3 i 4 rada.
+[Marko Ličanin, Dejan Ćirić, Darko Mihajlov i Momir Praščević, ETRAN 2021, AK1.4](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). Ekipa sa Elektronskog fakulteta i Fakulteta zaštite na radu Univerziteta u Nišu snimala je impulsni odziv prostorije na Raspberry Pi 4. Dve putanje, sa grafičkim okruženjem i bez njega, po deset snimaka u svakoj od četiri varijante. Ove četiri srednje vrednosti su sa slike 4, strane 3 i 4 rada.
 
 | Putanja merenja | GUI uključen | GUI isključen | Razlika srednjih vrednosti |
 |---|---|---|---|
 | INMP441, MEMS preko I²S | 25,473 ms | 13,383 ms | 12,090 ms |
 | BeyerDynamic, Tascam US-1x2 preko USB-a | 47,771 ms | 13,442 ms | 34,329 ms |
 
-Poslednja kolona je naš račun. U potpisu slike autori vezuju kašnjenje za najmanje zakašnjeni odziv. Kad se ugasi GUI, razmak između objavljenih srednjih vrednosti dve putanje iznosi svega 0,059 ms, odnosno 59 µs. To je razlika dva proseka. Kod nas je 59 µs maksimum vremena ponovne predaje audio zahteva u osnovnoj probi. Ista cifra do poslednje decimale. Šta smo time dokazali o zvuku? Ništa.
+Prvo čitam tabelu po redovima. Za MEMS je srednji pomak manji za 12,090 ms, za putanju preko Tascama za 34,329 ms. Te razlike u poslednjoj koloni izračunali smo iz objavljenih proseka. U potpisu slike autori vezuju kašnjenje za najmanje zakašnjeni odziv.
 
-U njihovoj probi menjao se i način pokretanja skripte, preko desktopa ili iz SSH terminala. Ima smisla to ponoviti na Dellu pod istim uslovima. Za brisanje Xfce-a iz distribucije trebaće malo više od tuđeg grafikona.
+Sad čitam kolonu „GUI isključen“ odozgo nadole. 13,442 ms − 13,383 ms = 0,059 ms = 59 µs. Na Dellu sa R5.1 je samo jedna od 3.749 ponovnih predaja USB audio zahteva trajala toliko. Bar polovina je završena za najviše 12 µs, a 99% za najviše 34 µs. Pod dodatnim opterećenjem maksimum je bio 55 µs u 3.702 predaje.
+
+[![Niš i Dell. U Nišu je 59 µs razlika dva proseka, na Dellu najduža ponovna predaja USB zahteva.](https://linux.diyaudio.rs/media/59us-sr.png)](https://linux.diyaudio.rs/dac/#dva-merenja)
+
+[Infografika sa stvarnim USB podacima i rezultatima iz Niša](https://linux.diyaudio.rs/dac/#dva-merenja) · [PNG](https://linux.diyaudio.rs/media/59us-sr.png) · [CSV](merenja-2026-12-23.csv)
+
+U Nišu je to razlika dva proseka. Na Dellu je to jedan najduži interval od vraćanja zahteva drajveru do ponovne predaje. Podudarile su se cifre. Da bismo saznali šta izlazi iz DAC-a, morali bismo da merimo i na njegovim analognim izlazima.
+
+Kad su isključili grafičko okruženje, promenili su i način pokretanja skripte. Sa desktopa su prešli na SSH. Na Dellu bih u obe probe pokrenuo istu skriptu iz istog SSH terminala i menjao samo stanje grafičkog okruženja. To još nisam probao. Za brisanje Xfce-a iz distribucije trebaće malo više od tuđeg grafikona.
 
 ## ETF, FTN i ostali radovi iz Srbije
 
 Kad se u radu pominje DAC, vredi pogledati blok šemu. Na jednoj slici DAC je predmet ispitivanja. Na sledećoj samo pobuđuje zvučnik preko kog neko meri salu.
 
-- [Dragana Šumarac Pavlović, Praktikum iz elektroakustike, ETF Beograd, 2013](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf). Na slici V7.7 vidi se šta tačno povezuje audio interfejs kad se meri impedansa zvučnika. Ako promenimo mesto na kom vraćamo signal, promenili smo i predmet merenja.
+- [Dragana Šumarac Pavlović, Praktikum iz elektroakustike, ETF Beograd, 2013](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf#page=81). Na slici V7.7 vidi se šta tačno povezuje audio interfejs kad se meri impedansa zvučnika. Ako promenimo mesto na kom vraćamo signal, promenili smo i predmet merenja.
 - [Dušica Lukić, Merenje koeficijenta difuznosti refleksija, ETF Beograd, INFOTEH 2010](https://infoteh.etf.ues.rs.ba/zbornik/2010/radovi/F/F-13.pdf). MLS pobuda i impulsni odziv fizičkog modela prostorije. Povratni signal sadrži i prostor kroz koji je prošao.
 - [Jovana Protić, Miloš Bjelić i Miomir Mijić, ETF Beograd, INFOTEH 2018](https://infoteh.etf.ues.rs.ba/zbornik/2018/radovi/RSS-1/RSS-1-2.pdf). Softver za merenje pokrivanja direktnim zvukom u sistemima za ozvučavanje. Položaj mikrofona ulazi u rezultat. Za poređenje dve verzije kernela prvo bih zatvorio električnu petlju.
 - [Đorđe Panin i saradnici, ETF Beograd, INFOTEH 2019](https://infoteh.etf.ues.rs.ba/zbornik/2019/radovi/SUP/SUP-3.pdf). Robotska ruka, pobuđivač, mikrofon i AD/DA interfejs za ispitivanje muzičkih instrumenata. Odavde bih pozajmio disciplinu ponovljivog položaja i automatizovan redosled proba.
@@ -182,10 +190,10 @@ Broj uz nadimak vodi na poruku. Poseban link otvara stranu teme sa ostatkom razg
 
 Naslovi su navedeni u originalu ili latinicom. Uz rad na ćirilici ostavio sam vezu do izvornog dokumenta. Naziv ustanove ili sajta koristim tamo gde nisam mogao da proverim lični potpis.
 
-- Ana Đorđević, Marko Jelenković, Marko Ličanin. [Ispitivanje latencije prilikom merenja impulsnog odziva prostorije kao akustičkog sistema](https://ieee.elfak.rs/wp-content/uploads/2025/08/2010.pdf#page=91). IEEESTEC, Niš, 2010, III i IV.
+- Ana Đorđević, Marko Jelenković, Marko Ličanin. [Ispitivanje latencije prilikom merenja impulsnog odziva prostorije kao akustičkog sistema](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=177). IEEESTEC, Niš, 2010, III i IV.
 - Marko Jelenković, Dejan Ćirić, Marko Ličanin, Ana Đorđević. [Ponovljivost merenja impulsnog odziva prostorije](https://www.elfak.ni.ac.rs/downloads/nnv/202021-01/ana-licanin-zahtev-istrazivac-pripravnik.pdf#page=125). ETRAN, Banja Vrućica, 2011, sl. 5 i 6.
 - Marko Ličanin, Dejan Ćirić, Darko Mihajlov, Momir Praščević. [Analiza upotrebljivosti ekonomičnog audio hardvera prilikom snimanja impulsnih odziva prostorije](https://www.etran.rs/2021/zbornik/Papers/004_AK_1.4.pdf#page=3). ETRAN 2021, AK1.4, sl. 4, str. 3 i 4.
-- Dragana Šumarac Pavlović. [Praktikum iz elektroakustike](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf). ETF Beograd, 2013, V7.7, ISBN 978-86-7225-053-4.
+- Dragana Šumarac Pavlović. [Praktikum iz elektroakustike](https://www.etf.bg.ac.rs/uploads/files/udzbenici/Praktikum_iz_elektroakustike.pdf#page=81). ETF Beograd, 2013, V7.7, ISBN 978-86-7225-053-4.
 - Dušica Lukić. [Merenje koeficijenta difuznosti refleksija](https://infoteh.etf.ues.rs.ba/zbornik/2010/radovi/F/F-13.pdf). INFOTEH Jahorina, 2010, F-13, 1051-1055.
 - Jovana Protić, Miloš Bjelić, Miomir Mijić. [Softver za merenje pokrivanja direktnim zvukom u sistemima za ozvučavanje](https://infoteh.etf.ues.rs.ba/zbornik/2018/radovi/RSS-1/RSS-1-2.pdf). INFOTEH Jahorina, 2018, RSS-1-2.
 - Đorđe Panin, Aleksandar Jocić, Nikola Knežević, Miloš Bjelić, Kosta Jovanović, Dragana Šumarac Pavlović. [Realizacija automatizovanog sistema za snimanje akustičkih karakteristika muzičkih instrumenata sa rezonatorskom kutijom pomoću robotske ruke](https://infoteh.etf.ues.rs.ba/zbornik/2019/radovi/SUP/SUP-3.pdf). INFOTEH Jahorina, 2019, SUP-3, sl. 2.
