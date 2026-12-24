@@ -8,5 +8,4 @@ Manifest dobija naziv `TAG.sha256` i sadrži SHA256 za tačno:
 - `diya-boot-template.iso`
 
 Manifest je deo Git repozitorijuma, ne učitava se naslepo sa iste lokacije kao arhiva. Dodaje se tek kada su oba release fajla pregledana i validirana.
-
-Trenutno nema objavljenog manifesta. `setup_root.sh` namerno odbija neodobrene snapshotove.
+Manifest `r5.4.sha256` odgovara proverenim fajlovima iz [izdanja R5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4).

@@ -18,10 +18,12 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 
 ### What's already set up
 
-- Album Player and the 2.18 renderer, direct ALSA output to the DAC, PipeWire for desktop sound and UPnP network playback.
+- Album Player and its renderer, direct ALSA output to the DAC, PipeWire for desktop sound and UPnP network playback.
 - VLC for films and HDMI, including display and subtitle settings.
-- Xfce with a custom theme, fonts, icons and panel. Boot menus and the installer use Serbian in Latin script. The desktop and applications use English. The [English installation guide](https://linux.diyaudio.rs/en/installation/) explains the original labels.
-- Conky and Flameshot for reporting issues on the forum. Boot from USB to try the system before installing.
+- Xfce with a custom theme, fonts, icons and panel. Select English (USA, default) or Serbian (Latin script) at boot; the Live desktop, installer and installed GUI follow the selected language. The shell and text console remain US English. Some upstream applications use Croatian or English where Serbian Latin is unavailable.
+- Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
+
+The Serbian GUI uses natural terminology (Copy, Paste, Tab, Sound Mixer and Browse Network), with reviewed MX Updater, Qt and Flameshot translations. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
 
 ### What waited five microseconds?
 
@@ -59,15 +61,19 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Current ISO | v2.0 (R5.1), 22 December 2026 |
+| Current ISO | R5.4, 23 December 2026 |
 |---|---|
 | File | `diya.iso` |
-| Size | 2,023,489,536 bytes (1.88 GiB) |
+| Size | 1,625,030,656 bytes (1.51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `4b0c1b37848b3e1f22a58411d8de0ae9` |
-| SHA256 | `88a0ccba70c8cbe52ff438ba302b4b4a2c5141543f7d2289ac85b85d9d1b6590` |
+| MD5 | `27e64130392b17b77d6a521f8a08e3b2` |
+| SHA256 | `1bb18ad48a21bd7288b69dabe5d0e185946fe1b70bfe4bd3da28364a564a5d4c` |
 
-R5.1 fixes MX Live USB Maker. The old local command now points to the APT package version. QEMU tests covered BIOS and UEFI Live boot, a full virtual USB write with checksum verification and booting the resulting USB in both modes. I've put R5.1 on Drive. Two earlier hardware tests used R5. The reference Dell now has an installed copy of R5.1 and was used for the PCM/USB trace on 23 December 2026. Other machines and audio modes remain to be tested. The checksums come from the locally validated ISO. The copy on Drive has not been independently downloaded again.
+R5.4 is the bilingual edition, tested in QEMU and installed on the author’s Dell. Compared with R5.1 it is 398,458,880 bytes smaller (about 19.7%). See [release notes](docs/R5.4.en.md) for test scope and limitations.
+
+On my Dell OptiPlex 3050 Micro, music played without interruption under maximum load. Even when other tasks keep the CPU busy, the next block of audio has to arrive before the buffer runs dry. A missed deadline can cause an audible dropout. This was my listening experience with R5.4. The USB and PipeWire measurements were made on R5.1.
+
+**[Browsers, Viber and LibreOffice](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
 
 ```bash
 md5sum diya.iso
@@ -78,7 +84,7 @@ You can try the Live system without installing it to disk. Write the image with 
 
 **2. Build your own ISO**
 
-This route needs a published release and manifest. R5.1 is still a draft. Use the Drive link above for the finished image.
+[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [rootfs, boot ISO, SHA256](manifests/r5.4.sha256)
 
 If I can build an ISO only in my own working directory, what I have is a well-configured computer. When I can start in an empty directory, I also have a way to rebuild the distribution.
 
@@ -87,7 +93,7 @@ On Debian or MX Linux install the tools in the [build guide](docs/BUILD.en.md), 
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh
+./setup_root.sh r5.4
 ./build.sh
 ```
 
@@ -100,21 +106,15 @@ To try it in QEMU, run
 ./test_qemu.sh uefi
 ```
 
-The R5 snapshot and boot template are in the `r5-inter` draft. Reconstruction from a clean checkout and archives downloaded from GitHub passed on 22 December 2026, including BIOS and UEFI Live boot in QEMU. That checkout was tested in a VM. The installation on the physical Dell uses R5.1. The separate `r5.1` draft contains the R5.1 snapshot, template and SHA256 manifest. GitHub confirmed the sizes and digests. Clean-checkout reconstruction of R5.1 is still pending. The drafts are not public releases.
+On 24 December 2026 we rebuilt the ISO from a clean clone using the r5.4 release files. It reached Xfce offline in QEMU with both BIOS and UEFI. All regular files in SquashFS match the master byte for byte. Modification times differ on 12 directories. Use the published ISO checksum for the Drive download. A local build has its own checksum.
 
-## Screenshots and video
+## R5.4 in QEMU
 
-![Xfce desktop with mascot, R5 Live](screenshots/r5-desktop.jpg)
+![Xfce R5.4](screenshots/bios-desktop.jpg)
 
-![UEFI GRUB](screenshots/grub-uefi.png)
+[R5.4 in QEMU](screenshots/README.en.md) · [From the BIOS menu to the desktop (MP4, 35 s, 941393 B)](assets/diyaudio-linux-r54-boot.mp4)
 
-[BIOS GRUB](screenshots/grub-bios.png) · [Legacy boot](screenshots/boot-legacy.png) · [Language, keyboard and time zone](screenshots/grub-jezik.png)
-
-The desktop was captured in QEMU using the earlier R5 ISO. R5.1 retains the same look and boot menus. The UEFI and BIOS menu images are development previews of that theme.
-
-[**Watch R5 boot from the BIOS menu to the desktop (MP4, 40 seconds)**](assets/diyaudio-linux-r5-boot.mp4)
-
-The recording was sped up from 102 to 40 seconds. It cannot be used to time a physical computer.
+Captured offline from the final ISO. The video shows a sped-up boot in Serbian Latin. The installer shows a virtual disk.
 
 ## Project
 
@@ -122,3 +122,5 @@ The recording was sped up from 102 to 40 seconds. It cannot be used to time a ph
 - [Distribution thread on diyAudio.rs, in Serbian](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)
 - [Why I built this Linux system, original blog post in Serbian](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 - [Kernel](docs/KERNEL.en.md) · [Manifests](manifests/README.en.md) · [Screenshots](screenshots/README.en.md) · [Project guidelines](AGENTS.en.md)
+
+[Everyday use and optional applications](docs/KORISCENJE.en.md)

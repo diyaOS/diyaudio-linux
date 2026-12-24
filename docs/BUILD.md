@@ -19,7 +19,9 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## Status
 
-Gotov ISO v2.0 (R5.1) od 22.12.2026. je na stalnom Drive linku. Veličina i kontrolne sume su u [README-u](../README.md). Ispravljen je MX Live USB Maker; QEMU probe BIOS/UEFI, kompletan virtuelni USB upis i podizanje sa napravljenog USB-a u oba režima prošli su. Dve starije fizičke probe pripadaju R5. R5.1 je instaliran na referentnom Dellu, gde je 23.12.2026. izvedena [PCM/USB proba](BIT-PERFECT.md). To ne potvrđuje kompatibilnost ostalih računara. Provera kompletnog postupka posle rekonstrukcije R5.1 i dalje je otvorena. Snapshot i boot predložak za stariji tag `r5-inter` preneti su u draft; izgradnja iz čistog checkout-a i QEMU Live probe prošle su 22.12.2026. R5.1 snapshot, boot predložak i SHA256 manifest su u zasebnom draftu `r5.1`, a GitHub asset digestovi odgovaraju lokalnim fajlovima. Rekonstrukcija R5.1 još nije potvrđena. Draft nije javno izdanje.
+R5.4, 23. decembar 2026: 1.625.030.656 bajta. Isti Liquorix 7.3.9-5 i XZ recept, dvojezični Live i instalater. Lokalni integritet proverili smo, a fizičku instalaciju autor je potvrdio.
+
+Od fajlova iz izdanja r5.4 napravili smo ISO iz čistog klona 24. decembra 2026. U QEMU-u je stigao do Xfce-a i preko BIOS-a i preko UEFI-ja, bez mreže. Sadržaj svih redovnih fajlova u SquashFS-u poklapa se sa masterom. Razlikuju se vremena izmene 12 direktorijuma. Za proveru gotovog ISO-a sa Drive-a koristi njegov SHA256. Lokalni build ima drugu sumu. [Rezultati i ograničenja](R5.4.md).
 
 ## Kako se koristi nakon objavljivanja release-a
 
@@ -28,13 +30,13 @@ Na Debian/MX sistemu potrebni su Git, curl, Python 3, GNU tar, zstd, squashfs-to
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh
+./setup_root.sh r5.4
 ./build.sh
 ./test_qemu.sh bios
 ./test_qemu.sh uefi
 ```
 
-`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Kada odgovarajući release i manifest budu objavljeni, može se izabrati i eksplicitno komandom `./setup_root.sh TAG`, gde je TAG oznaka tog izdanja. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
+`setup_root.sh` bez argumenta čita poslednji objavljeni stabilni GitHub Release. Sa argumentom bira precizan tag. Za R5.4 pokreni `./setup_root.sh r5.4`. Draft release nije dostupan neautentifikovanom automatskom preuzimanju. Preuzima dva fajla, proverava SHA256 prema manifestu koji je deo Git repozitorijuma i obnavlja `root-mx25/` uz očuvanje numeričkog vlasništva, dozvola, ACL i xattr metapodataka. Ako nedostaje manifest za tag, prekida rad. Nijedan postojeći rootfs ne prepisuje.
 
 `build.sh` proverava uparenost kernela i Live predloška, pakuje rootfs u SquashFS i preuzima postojeću BIOS/UEFI strukturu iz boot predloška. Izlaz je `output/diya.iso`, uz SHA256 i MD5. Ne menja instalirani sistem niti boot predložak.
 

@@ -19,9 +19,9 @@ GitHub Releases is for the working snapshot and boot template. Google Drive host
 
 ## Status
 
-The permanent Drive link carries v2.0 (R5.1), dated 22 December 2026. See the [README](../README.en.md) for size and checksums. This revision fixes MX Live USB Maker. BIOS and UEFI boot, a full virtual USB write and booting the result in both modes passed in QEMU. Two earlier physical tests used R5. R5.1 is now installed on the reference Dell, where we ran the [PCM/USB test](BIT-PERFECT.en.md) on 23 December 2026. This does not establish compatibility with other machines. The full validation of a reconstructed R5.1 image is still pending.
+R5.4, 23 December 2026: 1,625,030,656 bytes. Same Liquorix 7.3.9-5 and XZ recipe, bilingual Live environment and installer. Local integrity verified and physical installation approved by the author.
 
-The snapshot and boot template for the earlier `r5-inter` tag were uploaded to a draft. Reconstruction from a clean checkout and QEMU Live tests passed on 22 December 2026. The R5.1 snapshot, boot template and SHA256 manifest are in a separate `r5.1` draft. GitHub asset digests match the local files. R5.1 reconstruction has yet to be confirmed. Neither draft is a public release.
+On 24 December 2026 we rebuilt the ISO from a clean clone using the r5.4 release files. It reached Xfce offline in QEMU with both BIOS and UEFI. All regular files in SquashFS match the master byte for byte. Modification times differ on 12 directories. Use the published ISO checksum for the Drive download. A local build has its own checksum. [Results and limitations](R5.4.en.md).
 
 ## Once the release is published
 
@@ -30,7 +30,7 @@ On Debian or MX Linux you'll need Git, curl, Python 3, GNU tar, zstd, squashfs-t
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh
+./setup_root.sh r5.4
 ./build.sh
 ./test_qemu.sh bios
 ./test_qemu.sh uefi

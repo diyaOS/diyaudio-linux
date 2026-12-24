@@ -1,0 +1,78 @@
+[SRP · Srpski](KORISCENJE.md) | **ENG · English**
+
+# Using diyaudio.rs Linux R5.4
+
+The system is ready for music, video, browsing and everyday work. Not everyone needs Chrome, Viber or an office suite. That is why those applications do not take up space on every USB stick.
+
+## Getting started
+
+Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.4.en.md).
+
+## What is included
+
+- GNOME Web (Epiphany), the default web browser, is included even on the live USB. It opens local HTML files offline; remote sites require a connection.
+- Strawberry Music Player, Album Player, VLC and the existing audio outputs are available for music and movies. Check your selected audio device and volume before playback.
+- Thunar handles files with picture and video thumbnails. Ristretto opens pictures and Mousepad opens text. Your home folder includes the blue Projects folder.
+- FileZilla, qBittorrent, Flameshot and the other included tools are in their respective Applications menu categories.
+
+## Add applications without the terminal
+
+| Where to click | What you get |
+|---|---|
+| Apps > Internet > Choose Web Browser… | Web (Epiphany), Firefox ESR or Google Chrome |
+| Apps > Internet > Viber | Messaging and calls |
+| Apps > Graphics > GIMP | Image editing |
+| Apps > Multimedia > MKVToolNix GUI | MKV remuxing, tracks, subtitles and command-line tools |
+| Apps > Office > Install LibreOffice… | The standard MX LibreOffice suite with Java |
+
+### Chrome or Firefox?
+
+1. Connect the computer to the internet.
+2. Open Apps > Internet > Choose Web Browser…
+3. Select Google Chrome (install) or Firefox ESR (install). An already installed browser does not need to be downloaded again.
+4. Confirm with Install. Enter your administrator password locally if prompted and wait for completion.
+5. The selected browser opens and becomes the default for web links and local HTML files. To switch back, open the same chooser and select Web or another installed browser. Use Xfce Settings for any other installed browser.
+
+Changing the default does not uninstall your previous browser. Web is already available.
+
+### Viber, GIMP, MKVToolNix and LibreOffice
+
+Clicking an application that is not yet installed opens a confirmation dialog. Cancel installs nothing. Install downloads the required files. Do not run another package manager at the same time.
+
+Viber is in the menu, not on the bottom panel. On first launch its dedicated installer downloads the verified DEB release and extracts it into /opt/viber, retaining the existing launcher and settings. It is not installed as an ordinary apt package. If the vendor changes the package and its checksum no longer matches, installation stops until the new package has been reviewed. Do not bypass that check.
+
+GIMP and MKVToolNix use the configured repositories. MKVToolNix includes the GUI plus mkvmerge, mkvinfo, mkvextract and mkvpropedit. VLC already plays MKV movies; MKVToolNix is for manipulating the container.
+
+LibreOffice uses the standard MX package selection. It includes Writer, Calc and Impress, along with the required Java runtime. You do not need to select Java separately. This is a larger download. Avoid mixing office packages from unrelated repositories.
+
+After successful installation, launch each application normally from the menu. The temporary GIMP, MKVToolNix and LibreOffice installer entries give way to their normal package launchers.
+
+## Available space and persistence
+
+The 1.51 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
+
+In a standard live session without persistence, additions consume temporary overlay space backed by memory. A large installation may not fit even on a large USB stick. Changes disappear after reboot. Properly configured persistence can retain changes if enough persistent space remains. For permanent use and larger applications, install the system on disk first and add applications afterward. On an installed system, the added applications and settings survive restarts.
+
+If installation fails, check the connection, free space and whether another package manager is open. Wait for it to finish and try again. Do not bypass package checks or change repositories at random.
+
+## Language and maintenance
+
+The Serbian GUI uses Latin script with available Latin-language or English fallbacks. Chrome and Firefox ESR use English rather than a Cyrillic interface. qBittorrent uses Croatian where needed; Strawberry uses English. Bash and text consoles stay in US English; the terminal application's menus follow the graphical language.
+
+Other Debian/MX applications can be added using the existing MX Package Installer when needed. There is no need to install everything in the repositories. Back up before major upgrades or system changes. The Installer icon remains on the installed desktop for the MX Snapshot workflow and may be removed manually. MX Snapshot does not replace a separate backup of personal files.
+
+TIDAL is not part of R5.4. The diyabar2026 player is a separate future project.
+
+## Starting the installers manually
+
+Open a terminal as your regular user in Xfce. Run one command from the table and confirm the graphical prompt. Leave out sudo. These commands open the same dialogs as the Apps menu. Enter your password in the authentication window if prompted.
+
+| Application | Command |
+|---|---|
+| Web, Firefox ESR, Google Chrome | `/usr/local/bin/diya-app browser` |
+| Viber | `/usr/local/bin/viber.sh` |
+| LibreOffice | `/usr/local/bin/diya-app office` |
+| GIMP | `/usr/local/bin/diya-app gimp` |
+| MKVToolNix | `/usr/local/bin/diya-app mkv` |
+
+Web is already installed. Select Firefox ESR or Google Chrome in the chooser and click Install. The chosen browser handles links and HTML files. Select Web again to switch back. Use viber.sh to launch Viber. The command viber manages backup and restore. For LibreOffice, wait for MX to install Java and the suite, then open Writer, Calc or Impress from Office.

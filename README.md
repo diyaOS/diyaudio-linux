@@ -18,10 +18,12 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 
 ### Šta je već podešeno
 
-- APlayer i renderer 2.18, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
+- APlayer i renderer, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
 - VLC za filmove i HDMI, uz podešavanja prikaza i titlova.
-- Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Boot meniji i instalater su na srpskom, latinicom; desktop i aplikacije na engleskom.
-- Conky i Flameshot olakšavaju prijavu problema na forumu. Sistem se može probati sa USB-a pre instalacije.
+- Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Pri pokretanju izaberi English (USA, podrazumevano) ili srpsku latinicu. Izbor važi za Live, instalater i instalirani GUI. Bash i tekstualna konzola ostaju na američkom engleskom. Gde nema srpske latinice, pojedine aplikacije koriste hrvatski ili engleski.
+- Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
+
+Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Pregled mreže. Pregledani su prevodi MX Updatera, Qt aplikacija i Flameshota. Chrome i Firefox ESR koriste engleski umesto ćirilice. Meniji terminala prate izabrani jezik, a komandna linija ostaje na američkom engleskom.
 
 ### Šta je čekalo pet mikrosekundi?
 
@@ -59,15 +61,19 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Stalni link i naziv ISO-a ne menjaju se; autor ručno rotira verzije.
 
-| Trenutni ISO | v2.0 (R5.1), 22. decembar 2026. |
+| Trenutni ISO | R5.4, 23. decembar 2026. |
 |---|---|
 | Fajl | `diya.iso` |
-| Veličina | 2.023.489.536 bajtova (1,88 GiB) |
+| Veličina | 1.625.030.656 bajta (1,51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `4b0c1b37848b3e1f22a58411d8de0ae9` |
-| SHA256 | `88a0ccba70c8cbe52ff438ba302b4b4a2c5141543f7d2289ac85b85d9d1b6590` |
+| MD5 | `27e64130392b17b77d6a521f8a08e3b2` |
+| SHA256 | `1bb18ad48a21bd7288b69dabe5d0e185946fe1b70bfe4bd3da28364a564a5d4c` |
 
-R5.1 je ispravka MX Live USB Makera: stara lokalna komanda zamenjena je vezom ka verziji iz APT paketa. BIOS i UEFI Live probe, kompletan upis na virtuelni USB sa proverom kontrolne sume i ponovno podizanje sa tog USB-a u oba režima prošli su u QEMU-u. Autor je postavio R5.1 na Drive. Dve ranije fizičke probe pripadaju R5. R5.1 je sada fizički instaliran na referentnoj diya mašini i na njoj je izvedena PCM/USB proba 23.12.2026; kompatibilnost drugih računara i ostalih audio režima ne smatramo potvrđenom. Kontrolne sume su iz lokalno validiranog ISO-a; Drive nije ponovo preuzet radi nezavisne provere.
+R5.4 je dvojezično izdanje, isprobano u QEMU-u i instalirano na autorovom Dellu. Od R5.1 je manje za 398.458.880 bajta (oko 19,7%). Vidi [beleške o izdanju](docs/R5.4.md) za obim i ograničenja proba.
+
+Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
+
+**[Pregledači, Viber i LibreOffice](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
 
 ```bash
 md5sum diya.iso
@@ -78,7 +84,7 @@ ISO možeš probati kao Live sistem sa USB-a, bez instalacije na disk. Za zapis 
 
 **2. Napravi ISO sam**
 
-Za ovu putanju potrebni su objavljeni release i manifest. R5.1 je još u draftu. Za gotov ISO koristi gornji link.
+[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [rootfs, boot ISO, SHA256](manifests/r5.4.sha256)
 
 Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
@@ -87,11 +93,11 @@ Na Debian/MX Linux sistemu, prvo instaliraj potrebne alate prema [uputstvu za bu
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh
+./setup_root.sh r5.4
 ./build.sh
 ```
 
-`setup_root.sh` automatski pronalazi poslednji objavljeni stabilni [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases), preuzima rootfs arhivu i boot predložak, proverava SHA256 i raspakuje ih. `build.sh` pravi `output/diya.iso`, uz MD5 i SHA256.
+Bez argumenta `setup_root.sh` automatski pronalazi poslednji objavljeni stabilni [GitHub Release](https://github.com/diyaOS/diyaudio-linux/releases), preuzima rootfs arhivu i boot predložak, proverava SHA256 i raspakuje ih. `build.sh` pravi `output/diya.iso`, uz MD5 i SHA256.
 
 Za probu u QEMU:
 
@@ -100,21 +106,15 @@ Za probu u QEMU:
 ./test_qemu.sh uefi
 ```
 
-R5 snapshot i boot predložak preneti su u draft release `r5-inter`. Rekonstrukcija iz čistog checkout-a i arhiva preuzetih sa GitHuba prošla je 22.12.2026, uključujući Live probe novog ISO-a u QEMU-u u BIOS i UEFI režimu. Proba R5 iz tog checkout-a završena je u QEMU-u. Fizička instalacija na Dellu odnosi se na R5.1. Draft nije javni release. R5.1 snapshot, boot predložak i SHA256 manifest preneti su u zaseban draft `r5.1`; GitHub je potvrdio veličine i digestove. Rekonstrukcija R5.1 iz čistog checkout-a još nije potvrđena. Do objave koristi gotov R5.1 ISO sa Drive-a.
+Od fajlova iz izdanja r5.4 napravili smo ISO iz čistog klona 24. decembra 2026. U QEMU-u je stigao do Xfce-a i preko BIOS-a i preko UEFI-ja, bez mreže. Sadržaj svih redovnih fajlova u SquashFS-u poklapa se sa masterom. Razlikuju se vremena izmene 12 direktorijuma. Za proveru gotovog ISO-a sa Drive-a koristi njegov SHA256. Lokalni build ima drugu sumu.
 
-## Kako izgleda
+## R5.4 u QEMU-u
 
-![Xfce desktop sa maskotom, R5 Live](screenshots/r5-desktop.jpg)
+![Xfce R5.4](screenshots/uefi-desktop.jpg)
 
-![UEFI GRUB](screenshots/grub-uefi.png)
+[R5.4 u QEMU-u](screenshots/README.md) · [Od BIOS menija do radne površine (MP4, 35 s, 941393 B)](assets/diyaudio-linux-r54-boot.mp4)
 
-[BIOS GRUB](screenshots/grub-bios.png) · [Legacy boot](screenshots/boot-legacy.png) · [Jezik, tastatura i vremenska zona](screenshots/grub-jezik.png)
-
-Desktop je snimljen u QEMU-u iz prethodnog R5 ISO-a. R5.1 zadržava isti izgled i boot menije. Prethodni snimci UEFI/BIOS menija su razvojni pregledi iste teme.
-
-[**Pogledaj snimak podizanja R5 od BIOS menija do desktopa (MP4, 40 s)**](assets/diyaudio-linux-r5-boot.mp4)
-
-Snimak je ubrzan sa 102 s na 40 s. Nije merenje brzine fizičkog računara.
+Snimljeno sa konačnog ISO-a, bez mreže. Video prikazuje ubrzano pokretanje na srpskom. Disk u instalateru je virtuelan.
 
 ## Projekat
 
@@ -126,3 +126,5 @@ Snimak je ubrzan sa 102 s na 40 s. Nije merenje brzine fizičkog računara.
 ## English
 
 [Full English README](README.en.md) · [Website](https://linux.diyaudio.rs/en/) · [Installation](https://linux.diyaudio.rs/en/installation/) · [Download](https://linux.diyaudio.rs/en/download/)
+
+[Praktično uputstvo za korišćenje i dodatne programe](docs/KORISCENJE.md)

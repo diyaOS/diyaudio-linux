@@ -10,7 +10,7 @@ Mikorist develops this distribution for music and video playback and everyday de
 
 - Start from the latest confirmed base. Leave the source ISO and installed system unchanged during the build.
 - Keep Debian, MX and antiX, the APT rules and the latest compatible Liquorix kernel. Test the kernel and Live initrd as a pair.
-- Use Serbian in Latin script for GRUB, graphical boot menus and the installer. The desktop and applications use English. Preserve every boot option and feature.
+- Default to US English; offer Serbian Latin script from the first boot menu through the installed GUI. Shell and TTY stay US English. Keep Installer on the installed desktop unless the user removes it. Preserve every boot option and feature.
 - Keep the custom appearance, mascot, fonts and legibility, with the existing Xfce desktop.
 - Base changes to responsiveness and playback on measurements and stability tests. Simulated results cannot establish physical hardware compatibility.
 - The ISO uses SquashFS with XZ, a 1 MiB block and dictionary and x86 BCJ. The size limit is 2039099392 bytes.
