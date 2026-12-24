@@ -10,6 +10,8 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/en/"><strong>Website</strong></a> · <a href="https://linux.diyaudio.rs/en/installation/">Installation</a> · <a href="https://linux.diyaudio.rs/en/download/">Download</a></p>
 
+[**A letter to the AI of 2076**](docs/2076.en.md) · How to build it if I’m not around to talk you through it.
+
 [From USB to your first album, in pictures](docs/USB.en.md) · [Why Linux, the Dell, daemons and working with AI](docs/ISTORIJAT.en.md)
 
 [Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)

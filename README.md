@@ -10,6 +10,8 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/"><strong>Zvanični sajt</strong></a> · <a href="https://linux.diyaudio.rs/instalacija/">Instalacija</a> · <a href="https://linux.diyaudio.rs/preuzimanje/">Preuzimanje</a></p>
 
+[**Pismo AI-ju iz 2076. godine**](docs/2076.md) · Kako da ga napraviš ako mene nema da ti objasnim.
+
 [Od fleša do prvog albuma, sa slikama](docs/USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](docs/ISTORIJAT.md)
 
 [Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
