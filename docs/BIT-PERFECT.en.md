@@ -73,6 +73,8 @@ flowchart TD
 
 Both paths are available by design. Album Player (APlayer and renderer 2.18) can use a direct ALSA hardware output, bypassing the shared PipeWire mixer. PipeWire and WirePlumber handle device selection and multiple audio sources on the desktop. Conversion may occur as required. The ALSA plug layer can also change format, rate and channel count [2, 3]. A direct path alone can't tell you whether the player itself changed the samples.
 
+[APlayer, your USB DAC and albums](APLAYER.en.md) · [Phone remote](APLAYER.en.md#phone-remote) · [mconnect](APLAYER.en.md#mconnect)
+
 The OS doesn't switch the DAC on and off for each individual sample. In an asynchronous USB audio device the sampling clock is independent of the USB start-of-frame clock [4]. The host submits blocks of data and adjusts delivery in response to feedback. Buffers and the device clock separate delivery from conversion.
 
 If playback drops out the moment I start copying files, I'd first check the buffer, errors and time threads spent waiting for the CPU. If I suspect the player recalculated something, I'll check the samples. To make a claim about noise or distortion at the DAC output I have to move to the other side of the device with the right instrument. That's also where you examine the effect of conversion clock jitter on the analogue signal [13].

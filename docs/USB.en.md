@@ -30,6 +30,10 @@ If the language menu is already on screen, continue here.[^1]
 
 Choose **English (USA)** on the [first screen](../screenshots/bios-language.jpg) or wait for the countdown. Select **Start diyaudio.rs Linux** on the [next screen](../screenshots/bios-bootmenu.jpg). Check networking on the [desktop](../screenshots/bios-desktop.jpg), select your DAC and lower the volume before playing music. A standard live session without persistence loses changes at restart. You can stop here.
 
+You can play an album now. Open **Apps → Multimedia → AP Web GUI** and follow the illustrated guide to select the output and music folder.
+
+[APlayer, your USB DAC and albums](APLAYER.en.md) · [Phone remote](APLAYER.en.md#phone-remote) · [mconnect](APLAYER.en.md#mconnect)
+
 ## 4. Install to disk
 
 Back up your files to a separate device, check that you can read the copies and disconnect the backup drive. Open **Installer** on the desktop. You should see [the installer window](../screenshots/bios-installer.jpg).
@@ -39,6 +43,8 @@ Back up your files to a separate device, check that you can read the copies and 
 Follow the installer to completion. Remove the stick when prompted during restart and check that Linux starts without it. The Installer icon stays for MX Snapshot. Seeing it again is expected.
 
 ## 5. Add an application
+
+[Install apps from the menu, in pictures](KORISCENJE.en.md#add-applications-without-the-terminal)
 
 Web and Strawberry are already installed. Connect to the internet for optional programs. Choose the menu entry, confirm **Install**, enter an administrator password locally if prompted and wait for completion.
 

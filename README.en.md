@@ -12,6 +12,8 @@
 
 [From USB to your first album, in pictures](docs/USB.en.md) · [Why Linux, the Dell, daemons and working with AI](docs/ISTORIJAT.en.md)
 
+[Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)
+
 I've used Linux since 2003. For a while my music PC ran AV Linux on an MX base. A fine start. Someone had already recorded the album, though. All I wanted was a computer that could play it through my DAC, show a film and let me get on with my work. Eventually I got tired of repeating the same jobs after every installation. We've been comparing notes on the [diyAudio.rs forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=438135&do=findComment) since February 2023.
 
 diyaudio.rs Linux builds on Debian, MX Linux and antiX Live with Xfce and the Liquorix kernel. My part is getting the whole playback path to work together, from the kernel, USB, networking and services to ALSA, PipeWire and the desktop. The reference machine is a Dell OptiPlex Micro with an Amanero Combo384 USB interface. Intel NUC systems, other mini PCs and conventional x86_64 computers are also targets.
@@ -26,6 +28,8 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 - Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
 
 In Serbian, Xfce uses labels such as Kopiraj (Copy), Nalepi (Paste) and Pregled mreže (Browse Network). We also reviewed the translations in MX Updater, Qt applications and Flameshot. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
+
+Start with **Apps → Multimedia → AP Web GUI** to play an album. To install Chrome or Firefox, choose **Apps → Internet → Choose Web Browser…**. The **Web Browser** item at the top simply opens your current browser.
 
 ### What waited five microseconds?
 
@@ -150,7 +154,7 @@ Captured offline from the final ISO. The video shows a sped-up boot in Serbian L
 
 ## Project
 
-- [Official website](https://linux.diyaudio.rs/en/)
+- [Official website](https://linux.diyaudio.rs/en/) · [Website mirror](https://github.com/diyaOS/linux.diyaudio.rs)
 - [Distribution thread on diyAudio.rs, in Serbian](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)
 - [Why I built this Linux system, original blog post in Serbian](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 - [Kernel](docs/KERNEL.en.md) · [Manifests](manifests/README.en.md) · [Screenshots](screenshots/README.en.md) · [Project guidelines](AGENTS.en.md)

@@ -30,6 +30,10 @@ Ako vidiš meni za jezik, preskoči BIOS i nastavi odavde.[^1]
 
 Na [prvom ekranu](../screenshots/uefi-language.jpg) izaberi **Srpski (latinica)**. Ako ga pustiš da odbroji, podići će se na engleskom. Na [drugom ekranu](../screenshots/uefi-bootmenu.jpg) izaberi **Pokreni diyaudio.rs Linux**. Na [radnoj površini](../screenshots/uefi-desktop.jpg) proveri mrežu, izaberi svoj DAC i smanji glasnoću pre prve pesme. Ako ti je proba dovoljna, stani ovde. U običnom Live režimu bez trajnog čuvanja izmene nestaju pri restartu.
 
+Već sada možeš da pustiš album. Otvori **Programi → Multimedija → AP Web GUI**. Za izbor izlaza i fascikle pogledaj slike u vodiču.
+
+[APlayer, USB DAC i izbor albuma](APLAYER.md) · [Telefon kao daljinski](APLAYER.md#telefon-kao-daljinski) · [mconnect](APLAYER.md#mconnect)
+
 ## 4. Hoću da ostane na disku
 
 Prvo sačuvaj važne podatke na drugom uređaju, proveri kopiju i isključi disk sa kopijom. Otvori **Instalacija** na desktopu. Pojaviće se [instalater](../screenshots/uefi-installer.jpg).
@@ -39,6 +43,8 @@ Prvo sačuvaj važne podatke na drugom uređaju, proveri kopiju i isključi disk
 Prati korake instalatera do potvrde završetka. Pri restartu izvadi fleš kad dobiješ poziv. Sistem treba da se podigne i bez njega. Ikonica Instalacija ostaje zbog MX Snapshota. Zbog te ikonice ne pokreći instalaciju ponovo.
 
 ## 5. Hoću program
+
+[Programi na klik, sa slikama](KORISCENJE.md#dodatni-programi-bez-konzole)
 
 Web i Strawberry već rade. Za ostalo se poveži na internet. U meniju otvori odgovarajuću stavku, potvrdi **Instaliraj** i sačekaj završetak. Ako se traži administratorska lozinka, unesi je na računaru.
 

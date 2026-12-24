@@ -4,6 +4,8 @@
 
 [Od fleša do prvog albuma, sa slikama](USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](ISTORIJAT.md)
 
+[APlayer, USB DAC i izbor albuma](APLAYER.md) · [Telefon kao daljinski](APLAYER.md#telefon-kao-daljinski) · [mconnect](APLAYER.md#mconnect)
+
 Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muziku, video, internet i običan rad. Chrome, Viber i kancelarijski paket ne trebaju baš svakom čoveku. Zato ih ne nosimo na svakom USB-u.
 
 ## Prvo pokretanje
@@ -19,6 +21,8 @@ Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazume
 
 ## Dodatni programi, bez konzole
 
+Ikonice su već u meniju **Programi**, gore levo. Otvorite stavku i pogledajte šta nudi. Preuzimanje kreće tek kad potvrdite **Instaliraj**. Za to treba internet. Ako kliknete **Otkaži**, ništa se ne instalira. Klik na sliku u vodiču otvara veću sliku.
+
 | Gde kliknuti | Šta dobijate |
 |---|---|
 | Programi > Mreža > Izaberi veb pregledač… | Web (Epiphany), Firefox ESR ili Google Chrome |
@@ -29,23 +33,61 @@ Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazume
 
 ### Chrome ili Firefox?
 
+**Veb pregledač** pri vrhu menija otvara pregledač koji već koristite. Za izbor drugog otvorite **Mreža**.
+
+![U meniju Mreža označena je stavka Izaberi veb pregledač. Viber je pri dnu istog menija.](../screenshots/apps/sr/meni-pregledac.webp)
+
 1. Povežite računar na internet.
 2. Otvorite Programi > Mreža > Izaberi veb pregledač…
 3. Kliknite Google Chrome (instaliraj) ili Firefox ESR (instaliraj). Ako već imate odgovarajući pregledač, neće ga ponovo preuzimati.
 4. Na pitanje o instalaciji kliknite Instaliraj. Ako se zatraži administratorska lozinka, unesite je lokalno. Sačekajte završetak.
 5. Izabrani pregledač se otvara i postaje podrazumevan za veb veze i lokalne HTML fajlove. Ako se predomislite, ponovo otvorite isti izbor i kliknite Web ili neki drugi već instaliran pregledač. Za druge instalirane pregledače koristite Xfce podešavanja.
 
+![Ugrađeni Web i izbor Firefox ESR ili Google Chrome za instalaciju](../screenshots/apps/sr/pregledac.webp)
+
+| Google Chrome | Firefox ESR |
+|---|---|
+| ![Instaliraj Google Chrome? Dugmad Otkaži i Instaliraj.](../screenshots/apps/sr/potvrda-chrome.webp) | ![Instaliraj Firefox ESR? Dugmad Otkaži i Instaliraj.](../screenshots/apps/sr/potvrda-firefox.webp) |
+
+Ako se kraj prozora ne vidi na užem ekranu, držite **Alt** i levim tasterom miša prevucite prozor ulevo.
+
 Promena podrazumevanog pregledača ne briše prethodni pregledač. Web je već tu; ne morate instalirati ništa da biste ga koristili.
 
 ### Viber, GIMP, MKVToolNix i LibreOffice
 
-Klik na ikonicu programa koji još nije instaliran otvara pitanje da li ga želite. Otkaži ne instalira ništa. Instaliraj preuzima potrebne fajlove. Nemojte istovremeno pokretati drugi upravljač paketima.
+Kad upravljač paketima već radi, sačekajte da završi pre nego što otvorite sledeći instalater.
 
-Viber nije na donjem panelu. Na prvom pokretanju njegova namenska skripta preuzima tačno proverenu verziju DEB paketa i raspakuje fajlove u /opt/viber, uz postojeće postavke pokretanja. Ne instalira se klasičnom apt komandom. Ako proizvođač zameni paket i kontrolna suma više ne odgovara, skripta neće instalirati novi paket dok ne bude verifikovan. Ne brišite proveru.
+#### Programi → Mreža → Viber
 
-GIMP i MKVToolNix koriste podešene repozitorijume. MKVToolNix uključuje GUI, mkvmerge, mkvinfo, mkvextract i mkvpropedit. Za običnu reprodukciju MKV filma dovoljan je VLC; MKVToolNix služi uređivanju kontejnera, ne gledanju filma.
+Viber nije na donjem panelu. Na prvom pokretanju njegova namenska skripta preuzima tačno proverenu verziju DEB paketa i raspakuje fajlove u `/opt/viber`, uz postojeće postavke pokretanja. Ne instalira se klasičnom apt komandom. Ako proizvođač zameni paket i kontrolna suma više ne odgovara, skripta neće instalirati novi paket dok ne bude verifikovan. Ne brišite proveru.
+
+| Meni | Potvrda |
+|---|---|
+| ![Programi → Mreža → Viber](../screenshots/apps/sr/meni-viber.webp) | ![Instaliraj Viber?](../screenshots/apps/sr/potvrda-viber.webp) |
+
+#### Programi → Kancelarija → Instaliraj LibreOffice…
 
 LibreOffice se instalira istim izborom paketa koji nudi MX. Dobijate Writer, Calc i Impress, sa potrebnom Javom. Ne morate posebno birati Java paket. To je veće preuzimanje nego za manje programe. Ne mešajte ga sa drugim izdanjima kancelarijskih paketa iz nepovezanih repozitorijuma.
+
+| Meni | Potvrda |
+|---|---|
+| ![Programi → Kancelarija → Instaliraj LibreOffice…](../screenshots/apps/sr/meni-office.webp) | ![Instaliraj LibreOffice?](../screenshots/apps/sr/potvrda-office.webp) |
+
+#### Programi → Grafika → GIMP
+
+GIMP se preuzima iz podešenih repozitorijuma. Sledeći put klik na GIMP otvara program za obradu slika.
+
+| Meni | Potvrda |
+|---|---|
+| ![Programi → Grafika → GIMP](../screenshots/apps/sr/meni-gimp.webp) | ![Instaliraj GIMP?](../screenshots/apps/sr/potvrda-gimp.webp) |
+
+#### Programi → Multimedija → MKVToolNix GUI
+
+MKVToolNix GUI se instalira iz podešenih repozitorijuma zajedno sa alatima `mkvmerge`, `mkvinfo`, `mkvextract` i `mkvpropedit`. To je za rad sa titlovima i stazama. Za gledanje filma već imate VLC.
+
+| Meni | Potvrda |
+|---|---|
+| ![Programi → Multimedija → MKVToolNix GUI](../screenshots/apps/sr/meni-mkv.webp) | ![Instaliraj MKVToolNix GUI?](../screenshots/apps/sr/potvrda-mkv.webp) |
 
 Po uspešnoj instalaciji iz menija pokrećete normalne programe. Za GIMP, MKVToolNix i LibreOffice privremene ikonice za instalaciju zamenjuju se standardnim prečicama iz paketa.
 
@@ -63,7 +105,7 @@ Srpski GUI koristi latinicu; gde nema odgovarajućeg prevoda sistem koristi dost
 
 Ostale Debian/MX programe možete dodati kroz postojeći MX Package Installer kad vam zatrebaju. Ne morate instalirati sve što postoji u repozitorijumu. Pre većih nadogradnji ili promena sistema napravite bekap. Ikona Instalacija ostaje i posle instalacije radi MX Snapshot postupka; kome ne treba može sam da je obriše. MX Snapshot nije zamena za odvojenu kopiju ličnih podataka.
 
-TIDAL nije deo R5.4. Dodatni plejer diyabar2026 je poseban budući projekat.
+Aplikacija TIDAL nije ugrađena u R5.4. Muziku možete da pošaljete sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect). Dodatni plejer diyabar2026 je poseban budući projekat.
 
 ## Ručno pokretanje iz terminala
 

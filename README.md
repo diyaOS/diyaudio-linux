@@ -12,6 +12,8 @@
 
 [Od fleša do prvog albuma, sa slikama](docs/USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](docs/ISTORIJAT.md)
 
+[Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
+
 Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Odličan početak, samo što meni nije bio potreban muzički studio. Ploču je neko već snimio. Trebao mi je računar koji svira preko DAC-a, pušta filmove i na kom mogu normalno da radim. Nisam pravio novu distribuciju zato što je svetu nedostajao još jedan Linux, nego zato što mi je dosadilo da posle svake instalacije ponavljam isti posao. Na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) o projektu pričamo od februara 2023.
 
 diyaudio.rs Linux je zasnovan na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce okruženjem i Liquorix kernelom. Ne pravim novi Linux od nule. Posao je u prilagođavanju celog sistema reprodukciji: od kernela, USB-a, mreže i servisa do ALSA-e, PipeWire-a i izgleda desktopa. Referentni računar je Dell OptiPlex Micro sa Amanero Combo384 USB interfejsom. Ciljna oprema su i Intel NUC, drugi mini PC računari i standardni x86_64 računari.
@@ -26,6 +28,8 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 - Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
 
 Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Pregled mreže. Pregledani su prevodi MX Updatera, Qt aplikacija i Flameshota. Chrome i Firefox ESR koriste engleski umesto ćirilice. Meniji terminala prate izabrani jezik, a komandna linija ostaje na američkom engleskom.
+
+Za prvi album otvori **Programi → Multimedija → AP Web GUI**. Ako želiš Chrome ili Firefox, klikni na **Programi → Mreža → Izaberi veb pregledač…**. Stavka **Veb pregledač** na vrhu menija samo otvara već izabrani program.
 
 ### Šta je čekalo pet mikrosekundi?
 
@@ -150,7 +154,7 @@ Snimljeno sa konačnog ISO-a, bez mreže. Video prikazuje ubrzano pokretanje na 
 
 ## Projekat
 
-- [Zvanični sajt distribucije](https://linux.diyaudio.rs/)
+- [Zvanični sajt distribucije](https://linux.diyaudio.rs/) · [Kopija sajta](https://github.com/diyaOS/linux.diyaudio.rs)
 - [Tema distribucije na diyaudio.rs forumu](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/)
 - [Kako je nastao ovaj Linux](https://mikorist.com/zasto-sam-napravio-svoj-linux-za-audio/)
 - [Kernel](docs/KERNEL.md) · [Manifesti](manifests/README.md) · [Snimci](screenshots/README.md) · [Pravila projekta](AGENTS.md)

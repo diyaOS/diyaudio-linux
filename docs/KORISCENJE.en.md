@@ -4,6 +4,8 @@
 
 [From USB to your first album, in pictures](USB.en.md) · [Why Linux, the Dell, daemons and working with AI](ISTORIJAT.en.md)
 
+[APlayer, your USB DAC and albums](APLAYER.en.md) · [Phone remote](APLAYER.en.md#phone-remote) · [mconnect](APLAYER.en.md#mconnect)
+
 The system is ready for music, video, browsing and everyday work. Not everyone needs Chrome, Viber or an office suite. That is why those applications do not take up space on every USB stick.
 
 ## Getting started
@@ -19,6 +21,8 @@ Select English (USA), the default, or Serbian Latin on the first boot screen. Th
 
 ## Add applications without the terminal
 
+Open **Apps** at the top left. The icons are already in the menu. You can look at the choices and click **Cancel** without installing anything. The download starts when you choose **Install** and requires internet access. Click a screenshot to enlarge it.
+
 | Where to click | What you get |
 |---|---|
 | Apps > Internet > Choose Web Browser… | Web (Epiphany), Firefox ESR or Google Chrome |
@@ -29,23 +33,61 @@ Select English (USA), the default, or Serbian Latin on the first boot screen. Th
 
 ### Chrome or Firefox?
 
+**Web Browser** near the top opens your current browser. For a different browser, open **Internet**.
+
+![Choose Web Browser highlighted under Internet. Viber is near the bottom of the same menu.](../screenshots/apps/en/meni-pregledac.webp)
+
 1. Connect the computer to the internet.
 2. Open Apps > Internet > Choose Web Browser…
 3. Select Google Chrome (install) or Firefox ESR (install). An already installed browser does not need to be downloaded again.
 4. Confirm with Install. Enter your administrator password locally if prompted and wait for completion.
 5. The selected browser opens and becomes the default for web links and local HTML files. To switch back, open the same chooser and select Web or another installed browser. Use Xfce Settings for any other installed browser.
 
+![Built-in Web with the option to install Firefox ESR or Google Chrome](../screenshots/apps/en/pregledac.webp)
+
+| Google Chrome | Firefox ESR |
+|---|---|
+| ![Install Google Chrome? Cancel and Install buttons.](../screenshots/apps/en/potvrda-chrome.webp) | ![Install Firefox ESR? Cancel and Install buttons.](../screenshots/apps/en/potvrda-firefox.webp) |
+
+If the window extends off the right edge, hold **Alt** and drag it to the left with the left mouse button.
+
 Changing the default does not uninstall your previous browser. Web is already available.
 
 ### Viber, GIMP, MKVToolNix and LibreOffice
 
-Clicking an application that is not yet installed opens a confirmation dialog. Cancel installs nothing. Install downloads the required files. Do not run another package manager at the same time.
+If another package manager is running, wait for it to finish before starting an installation.
 
-Viber is in the menu, not on the bottom panel. On first launch its dedicated installer downloads the verified DEB release and extracts it into /opt/viber, retaining the existing launcher and settings. It is not installed as an ordinary apt package. If the vendor changes the package and its checksum no longer matches, installation stops until the new package has been reviewed. Do not bypass that check.
+#### Apps → Internet → Viber
 
-GIMP and MKVToolNix use the configured repositories. MKVToolNix includes the GUI plus mkvmerge, mkvinfo, mkvextract and mkvpropedit. VLC already plays MKV movies; MKVToolNix is for manipulating the container.
+Viber is in the menu, not on the bottom panel. On first launch its dedicated installer downloads the verified DEB release and extracts it into `/opt/viber`, retaining the existing launcher and settings. It is not installed as an ordinary apt package. If the vendor changes the package and its checksum no longer matches, installation stops until the new package has been reviewed. Do not bypass that check.
+
+| Menu | Confirmation |
+|---|---|
+| ![Apps → Internet → Viber](../screenshots/apps/en/meni-viber.webp) | ![Install Viber?](../screenshots/apps/en/potvrda-viber.webp) |
+
+#### Apps → Office → Install LibreOffice…
 
 LibreOffice uses the standard MX package selection. It includes Writer, Calc and Impress, along with the required Java runtime. You do not need to select Java separately. This is a larger download. Avoid mixing office packages from unrelated repositories.
+
+| Menu | Confirmation |
+|---|---|
+| ![Apps → Office → Install LibreOffice…](../screenshots/apps/en/meni-office.webp) | ![Install LibreOffice?](../screenshots/apps/en/potvrda-office.webp) |
+
+#### Apps → Graphics → GIMP
+
+The installer fetches GIMP from the configured repositories. Once installed, the same entry opens the image editor.
+
+| Menu | Confirmation |
+|---|---|
+| ![Apps → Graphics → GIMP](../screenshots/apps/en/meni-gimp.webp) | ![Install GIMP?](../screenshots/apps/en/potvrda-gimp.webp) |
+
+#### Apps → Multimedia → MKVToolNix GUI
+
+The MKVToolNix GUI installer uses the configured repositories and includes `mkvmerge`, `mkvinfo`, `mkvextract` and `mkvpropedit`. Use them for editing tracks and subtitles. VLC already plays MKV movies.
+
+| Menu | Confirmation |
+|---|---|
+| ![Apps → Multimedia → MKVToolNix GUI](../screenshots/apps/en/meni-mkv.webp) | ![Install MKVToolNix GUI?](../screenshots/apps/en/potvrda-mkv.webp) |
 
 After successful installation, launch each application normally from the menu. The temporary GIMP, MKVToolNix and LibreOffice installer entries give way to their normal package launchers.
 
@@ -63,7 +105,7 @@ The Serbian desktop uses the Latin alphabet. When a Serbian translation is unava
 
 Other Debian/MX applications can be added using the existing MX Package Installer when needed. There is no need to install everything in the repositories. Back up before major upgrades or system changes. The Installer icon remains on the installed desktop for the MX Snapshot workflow and may be removed manually. MX Snapshot does not replace a separate backup of personal files.
 
-TIDAL is not part of R5.4. The diyabar2026 player is a separate future project.
+R5.4 does not bundle the TIDAL app. You can send music from a phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect). The diyabar2026 player is a separate future project.
 
 ## Starting the installers manually
 

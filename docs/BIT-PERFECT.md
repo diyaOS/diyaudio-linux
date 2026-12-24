@@ -71,6 +71,8 @@ flowchart TD
 
 Dve putanje su namerno dostupne. Album Player (APlayer i renderer 2.18) može da koristi direktan ALSA hardverski izlaz, mimo zajedničkog PipeWire miksera. PipeWire i WirePlumber služe za normalan desktop, izbor uređaja i više izvora zvuka. Po potrebi koriste konverziju, a ALSA plug sloj takođe može menjati format, frekvenciju i broj kanala [2, 3]. Direktni put ne garantuje da sam plejer nije promenio podatke.
 
+[APlayer, USB DAC i izbor albuma](APLAYER.md) · [Telefon kao daljinski](APLAYER.md#telefon-kao-daljinski) · [mconnect](APLAYER.md#mconnect)
+
 USB DAC nije zvučnik koji operativni sistem uključuje i isključuje za svaki pojedinačni uzorak. Kod asinhronog USB audio uređaja brzina uzorkovanja prati takt koji nije vezan za USB SOF takt [4]. Host predaje blokove podataka, a uz povratnu informaciju prilagođava njihovu isporuku. U konkretnom uređaju baferi i konverzioni takt razdvajaju isporuku od konverzije.
 
 Ako muzika prekine čim počnem da kopiram fajlove, prvo bih pogledao bafer, greške i vreme koje su niti provele čekajući procesor. Ako sumnjam da je plejer nešto preračunao, proveriću uzorke. Za tvrdnju o šumu ili izobličenju na izlazu DAC-a moraću da se preselim na drugu stranu tog uređaja, sa odgovarajućim instrumentom. Tamo se ispituje i uticaj kolebanja takta konverzije na analogni signal [13].
