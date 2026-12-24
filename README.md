@@ -10,6 +10,8 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/"><strong>Zvanični sajt</strong></a> · <a href="https://linux.diyaudio.rs/instalacija/">Instalacija</a> · <a href="https://linux.diyaudio.rs/preuzimanje/">Preuzimanje</a></p>
 
+[Od fleša do prvog albuma, sa slikama](docs/USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](docs/ISTORIJAT.md)
+
 Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Odličan početak, samo što meni nije bio potreban muzički studio. Ploču je neko već snimio. Trebao mi je računar koji svira preko DAC-a, pušta filmove i na kom mogu normalno da radim. Nisam pravio novu distribuciju zato što je svetu nedostajao još jedan Linux, nego zato što mi je dosadilo da posle svake instalacije ponavljam isti posao. Na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) o projektu pričamo od februara 2023.
 
 diyaudio.rs Linux je zasnovan na Debianu, MX Linuxu i antiX Live sistemu, sa Xfce okruženjem i Liquorix kernelom. Ne pravim novi Linux od nule. Posao je u prilagođavanju celog sistema reprodukciji: od kernela, USB-a, mreže i servisa do ALSA-e, PipeWire-a i izgleda desktopa. Referentni računar je Dell OptiPlex Micro sa Amanero Combo384 USB interfejsom. Ciljna oprema su i Intel NUC, drugi mini PC računari i standardni x86_64 računari.

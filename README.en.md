@@ -10,6 +10,8 @@
 
 <p align="center"><a href="https://linux.diyaudio.rs/en/"><strong>Website</strong></a> · <a href="https://linux.diyaudio.rs/en/installation/">Installation</a> · <a href="https://linux.diyaudio.rs/en/download/">Download</a></p>
 
+[From USB to your first album, in pictures](docs/USB.en.md) · [Why Linux, the Dell, daemons and working with AI](docs/ISTORIJAT.en.md)
+
 I've used Linux since 2003. For a while my music PC ran AV Linux on an MX base. A fine start. Someone had already recorded the album, though. All I wanted was a computer that could play it through my DAC, show a film and let me get on with my work. Eventually I got tired of repeating the same jobs after every installation. We've been comparing notes on the [diyAudio.rs forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=438135&do=findComment) since February 2023.
 
 diyaudio.rs Linux builds on Debian, MX Linux and antiX Live with Xfce and the Liquorix kernel. My part is getting the whole playback path to work together, from the kernel, USB, networking and services to ALSA, PipeWire and the desktop. The reference machine is a Dell OptiPlex Micro with an Amanero Combo384 USB interface. Intel NUC systems, other mini PCs and conventional x86_64 computers are also targets.

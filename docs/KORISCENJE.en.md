@@ -2,6 +2,8 @@
 
 # Using diyaudio.rs Linux R5.4
 
+[From USB to your first album, in pictures](USB.en.md) · [Why Linux, the Dell, daemons and working with AI](ISTORIJAT.en.md)
+
 The system is ready for music, video, browsing and everyday work. Not everyone needs Chrome, Viber or an office suite. That is why those applications do not take up space on every USB stick.
 
 ## Getting started

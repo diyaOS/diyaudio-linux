@@ -2,6 +2,8 @@
 
 # Kako se koristi diyaudio.rs Linux R5.4
 
+[Od fleša do prvog albuma, sa slikama](USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](ISTORIJAT.md)
+
 Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muziku, video, internet i običan rad. Chrome, Viber i kancelarijski paket ne trebaju baš svakom čoveku. Zato ih ne nosimo na svakom USB-u.
 
 ## Prvo pokretanje
