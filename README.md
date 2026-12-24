@@ -75,14 +75,16 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
-| ISO sa Drive-a | R5.4, 23. decembar 2026. |
+| ISO sa Drive-a | R5.4, 24. decembar 2026. (MCP) |
 |---|---|
 | GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24. decembar 2026. |
 | Fajl | `diya.iso` |
 | Veličina | 1.625.030.656 bajtova (1,51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `27e64130392b17b77d6a521f8a08e3b2` |
-| SHA256 | `1bb18ad48a21bd7288b69dabe5d0e185946fe1b70bfe4bd3da28364a564a5d4c` |
+| MD5 | `bafffa0f597b38d64557938665752c70` |
+| SHA256 | `5130e906314b48ecec680ea8f1506004747bd0820b902ca11003989bb8fb6731` |
+
+**Osveženje R5.4, 24.12.2026.** Isto izdanje, isti kernel, boot predložak i veličina gotove slike. Menjana su samo tri programska fajla za opcioni diyaMCP: lokalna obnova tri projekta i read-only pristup odobrenim projektnim dokumentima i indeksima. Aktivacija i uparivanje ostaju ručni. Privatne baze, projekti, ključevi i odobrenja nisu deo ISO-a. Novi ISO je probao autor na fizičkom Dellu, a prethodno je podignut u BIOS i UEFI QEMU Live probama. Prethodne detaljne jezičke, Snapshot i audio probe odnose se na raniju sliku R5.4; nisu ponovljene za svaku funkciju ovog osveženja.
 
 R5.4 je dvojezično izdanje, isprobano u QEMU-u i instalirano na autorovom Dellu. Od R5.1 je manje za 398.458.880 bajtova (oko 19,7%). Vidi [beleške o izdanju](docs/R5.4.md) za obim i ograničenja proba.
 

@@ -26,7 +26,14 @@ mkdir -p downloads
 [[ -d downloads && ! -L "downloads/$tag" ]] || die "Invalid download directory."
 mkdir -p "downloads/$tag"
 base="https://github.com/diyaOS/diyaudio-linux/releases/download/$tag"
-for asset in diya-root-mx25.tar.zst diya-boot-template.iso; do
+# The reviewed manifest selects either the original or refreshed root filesystem.
+# Historical release assets are retained so old pinned clones still work.
+root_asset=$(awk '$2=="diya-root-mx25.tar.zst" || $2=="diya-root-mx25-mcp.tar.zst" {print $2}' "$manifest")
+case "$root_asset" in
+    diya-root-mx25.tar.zst|diya-root-mx25-mcp.tar.zst) ;;
+    *) die "Expected exactly one approved rootfs asset in $manifest." ;;
+esac
+for asset in "$root_asset" diya-boot-template.iso; do
     expected=$(awk -v f="$asset" '$2==f { print $1 }' "$manifest")
     [[ $expected =~ ^[0-9a-fA-F]{64}$ ]] || die "Missing or invalid SHA256 for $asset."
     dest="downloads/$tag/$asset"
@@ -49,7 +56,7 @@ done
 # Only the reviewed release archive is extracted, into a fresh private staging directory.
 stage=$(mktemp -d .setup-XXXXXXXX)
 mkdir "$stage/root-mx25"
-sudo tar --extract --zstd --file "downloads/$tag/diya-root-mx25.tar.zst" \
+sudo tar --extract --zstd --file "downloads/$tag/$root_asset" \
     --directory "$stage/root-mx25" --numeric-owner --same-owner --same-permissions \
     --acls --xattrs --xattrs-include='*'
 [[ -d "$stage/root-mx25/etc" && -d "$stage/root-mx25/usr" && -d "$stage/root-mx25/boot" ]] || die "Unexpected snapshot layout; preserved in $stage."

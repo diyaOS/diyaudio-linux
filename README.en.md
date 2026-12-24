@@ -75,14 +75,16 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Drive ISO | R5.4, 23 December 2026 |
+| Drive ISO | R5.4, 24 December 2026 (MCP) |
 |---|---|
 | GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24 December 2026 |
 | File | `diya.iso` |
 | Size | 1,625,030,656 bytes (1.51 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `27e64130392b17b77d6a521f8a08e3b2` |
-| SHA256 | `1bb18ad48a21bd7288b69dabe5d0e185946fe1b70bfe4bd3da28364a564a5d4c` |
+| MD5 | `bafffa0f597b38d64557938665752c70` |
+| SHA256 | `5130e906314b48ecec680ea8f1506004747bd0820b902ca11003989bb8fb6731` |
+
+**R5.4 refresh, 24 December 2026.** Same release, kernel, boot template and finished ISO size. Only three program files changed for the optional diyaMCP: local recovery of three projects and read-only access to approved project documents and indexes. Activation and pairing remain manual. Private databases, projects, keys and approvals are not in the ISO. The author installed the refreshed ISO on the physical Dell; it previously booted in BIOS and UEFI QEMU live smoke tests. Earlier detailed language, Snapshot and audio tests refer to the previous R5.4 image; they were not repeated for every feature in this refresh.
 
 R5.4 is the bilingual edition, tested in QEMU and installed on the author’s Dell. Compared with R5.1 it is 398,458,880 bytes smaller (about 19.7%). See [release notes](docs/R5.4.en.md) for test scope and limitations.
 

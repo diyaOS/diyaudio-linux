@@ -19,7 +19,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## R5.4 iz čistog klona
 
-ISO je napravljen 23. decembra 2026. GitHub izdanje r5.4 objavljeno je 24. decembra 2026. [Izdanje i fajlovi](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
+Prvi ISO je napravljen 23. decembra 2026; R5.4 je objavljen i osvežen opcionim MCP-om 24. decembra 2026. Izvorna arhiva i njen manifest ostaju uz izdanje za ranije klonove sa starim otiscima. Aktuelni build koristi novu arhivu. [Izdanje i fajlovi](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
 
 ### Alati za izradu ISO-a
 
@@ -41,11 +41,11 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-Klon već sadrži manifest `manifests/r5.4.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.722.611.472 bajta, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
+Klon već sadrži manifest `manifests/r5.4.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.728.709.380 bajta, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
 
 Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.4` koristi javne adrese tog izdanja direktno.
 
-Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
+Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25-mcp.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
 
 ### Provera lokalne slike
 
@@ -88,7 +88,7 @@ ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovom SquashFS-u sadržaj s
 
 ## Stalni format
 
-- Snapshot: `diya-root-mx25.tar.zst`, arhiva sadržaja rootfs-a (bez dodatnog spoljnog direktorijuma).
+- Snapshot: `diya-root-mx25-mcp.tar.zst`, arhiva sadržaja rootfs-a (bez dodatnog spoljnog direktorijuma).
 - Boot predložak: `diya-boot-template.iso`, mali ISO izveden iz potvrđene slike, sa očuvanom BIOS/UEFI strukturom, kompletnim boot fajlovima i privremenim linuxfs koji se zamenjuje tokom builda.
 - Manifest: `manifests/TAG.sha256`, objavljuje se tek uz provereni release. Mora imati odvojene SHA256 zapise sa tačnim nazivima oba fajla.
 - ISO: SquashFS sa XZ, blok 1 MiB, rečnik 1 MiB, x86 BCJ. Maksimalna veličina 2039099392 bajta. Kompresija distribucije ostaje ista.
