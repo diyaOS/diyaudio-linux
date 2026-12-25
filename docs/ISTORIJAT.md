@@ -66,7 +66,7 @@ Na forumu sam u maju pisao o tome kako lokalnom modelu možeš da nađeš svoje 
 
 Za R5.4 jedan posao je poređenje sadržaja dve slike. Drugi je da se iz čistog klona stigne do desktopa. Treći da se nađe slika mog DAC-a. Tu smo završili tako što smo po forumima tražili Nixija i mene. Našli smo i post u kome lepo piše ko je kome vratio plastičnu kutiju. Ko hoće da zna kako meni svira metalna, moraće još uvek mene da pita.[^8]
 
-## Šta je provereno na današnjoj slici
+## Šta je provereno na prethodnim izdanjima
 
 R5.4 sam instalirao na Dellu. Muziku sam slušao i pri maksimalnom opterećenju, bez prekida. [Brojevi iz USB proba](BIT-PERFECT.md) potiču sa R5.1 sa lokalnim izmenama. [Kako se prave i proveravaju nove slike](BUILD.md) i [koji DAC je na fotografijama](DAC.md) možete da proverite odvojeno.[^9]
 

@@ -1,6 +1,6 @@
 **SRP · Srpski** | [ENG · English](APLAYER.en.md)
 
-# APlayer, USB DAC i izbor albuma · R5.4
+# APlayer, USB DAC i izbor albuma · R5.5
 
 [Izbor DAC-a](#usb-dac) · [Muzika sa diska](#muzika-sa-diska) · [Telefon kao daljinski](#telefon-kao-daljinski) · [mconnect](#mconnect)
 

@@ -1,6 +1,6 @@
 [SRP · Srpski](APLAYER.md) | **ENG · English**
 
-# APlayer, your USB DAC and albums · R5.4
+# APlayer, your USB DAC and albums · R5.5
 
 [Choose the DAC](#usb-dac) · [Albums on disk](#albums-on-disk) · [Phone remote](#phone-remote) · [mconnect](#mconnect)
 

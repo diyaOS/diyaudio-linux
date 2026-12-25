@@ -66,7 +66,7 @@ On 4 March 2023 I wrote down what I thought I heard while switching kernels. Sev
 
 For R5.4, comparing the contents of two images was one job. Getting from a clean clone to a running desktop was another. Then I wanted a photo of my DAC. We ended up searching the forums for Nixie and me. We even found the post explaining who returned the plastic case to whom. If you want to know how the metal one sounds to me, you’ll still have to ask me.[^8]
 
-## What we tested on this image
+## What we tested on earlier releases
 
 I installed R5.4 on the Dell and played music under maximum load without hearing a dropout. The [USB measurements](BIT-PERFECT.en.md) came from a locally modified R5.1. You can check the [build procedure](BUILD.en.md) and [which DAC is in the photos](DAC.en.md) separately.[^9]
 
