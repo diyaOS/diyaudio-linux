@@ -1,6 +1,6 @@
 **SRP · Srpski** | [ENG · English](ISTORIJAT.en.md)
 
-# Od Linux.txt do R5.4
+# Od Linux.txt do R5.5
 
 Ako ste došli po uputstvo, [ovde je put od fleša do prvog albuma](USB.md). Ovo je priča o tome kako smo do tog uputstva došli.
 
@@ -10,13 +10,13 @@ Oko 2002. učestvovao sam u pravljenju malog Windowsa koji se podizao sa CD-a. L
 
 Za rad na muzici koristio sam i Logic Pro na Macu. Kad je NIXIE tražio Linux za slušanje sa fleša, ploča je već bila snimljena. Trebalo je da ubodeš fleš, nađeš album i izabereš izlaz. Kad smo otvorili posebnu temu, već sam potrošio bar dvesta sati na sistem za sebe.[^2]
 
-## Kako iz poruke iz 2023. preuzimamo R5.4
+## Kako iz poruke iz 2023. preuzimamo R5.5
 
 [Na sajtu](https://linux.diyaudio.rs/istorijat/#odluka)
 
 U januaru 2023. sam napisao „Ima razbacano po forumu sve.“ U februaru sam otvorio temu i u prvu poruku stavio gde je ISO. Kad izađe nova verzija, menjam tu istu poruku. Čovek koji danas dođe po Linux teško da će krenuti od prve strane da čita osamsto odgovora da bi našao poslednji link.
 
-Za istoriju je baš tu začkoljica. Ako gledate samo datum prve poruke, ispada da smo R5.4 imali još 2023. Za tadašnji spisak paketa otvorite treću poruku, a za postupak od 26. februara onu u kojoj sam okačio Linux.txt. Za ono što se danas instalira merodavni su oznaka izdanja, veličina slike i njen SHA256.[^3]
+Za istoriju je baš tu začkoljica. Ako gledate samo datum prve poruke, ispada da smo R5.5 imali još 2023. Za tadašnji spisak paketa otvorite treću poruku, a za postupak od 26. februara onu u kojoj sam okačio Linux.txt. Za ono što se danas instalira merodavni su oznaka izdanja, veličina slike i njen SHA256.[^3]
 
 ## Ugasim plejer, on se vrati. Šta je daemon?
 
@@ -26,7 +26,7 @@ Preko telefona ugasim APlayer. Prođu tri sekunde, evo ga opet. U jednoj minimal
 
 Daemon u Unixu je proces koji radi u pozadini. Naziv je stariji od Unixa. Fernando Korbato je objasnio da se njegova ekipa na projektu MAC na MIT-u setila Maksvelovog demona. Onaj iz fizike neumorno razvrstava molekule. Na računaru neko u pozadini čeka da mu stigne posao.
 
-A ko je vratio plejer? To zavisi od toga ko ga nadgleda i šta mu je zadato kad se proces završi. Na R5.4 možeš da pogledaš komandom `systemctl show aplayer.service -p ActiveState -p Restart -p RestartUSec`. ActiveState kaže u kom je stanju servis, Restart pod kojim uslovima ga systemd ponovo pokreće, a RestartUSec koliko tada čeka. Tri sekunde su iz stare poruke. Za današnji sistem pročitaj šta piše na njemu.
+A ko je vratio plejer? To zavisi od toga ko ga nadgleda i šta mu je zadato kad se proces završi. Na R5.5 možeš da pogledaš komandom `systemctl show aplayer.service -p ActiveState -p Restart -p RestartUSec`. ActiveState kaže u kom je stanju servis, Restart pod kojim uslovima ga systemd ponovo pokreće, a RestartUSec koliko tada čeka. Tri sekunde su iz stare poruke. Za današnji sistem pročitaj šta piše na njemu.
 
 Tada sam probao i bez grafičkog okruženja, samo sa telefonom. Na toj mašini nisam čuo razliku. Primetio sam nešto drugo. Servisi su se podizali za oko 25 milisekundi, a UPnP je još 15 do 20 sekundi tražio uređaje po kući. Štoperica zavisi od toga kad kažeš da je gotovo.[^4]
 

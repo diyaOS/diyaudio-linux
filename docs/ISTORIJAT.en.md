@@ -1,6 +1,6 @@
 [SRP · Srpski](ISTORIJAT.md) | **ENG · English**
 
-# From Linux.txt to R5.4
+# From Linux.txt to R5.5
 
 If you’re here to install Linux, [start with the USB guide](USB.en.md). This is the story behind that guide.
 
@@ -10,13 +10,13 @@ Around 2002 I helped put together a small Windows system that booted from CD. I�
 
 I also used Logic Pro on a Mac to make music. When NIXIE wanted Linux on a USB stick for listening, the record had already been made. You wanted to plug the stick in, find the album and choose an output. By the time we started a separate thread, I’d already spent at least two hundred hours on my own setup.[^2]
 
-## Why a 2023 post offers R5.4
+## Why a 2023 post offers R5.5
 
 [On the website](https://linux.diyaudio.rs/en/history/#odluka)
 
 In January 2023 I wrote that everything was scattered across the forum. In February I opened a thread and put the download in the first post. I still edit that post when a release comes out. Anyone looking for an ISO today would have to read more than 800 replies to find the latest link otherwise.
 
-That leaves a small trap for anyone tracing the history. The date on the first post makes it look as if we had R5.4 in 2023. Open the third post for the early package list and the 26 February post for my Linux.txt build notes. To identify today’s image, use the release name, the file size and its SHA256 checksum.[^3]
+That leaves a small trap for anyone tracing the history. The date on the first post makes it look as if we had R5.5 in 2023. Open the third post for the early package list and the 26 February post for my Linux.txt build notes. To identify today’s image, use the release name, the file size and its SHA256 checksum.[^3]
 
 ## I closed the player. Why is it back?
 
@@ -26,7 +26,7 @@ I stopped APlayer from my phone. Three seconds later it was back. In a minimal s
 
 In Unix, a daemon is a process that runs in the background. The name predates Unix. Fernando Corbató explained how his group at MIT’s Project MAC borrowed the idea from Maxwell’s demon. The one in physics keeps sorting molecules. On a computer a process waits in the background for work.
 
-So what brought the player back? That depends on what supervises it and what happens when it exits. On R5.4, run `systemctl show aplayer.service -p ActiveState -p Restart -p RestartUSec`. ActiveState gives the service’s current state. Restart tells you when systemd will start it again and RestartUSec gives the delay it uses. The three seconds come from the old post. Check the settings on your machine today.
+So what brought the player back? That depends on what supervises it and what happens when it exits. On R5.5, run `systemctl show aplayer.service -p ActiveState -p Restart -p RestartUSec`. ActiveState gives the service’s current state. Restart tells you when systemd will start it again and RestartUSec gives the delay it uses. The three seconds come from the old post. Check the settings on your machine today.
 
 I also tried running without a graphical desktop, using just my phone. On that machine I couldn’t hear a difference. I did notice something else. Services took about 25 milliseconds to start, while UPnP spent another 15 to 20 seconds discovering devices around the house. It matters when you stop the clock.[^4]
 

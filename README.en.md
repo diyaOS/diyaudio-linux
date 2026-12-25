@@ -75,22 +75,22 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Drive ISO | R5.4, 24 December 2026 (MCP) |
+| Drive ISO | R5.5, 25 December 2026 |
 |---|---|
-| GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24 December 2026 |
+| GitHub Release | [r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5), 25 December 2026 |
 | File | `diya.iso` |
-| Size | 1,625,030,656 bytes (1.51 GiB) |
+| Size | 1,569,390,592 bytes (1.46 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `bafffa0f597b38d64557938665752c70` |
-| SHA256 | `5130e906314b48ecec680ea8f1506004747bd0820b902ca11003989bb8fb6731` |
+| MD5 | `500fbde44c8b5ce04ea260ca18b12d3f` |
+| SHA256 | `215985e19fc8a7a95f0e172598f71b30a5bee87624f04e91af502fe3bffa8aca` |
 
-**R5.4 refresh, 24 December 2026.** Same release, kernel, boot template and finished ISO size. Only three program files changed for the optional diyaMCP: local recovery of three projects and read-only access to approved project documents and indexes. Activation and pairing remain manual. Private databases, projects, keys and approvals are not in the ISO. The author installed the refreshed ISO on the physical Dell; it previously booted in BIOS and UEFI QEMU live smoke tests. Earlier detailed language, Snapshot and audio tests refer to the previous R5.4 image; they were not repeated for every feature in this refresh.
+R5.5 brings a smaller ISO, aligned latency settings and new optional Multimedia applications. TIDAL Hi-Fi and fooyin install on first click and are not bundled into the image. The author tested and accepted the new ISO on physical hardware.
 
-R5.4 is the bilingual edition, tested in QEMU and installed on the author’s Dell. Compared with R5.1 it is 398,458,880 bytes smaller (about 19.7%). See [release notes](docs/R5.4.en.md) for test scope and limitations.
+It is 55,640,064 bytes smaller than R5.4. [Release notes](docs/R5.5.en.md).
 
 On my Dell OptiPlex 3050 Micro, music played without interruption under maximum load. Even when other tasks keep the CPU busy, the next block of audio has to arrive before the buffer runs dry. A missed deadline can cause an audible dropout. This was my listening experience with R5.4. The USB and PipeWire measurements were made on R5.1.
 
-**[Browsers, Viber and LibreOffice](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
+**[One-click applications, including TIDAL and fooyin](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
 
 ```bash
 md5sum diya.iso
@@ -103,7 +103,7 @@ Try the live system without installing it. Back up your USB stick and check whic
 
 If I can build an ISO only in my own working directory, what I have is a well-configured computer. When I can start in an empty directory, I also have a way to rebuild the distribution.
 
-[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [SHA256](manifests/r5.4.sha256) · [Full build guide](docs/BUILD.en.md)
+[GitHub Release r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [SHA256](manifests/r5.5.sha256) · [Full build guide](docs/BUILD.en.md)
 
 ### Build tools
 
@@ -119,11 +119,11 @@ Start in a directory that does not already contain a `diyaudio-linux` folder. Ru
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.4
+./setup_root.sh r5.5
 ./build.sh
 ```
 
-The clone includes the manifest. `./setup_root.sh r5.4` selects R5.4 and downloads two files. Without an argument, the script asks GitHub for the latest stable release. If `sudo` prompts you, enter your local Linux password.
+The clone includes the manifest. `./setup_root.sh r5.5` selects R5.5 and downloads two files. Without an argument, the script asks GitHub for the latest stable release. If `sudo` prompts you, enter your local Linux password.
 
 The result is `output/diya.iso`. Stay in the `diyaudio-linux` directory and check both local checksums. Both checks should report success, for example “diya.iso: OK” in English. The SHA256 and MD5 on the download page apply only to the ready-made Drive ISO. A local build can have a different size and different checksums.
 

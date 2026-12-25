@@ -17,9 +17,9 @@ sha256sum diya.iso
 
 GitHub Releases is for the working snapshot and boot template. Google Drive hosts the finished ISO.
 
-## R5.4 from a clean clone
+## R5.5 from a clean clone
 
-The original ISO was built on 23 December 2026; R5.4 was published and refreshed with optional MCP on 24 December 2026. The original archive and its checksum remain attached for earlier pinned checkouts. Current builds use the new archive. [Release files](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
+R5.5 was built and tested on physical hardware on 25 December 2026. [Current release](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
 
 ### Build tools
 
@@ -37,15 +37,15 @@ Start in a directory that does not already contain a `diyaudio-linux` folder. Ru
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.4
+./setup_root.sh r5.5
 ./build.sh
 ```
 
-The clone includes `manifests/r5.4.sha256`. Setup downloads the root filesystem and boot template, totalling 1,728,709,380 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
+The clone includes `manifests/r5.5.sha256`. Setup downloads the root filesystem and boot template, totalling 1,677,343,615 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
 
-With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.4` command uses the public release URLs directly.
+With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.5` command uses the public release URLs directly.
 
-The files stay in `downloads/r5.4/`. Only `diya-root-mx25-mcp.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
+The files stay in `downloads/r5.5/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
 
 ### Verify the local image
 
@@ -78,17 +78,17 @@ Omit `--offline` for user-mode NAT. The script uses KVM when accessible and slow
 
 ### Running the build again
 
-If the download stops before extraction, run `./setup_root.sh r5.4` again. It rechecks files already downloaded. After a successful restore, continue with `./build.sh`. The scripts refuse to overwrite `root-mx25/`, `.release-tag` or the finished files in `output/`. For a fresh test, use another empty directory.
+If the download stops before extraction, run `./setup_root.sh r5.5` again. It rechecks files already downloaded. After a successful restore, continue with `./build.sh`. The scripts refuse to overwrite `root-mx25/`, `.release-tag` or the finished files in `output/`. For a fresh test, use another empty directory.
 
 ### What we tested
 
 On 24 December 2026, after publication, we started in an empty directory without GitHub credentials or cached archives. We cloned the repository, verified both SHA256 checksums, restored the root filesystem and built the ISO using these instructions. The new ISO reached Xfce in both offline QEMU tests, in English with BIOS and in Serbian Latin with UEFI.
 
-This test produced a 1,613,037,568-byte ISO. All regular files in its SquashFS matched the master byte for byte. Modification times differed on 12 directories. Other successful builds may have a different size. [Results and limitations](R5.4.en.md)
+Historical R5.4 test: this test produced a 1,613,037,568-byte ISO. All regular files in its SquashFS matched the master byte for byte. Modification times differed on 12 directories. Other successful builds may have a different size. [Results and limitations](R5.5.en.md)
 
 ## File formats
 
-- `diya-root-mx25-mcp.tar.zst` contains the contents of the root filesystem without an enclosing directory.
+- `diya-root-mx25.tar.zst` contains the contents of the root filesystem without an enclosing directory.
 - `diya-boot-template.iso` is a small ISO derived from the validated image. It retains the BIOS and UEFI layout and all boot files. The build replaces the temporary linuxfs.
 - `manifests/TAG.sha256` ships with a verified release. Provide one SHA256 record for each file with its exact name.
 - The ISO uses SquashFS with XZ, a 1 MiB block, a 1 MiB dictionary and x86 BCJ. The maximum size is 2039099392 bytes. Keep the distribution compression settings unchanged.

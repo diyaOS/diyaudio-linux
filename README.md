@@ -75,22 +75,22 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
-| ISO sa Drive-a | R5.4, 24. decembar 2026. (MCP) |
+| ISO sa Drive-a | R5.5, 25. decembar 2026. |
 |---|---|
-| GitHub Release | [r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4), 24. decembar 2026. |
+| GitHub Release | [r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5), 25. decembar 2026. |
 | Fajl | `diya.iso` |
-| Veličina | 1.625.030.656 bajtova (1,51 GiB) |
+| Veličina | 1.569.390.592 bajtova (1,46 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `bafffa0f597b38d64557938665752c70` |
-| SHA256 | `5130e906314b48ecec680ea8f1506004747bd0820b902ca11003989bb8fb6731` |
+| MD5 | `500fbde44c8b5ce04ea260ca18b12d3f` |
+| SHA256 | `215985e19fc8a7a95f0e172598f71b30a5bee87624f04e91af502fe3bffa8aca` |
 
-**Osveženje R5.4, 24.12.2026.** Isto izdanje, isti kernel, boot predložak i veličina gotove slike. Menjana su samo tri programska fajla za opcioni diyaMCP: lokalna obnova tri projekta i read-only pristup odobrenim projektnim dokumentima i indeksima. Aktivacija i uparivanje ostaju ručni. Privatne baze, projekti, ključevi i odobrenja nisu deo ISO-a. Novi ISO je probao autor na fizičkom Dellu, a prethodno je podignut u BIOS i UEFI QEMU Live probama. Prethodne detaljne jezičke, Snapshot i audio probe odnose se na raniju sliku R5.4; nisu ponovljene za svaku funkciju ovog osveženja.
+R5.5 donosi manji ISO, usklađene postavke latencije i nove opcione programe u Multimediji. TIDAL Hi-Fi i fooyin instaliraju se prvim klikom; ne zauzimaju prostor u ISO-u. Autor je novi ISO potvrdio na fizičkoj mašini.
 
-R5.4 je dvojezično izdanje, isprobano u QEMU-u i instalirano na autorovom Dellu. Od R5.1 je manje za 398.458.880 bajtova (oko 19,7%). Vidi [beleške o izdanju](docs/R5.4.md) za obim i ograničenja proba.
+Od R5.4 je manji za 55.640.064 bajta. [Beleške o izdanju](docs/R5.5.md).
 
 Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
 
-**[Pregledači, Viber i LibreOffice](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
+**[Programi na klik, uključujući TIDAL i fooyin](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
 
 ```bash
 md5sum diya.iso
@@ -103,7 +103,7 @@ Live sistem možeš da probaš bez instalacije na disk. Sačuvaj podatke sa fle�
 
 Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
-[GitHub Release r5.4](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [SHA256](manifests/r5.4.sha256) · [Detaljno uputstvo](docs/BUILD.md)
+[GitHub Release r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [SHA256](manifests/r5.5.sha256) · [Detaljno uputstvo](docs/BUILD.md)
 
 ### Alati za izradu ISO-a
 
@@ -119,11 +119,11 @@ Počni u direktorijumu u kome nema fascikle `diyaudio-linux`. Pokreći komande r
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.4
+./setup_root.sh r5.5
 ./build.sh
 ```
 
-Klon sadrži manifest. `./setup_root.sh r5.4` bira baš R5.4 i preuzima dve datoteke. Bez argumenta skripta traži najnovije stabilno izdanje na GitHubu. Ako `sudo` traži lozinku, to je lozinka lokalnog Linux naloga.
+Klon sadrži manifest. `./setup_root.sh r5.5` bira baš R5.5 i preuzima dve datoteke. Bez argumenta skripta traži najnovije stabilno izdanje na GitHubu. Ako `sudo` traži lozinku, to je lozinka lokalnog Linux naloga.
 
 Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri obe sume. Za obe provere očekuj „diya.iso: U redu“ ili „diya.iso: OK“, zavisno od jezika terminala. SHA256 i MD5 na stranici za preuzimanje važe samo za gotov ISO sa Drive-a. Lokalno napravljena slika može imati drugu veličinu i druge sume.
 

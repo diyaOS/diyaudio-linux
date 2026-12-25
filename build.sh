@@ -38,7 +38,7 @@ kver=${kernels[0]##*/vmlinuz-}
 [[ -d root-mx25/lib/modules/$kver ]] || die "Kernel modules do not match the restored rootfs."
 sudo cmp -- "${kernels[0]}" "$work/vmlinuz" || die "Live kernel differs from rootfs. A new matched template is required."
 # Preserve the established XZ recipe: 1 MiB blocks, 1 MiB dictionary, x86 BCJ.
-sudo mksquashfs root-mx25 "$work/linuxfs" -comp xz -b 1M -Xdict-size 1M -Xbcj x86 -noappend -processors 4 -no-progress | tee "$work/mksquashfs.log"
+sudo mksquashfs root-mx25 "$work/linuxfs" -comp xz -b 1M -Xdict-size 1M -Xbcj x86 -always-use-fragments -noappend -processors 4 -no-progress | tee "$work/mksquashfs.log"
 sudo chmod a+r "$work/linuxfs"
 unsquashfs -s "$work/linuxfs" | tee "$work/compression.txt"
 awk -F '[()]' '/uncompressed filesystem/ {split($2,a," "); value=a[1]} END {if(value !~ /^[0-9]+([.][0-9]+)?$/)exit 1; print "UncompressedSizeKB=" value}' "$work/mksquashfs.log" > "$work/linuxfs.info"

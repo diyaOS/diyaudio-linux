@@ -1,6 +1,6 @@
 **SRP · Srpski** | [ENG · English](KORISCENJE.en.md)
 
-# Kako se koristi diyaudio.rs Linux R5.4
+# Kako se koristi diyaudio.rs Linux R5.5
 
 [Od fleša do prvog albuma, sa slikama](USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](ISTORIJAT.md)
 
@@ -10,7 +10,7 @@ Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muz
 
 ## Prvo pokretanje
 
-Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.4.md).
+Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.5.md).
 
 ## Šta već imate
 
@@ -93,7 +93,7 @@ Po uspešnoj instalaciji iz menija pokrećete normalne programe. Za GIMP, MKVToo
 
 ## Koliko prostora i šta se čuva?
 
-ISO od 1,51 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
+ISO od 1,46 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
 
 U običnom Live režimu bez persistence instalirate u privremeni prostor, koji je ograničen memorijom. Veliki paket može da ne stane iako imate veliki USB. Posle restarta izmene nestaju. Ako koristite pravilno podešen persistence, mogu se sačuvati u njegovom slobodnom prostoru. Za trajno korišćenje i veće pakete preporuka je instalacija sistema na disk, a zatim doinstaliranje. Na disku dodatni programi i podešavanja ostaju posle restarta.
 
@@ -105,7 +105,7 @@ Srpski GUI koristi latinicu; gde nema odgovarajućeg prevoda sistem koristi dost
 
 Ostale Debian/MX programe možete dodati kroz postojeći MX Package Installer kad vam zatrebaju. Ne morate instalirati sve što postoji u repozitorijumu. Pre većih nadogradnji ili promena sistema napravite bekap. Ikona Instalacija ostaje i posle instalacije radi MX Snapshot postupka; kome ne treba može sam da je obriše. MX Snapshot nije zamena za odvojenu kopiju ličnih podataka.
 
-Aplikacija TIDAL nije ugrađena u R5.4. Muziku možete da pošaljete sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect). Dodatni plejer diyabar2026 je poseban budući projekat.
+U meniju **Programi → Multimedija** nalaze se **TIDAL Hi-Fi** (nezvanični klijent za TIDAL) i **fooyin** (plejer po uzoru na foobar2000, sa bibliotekom, listama, gapless reprodukcijom i prilagodljivim rasporedom). Prvi klik instalira program preko interneta; sledeći ga otvara. TIDAL zahteva odgovarajući nalog. Za fooyin pogledajte [stvarne snimke interfejsa](https://fooyin.org/screenshots). Muziku možete slati i sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect).
 
 ## Ručno pokretanje iz terminala
 

@@ -17,9 +17,9 @@ sha256sum diya.iso
 
 GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok je Google Drive namenjen gotovom ISO-u.
 
-## R5.4 iz čistog klona
+## R5.5 iz čistog klona
 
-Prvi ISO je napravljen 23. decembra 2026; R5.4 je objavljen i osvežen opcionim MCP-om 24. decembra 2026. Izvorna arhiva i njen manifest ostaju uz izdanje za ranije klonove sa starim otiscima. Aktuelni build koristi novu arhivu. [Izdanje i fajlovi](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.4) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
+R5.5 je napravljen i proveren na fizičkoj mašini 25. decembra 2026. [Aktuelno izdanje](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
 
 ### Alati za izradu ISO-a
 
@@ -37,15 +37,15 @@ Počni u direktorijumu u kome nema fascikle `diyaudio-linux`. Pokreći komande r
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.4
+./setup_root.sh r5.5
 ./build.sh
 ```
 
-Klon već sadrži manifest `manifests/r5.4.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.728.709.380 bajta, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
+Klon već sadrži manifest `manifests/r5.5.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.677.343.615 bajta, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
 
-Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.4` koristi javne adrese tog izdanja direktno.
+Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.5` koristi javne adrese tog izdanja direktno.
 
-Posle preuzimanja fajlovi ostaju u `downloads/r5.4/`. Raspakuje se samo `diya-root-mx25-mcp.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
+Posle preuzimanja fajlovi ostaju u `downloads/r5.5/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
 
 ### Provera lokalne slike
 
@@ -78,17 +78,17 @@ Bez `--offline` gost dobija NAT. Skripta koristi KVM kada je dostupan, inače sp
 
 ### Ako ponavljaš postupak
 
-Ako se preuzimanje prekine pre raspakivanja, ponovi `./setup_root.sh r5.4`. Skripta ponovo proverava već preuzete fajlove. Ako je obnova već uspela, za nastavak koristi `./build.sh`. Skripte neće prepisati postojeći `root-mx25/`, `.release-tag` ili završne fajlove u `output/`. Za potpuno novu probu koristi drugi prazan direktorijum.
+Ako se preuzimanje prekine pre raspakivanja, ponovi `./setup_root.sh r5.5`. Skripta ponovo proverava već preuzete fajlove. Ako je obnova već uspela, za nastavak koristi `./build.sh`. Skripte neće prepisati postojeći `root-mx25/`, `.release-tag` ili završne fajlove u `output/`. Za potpuno novu probu koristi drugi prazan direktorijum.
 
 ### Šta smo proverili
 
 Posle objave smo 24. decembra 2026. krenuli od praznog direktorijuma, bez GitHub naloga i keširanih arhiva. Kloniranje, provera SHA256, vraćanje rootfs-a i izrada ISO-a prošli su po ovom uputstvu. Novi ISO smo bez mreže podigli do Xfce-a u QEMU-u, preko BIOS-a na engleskom i preko UEFI-ja na srpskom.
 
-ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovom SquashFS-u sadržaj svih redovnih fajlova poklopio se sa masterom. Razlikovala su se vremena izmene 12 direktorijuma. Veličina iz ove probe nije uslov za uspešan build. [Rezultati i ograničenja](R5.4.md)
+Istorijska R5.4 proba: ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovom SquashFS-u sadržaj svih redovnih fajlova poklopio se sa masterom. Razlikovala su se vremena izmene 12 direktorijuma. Veličina iz ove probe nije uslov za uspešan build. [Rezultati i ograničenja](R5.5.md)
 
 ## Stalni format
 
-- Snapshot: `diya-root-mx25-mcp.tar.zst`, arhiva sadržaja rootfs-a (bez dodatnog spoljnog direktorijuma).
+- Snapshot: `diya-root-mx25.tar.zst`, arhiva sadržaja rootfs-a (bez dodatnog spoljnog direktorijuma).
 - Boot predložak: `diya-boot-template.iso`, mali ISO izveden iz potvrđene slike, sa očuvanom BIOS/UEFI strukturom, kompletnim boot fajlovima i privremenim linuxfs koji se zamenjuje tokom builda.
 - Manifest: `manifests/TAG.sha256`, objavljuje se tek uz provereni release. Mora imati odvojene SHA256 zapise sa tačnim nazivima oba fajla.
 - ISO: SquashFS sa XZ, blok 1 MiB, rečnik 1 MiB, x86 BCJ. Maksimalna veličina 2039099392 bajta. Kompresija distribucije ostaje ista.

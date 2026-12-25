@@ -26,11 +26,10 @@ mkdir -p downloads
 [[ -d downloads && ! -L "downloads/$tag" ]] || die "Invalid download directory."
 mkdir -p "downloads/$tag"
 base="https://github.com/diyaOS/diyaudio-linux/releases/download/$tag"
-# The reviewed manifest selects either the original or refreshed root filesystem.
-# Historical release assets are retained so old pinned clones still work.
-root_asset=$(awk '$2=="diya-root-mx25.tar.zst" || $2=="diya-root-mx25-mcp.tar.zst" {print $2}' "$manifest")
+# The reviewed manifest selects the current root filesystem.
+root_asset=$(awk '$2=="diya-root-mx25.tar.zst" {print $2}' "$manifest")
 case "$root_asset" in
-    diya-root-mx25.tar.zst|diya-root-mx25-mcp.tar.zst) ;;
+    diya-root-mx25.tar.zst) ;;
     *) die "Expected exactly one approved rootfs asset in $manifest." ;;
 esac
 for asset in "$root_asset" diya-boot-template.iso; do

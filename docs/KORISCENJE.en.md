@@ -1,6 +1,6 @@
 [SRP · Srpski](KORISCENJE.md) | **ENG · English**
 
-# Using diyaudio.rs Linux R5.4
+# Using diyaudio.rs Linux R5.5
 
 [From USB to your first album, in pictures](USB.en.md) · [Why Linux, the Dell, daemons and working with AI](ISTORIJAT.en.md)
 
@@ -10,7 +10,7 @@ The system is ready for music, video, browsing and everyday work. Not everyone n
 
 ## Getting started
 
-Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.4.en.md).
+Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.5.en.md).
 
 ## What is included
 
@@ -93,7 +93,7 @@ After successful installation, launch each application normally from the menu. T
 
 ## Available space and persistence
 
-The 1.51 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
+The 1.46 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
 
 In a standard live session without persistence, additions consume temporary overlay space backed by memory. A large installation may not fit even on a large USB stick. Changes disappear after reboot. Properly configured persistence can retain changes if enough persistent space remains. For permanent use and larger applications, install the system on disk first and add applications afterward. On an installed system, the added applications and settings survive restarts.
 
@@ -105,7 +105,7 @@ The Serbian desktop uses the Latin alphabet. When a Serbian translation is unava
 
 Other Debian/MX applications can be added using the existing MX Package Installer when needed. There is no need to install everything in the repositories. Back up before major upgrades or system changes. The Installer icon remains on the installed desktop for the MX Snapshot workflow and may be removed manually. MX Snapshot does not replace a separate backup of personal files.
 
-R5.4 does not bundle the TIDAL app. You can send music from a phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect). The diyabar2026 player is a separate future project.
+In **Applications → Multimedia** you will find **TIDAL Hi-Fi** (an unofficial TIDAL client) and **fooyin** (a foobar2000-inspired local music player with library management, playlists, gapless playback and a customisable layout). Click once to install over the internet; subsequent clicks open the app. TIDAL requires an appropriate account. See the [official fooyin screenshots](https://fooyin.org/screenshots). You can also stream from your phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect).
 
 ## Starting the installers manually
 
