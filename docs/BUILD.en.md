@@ -17,9 +17,9 @@ sha256sum diya.iso
 
 GitHub Releases is for the working snapshot and boot template. Google Drive hosts the finished ISO.
 
-## R5.5 from a clean clone
+## R5.6 from a clean clone
 
-R5.5 was built and tested on physical hardware on 25 December 2026. [Current release](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
+R5.6 was built on 26 December 2026. [Current release](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
 
 ### Build tools
 
@@ -37,15 +37,15 @@ Start in a directory that does not already contain a `diyaudio-linux` folder. Ru
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.5
+./setup_root.sh r5.6
 ./build.sh
 ```
 
-The clone includes `manifests/r5.5.sha256`. Setup downloads the root filesystem and boot template, totalling 1,677,343,615 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
+The clone includes `manifests/r5.6.sha256`. Setup downloads the root filesystem and boot template, totalling 1,567,012,789 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
 
-With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.5` command uses the public release URLs directly.
+With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.6` command uses the public release URLs directly.
 
-The files stay in `downloads/r5.5/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
+The files stay in `downloads/r5.6/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
 
 ### Verify the local image
 
@@ -78,13 +78,13 @@ Omit `--offline` for user-mode NAT. The script uses KVM when accessible and slow
 
 ### Running the build again
 
-If the download stops before extraction, run `./setup_root.sh r5.5` again. It rechecks files already downloaded. After a successful restore, continue with `./build.sh`. The scripts refuse to overwrite `root-mx25/`, `.release-tag` or the finished files in `output/`. For a fresh test, use another empty directory.
+If the download stops before extraction, run `./setup_root.sh r5.6` again. It rechecks files already downloaded. After a successful restore, continue with `./build.sh`. The scripts refuse to overwrite `root-mx25/`, `.release-tag` or the finished files in `output/`. For a fresh test, use another empty directory.
 
 ### What we tested
 
 On 24 December 2026, after publication, we started in an empty directory without GitHub credentials or cached archives. We cloned the repository, verified both SHA256 checksums, restored the root filesystem and built the ISO using these instructions. The new ISO reached Xfce in both offline QEMU tests, in English with BIOS and in Serbian Latin with UEFI.
 
-Historical R5.4 test: this test produced a 1,613,037,568-byte ISO. All regular files in its SquashFS matched the master byte for byte. Modification times differed on 12 directories. Other successful builds may have a different size. [Results and limitations](R5.5.en.md)
+Historical R5.4 test: this test produced a 1,613,037,568-byte ISO. All regular files in its SquashFS matched the master byte for byte. Modification times differed on 12 directories. Other successful builds may have a different size. [Results and limitations](R5.6.en.md)
 
 ## File formats
 

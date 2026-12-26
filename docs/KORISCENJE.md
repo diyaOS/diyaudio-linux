@@ -1,6 +1,6 @@
 **SRP · Srpski** | [ENG · English](KORISCENJE.en.md)
 
-# Kako se koristi diyaudio.rs Linux R5.5
+# Kako se koristi diyaudio.rs Linux R5.6
 
 [Od fleša do prvog albuma, sa slikama](USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](ISTORIJAT.md)
 
@@ -10,7 +10,7 @@ Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muz
 
 ## Prvo pokretanje
 
-Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.5.md).
+Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.6.md).
 
 ## Šta već imate
 
@@ -93,7 +93,7 @@ Po uspešnoj instalaciji iz menija pokrećete normalne programe. Za GIMP, MKVToo
 
 ## Koliko prostora i šta se čuva?
 
-ISO od 1,46 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
+ISO od 1,38 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
 
 U običnom Live režimu bez persistence instalirate u privremeni prostor, koji je ograničen memorijom. Veliki paket može da ne stane iako imate veliki USB. Posle restarta izmene nestaju. Ako koristite pravilno podešen persistence, mogu se sačuvati u njegovom slobodnom prostoru. Za trajno korišćenje i veće pakete preporuka je instalacija sistema na disk, a zatim doinstaliranje. Na disku dodatni programi i podešavanja ostaju posle restarta.
 

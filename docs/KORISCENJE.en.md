@@ -1,6 +1,6 @@
 [SRP · Srpski](KORISCENJE.md) | **ENG · English**
 
-# Using diyaudio.rs Linux R5.5
+# Using diyaudio.rs Linux R5.6
 
 [From USB to your first album, in pictures](USB.en.md) · [Why Linux, the Dell, daemons and working with AI](ISTORIJAT.en.md)
 
@@ -10,7 +10,7 @@ The system is ready for music, video, browsing and everyday work. Not everyone n
 
 ## Getting started
 
-Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.5.en.md).
+Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.6.en.md).
 
 ## What is included
 
@@ -93,7 +93,7 @@ After successful installation, launch each application normally from the menu. T
 
 ## Available space and persistence
 
-The 1.46 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
+The 1.38 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
 
 In a standard live session without persistence, additions consume temporary overlay space backed by memory. A large installation may not fit even on a large USB stick. Changes disappear after reboot. Properly configured persistence can retain changes if enough persistent space remains. For permanent use and larger applications, install the system on disk first and add applications afterward. On an installed system, the added applications and settings survive restarts.
 

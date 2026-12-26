@@ -75,18 +75,18 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
-| ISO sa Drive-a | R5.5, 25. decembar 2026. |
+| ISO sa Drive-a | R5.6, 26. decembar 2026. |
 |---|---|
-| GitHub Release | [r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5), 25. decembar 2026. |
+| GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6), 26. decembar 2026. |
 | Fajl | `diya.iso` |
-| Veličina | 1.569.390.592 bajtova (1,46 GiB) |
+| Veličina | 1.482.555.392 bajtova (1,38 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `500fbde44c8b5ce04ea260ca18b12d3f` |
-| SHA256 | `215985e19fc8a7a95f0e172598f71b30a5bee87624f04e91af502fe3bffa8aca` |
+| MD5 | `7dc3bb033da118163eda98711772810e` |
+| SHA256 | `777cd8e18f197a9b1116c85403a84b91c342e4423d7958cd0860cf60ece03123` |
 
-R5.5 donosi manji ISO, usklađene postavke latencije i nove opcione programe u Multimediji. TIDAL Hi-Fi i fooyin instaliraju se prvim klikom; ne zauzimaju prostor u ISO-u. Autor je novi ISO potvrdio na fizičkoj mašini.
+R5.6 donosi manju sliku sistema i ispravljen instalater. ZRAM i initramfs za konkretan računar uključujete samo ako ih želite. TIDAL Hi-Fi i fooyin instaliraju se na klik iz Multimedije.
 
-Od R5.4 je manji za 55.640.064 bajta. [Beleške o izdanju](docs/R5.5.md).
+Slika je od prethodne manja za 86.835.200 bajtova. [Beleške o izdanju](docs/R5.6.md).
 
 Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
 
@@ -103,7 +103,7 @@ Live sistem možeš da probaš bez instalacije na disk. Sačuvaj podatke sa fle�
 
 Ako svoj ISO mogu da napravim samo u sopstvenom radnom direktorijumu, imam sređen računar. Tek kad mogu da počnem iz praznog direktorijuma znam da imam i postupak kojim se distribucija iznova pravi.
 
-[GitHub Release r5.5](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.5) · [SHA256](manifests/r5.5.sha256) · [Detaljno uputstvo](docs/BUILD.md)
+[GitHub Release r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [SHA256](manifests/r5.6.sha256) · [Detaljno uputstvo](docs/BUILD.md)
 
 ### Alati za izradu ISO-a
 
@@ -119,11 +119,11 @@ Počni u direktorijumu u kome nema fascikle `diyaudio-linux`. Pokreći komande r
 ```bash
 git clone https://github.com/diyaOS/diyaudio-linux.git
 cd diyaudio-linux
-./setup_root.sh r5.5
+./setup_root.sh r5.6
 ./build.sh
 ```
 
-Klon sadrži manifest. `./setup_root.sh r5.5` bira baš R5.5 i preuzima dve datoteke. Bez argumenta skripta traži najnovije stabilno izdanje na GitHubu. Ako `sudo` traži lozinku, to je lozinka lokalnog Linux naloga.
+Klon sadrži manifest. `./setup_root.sh r5.6` bira baš R5.6 i preuzima dve datoteke. Bez argumenta skripta traži najnovije stabilno izdanje na GitHubu. Ako `sudo` traži lozinku, to je lozinka lokalnog Linux naloga.
 
 Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri obe sume. Za obe provere očekuj „diya.iso: U redu“ ili „diya.iso: OK“, zavisno od jezika terminala. SHA256 i MD5 na stranici za preuzimanje važe samo za gotov ISO sa Drive-a. Lokalno napravljena slika može imati drugu veličinu i druge sume.
 

@@ -2,7 +2,7 @@
 
 # Kernel and Live initrd
 
-R5.5 uses `7.3.9-5-liquorix-amd64`. The root filesystem should contain a single kernel with its modules. The Live files `antiX/vmlinuz` and `antiX/initrd.gz` must belong to the same verified generation as the root filesystem.
+R5.6 uses `7.3.9-5-liquorix-amd64`. The root filesystem should contain a single kernel with its modules. The Live files `antiX/vmlinuz` and `antiX/initrd.gz` must belong to the same verified generation as the root filesystem.
 
 The previous project's `update_kernel.sh` adapted the Live initrd with the antiX/MX tools `unpack-initrd` and `copy-initrd-modules`. A standard Debian initramfs cannot automatically replace the Live initrd.
 
