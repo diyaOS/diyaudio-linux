@@ -41,7 +41,7 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-The clone includes `manifests/r5.6.sha256`. Setup downloads the root filesystem and boot template, totalling 1,567,012,789 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
+The clone includes `manifests/r5.6.sha256`. Setup downloads the root filesystem and boot template, totalling 1,567,062,921 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
 
 With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.6` command uses the public release URLs directly.
 
@@ -88,9 +88,9 @@ If the download stops before extraction, run `./setup_root.sh r5.6` again. It re
 
 ### What we tested
 
-On 24 December 2026, after publication, we started in an empty directory without GitHub credentials or cached archives. We cloned the repository, verified both SHA256 checksums, restored the root filesystem and built the ISO using these instructions. The new ISO reached Xfce in both offline QEMU tests, in English with BIOS and in Serbian Latin with UEFI.
+The R5.6 live image booted offline in KVM using both BIOS and UEFI. Check the prebuilt ISO against the [R5.6 release checksums](R5.6.en.md). For a local build, use the checksums in `output/`.
 
-Historical R5.4 test: this test produced a 1,613,037,568-byte ISO. All regular files in its SquashFS matched the master byte for byte. Modification times differed on 12 directories. Other successful builds may have a different size. [Results and limitations](R5.6.en.md)
+For comparison, on 24 December 2026 we rebuilt R5.4 from a clean clone without a GitHub account or cached archives. Download, SHA256 verification and root filesystem restoration succeeded. In QEMU we reached Xfce offline in English with BIOS and in Serbian Latin with UEFI. That image was 1,613,037,568 bytes. All regular files in SquashFS matched byte for byte. Modification times differed on 12 directories.
 
 ## File formats
 
@@ -102,8 +102,8 @@ Historical R5.4 test: this test produced a 1,613,037,568-byte ISO. All regular f
 
 ## Checks for future releases
 
-1. Confirm the local master and ISO size.
+1. Verify the source image, its size and its checksums.
 2. Prepare the public root filesystem and boot template from the same validated image. Exclude private user settings, access credentials and components that cannot be redistributed.
 3. Preserve and verify permissions, links, ACLs, extended attributes and SHA256. Check that the full filesystem restores into a new directory.
 4. Build the ISO from a clean checkout. Repeat BIOS and UEFI Live and installation tests. Check physical hardware separately. Byte-for-byte ISO identity is not guaranteed.
-5. Only then publish the release and manifest. Keep the private master and backup local.
+5. Only then publish the release and manifest.

@@ -30,11 +30,11 @@ Connect your DAC, power it on and turn the amplifier down before the first test.
 
 In Thunar, open the folder that contains your albums. Press `Ctrl` + `L` then `Ctrl` + `C` to copy the path. If the files are on another drive, open the drive in Thunar first.
 
-In the player, open **General → Root folder** and paste the path. The example shows `/home/diya/Music`. **Cover folders** is for artwork. Leave **Select card** empty and click **Apply** again. The output and the music folder are saved separately. Click **Close** if the panel is still open.
+In the player, open **General → Root folder** and paste the path. If you use another drive, your path will differ from the example. **Cover folders** is for artwork. Leave **Select card** empty and click **Apply** again. The output and the music folder are saved separately. Click **Close** if the panel is still open.
 
 ![Root folder for albums in Music](../screenshots/ap/en/folder.webp)
 
-Click the **folder** at the top right. In **Music Library**, select a folder name to open it. If you see a list from `bin` to `var`, as I did on the first run, browse through **home → diya → Music** or follow your own path.
+Click the **folder** at the top right. In **Music Library**, select a folder name to open it. If you see a list from `bin` to `var`, as I did on the first run, open **home**, choose your user directory and then open your music folder.
 
 ![The plus adds an album and the triangle starts playback.](../screenshots/ap/en/album.webp)
 

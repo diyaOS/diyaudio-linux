@@ -27,7 +27,7 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 - Album Player and its renderer, direct ALSA output to the DAC, PipeWire for desktop sound and UPnP network playback.
 - VLC for films and HDMI, including display and subtitle settings.
 - Xfce with a custom theme, fonts, icons and panel. Select English (USA, default) or Serbian (Latin script) at boot; the Live desktop, installer and installed GUI follow the selected language. The shell and text console remain US English. Some upstream applications use Croatian or English where Serbian Latin is unavailable.
-- Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
+- Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
 
 In Serbian, Xfce uses labels such as Kopiraj (Copy), Nalepi (Paste) and Pregled mreže (Browse Network). We also reviewed the translations in MX Updater, Qt applications and Flameshot. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
 
@@ -84,13 +84,17 @@ The file name and link stay the same. I replace the file version when a new imag
 | MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
 | SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
 
-R5.6 includes a smaller image and an installer fix. ZRAM and a machine-specific initramfs remain optional. Install TIDAL Hi-Fi or fooyin with one click from Multimedia.
+The R5.6 ISO is 86,835,200 bytes smaller than the previous release. When you enable ZRAM, the installer now applies your chosen size, priority and compression algorithm to the installed system.
 
-The image is 86,835,200 bytes smaller than the previous release. [Release notes](docs/R5.6.en.md).
+ZRAM is off by default. The installer keeps a 4 GiB swap file and a generic initramfs. Install TIDAL Hi-Fi or fooyin from Apps → Multimedia.
+
+Conky uses about half the CPU time to display statistics. The Viber icon helper reacts to window events. [Conky, Viber and browser measurements](docs/R5.6.en.md#performance-changes-in-r56).
+
+[Release notes](docs/R5.6.en.md) · [Installation](docs/USB.en.md)
 
 On my Dell OptiPlex 3050 Micro, music played without interruption under maximum load. Even when other tasks keep the CPU busy, the next block of audio has to arrive before the buffer runs dry. A missed deadline can cause an audible dropout. This was my listening experience with R5.4. The USB and PipeWire measurements were made on R5.1.
 
-**[One-click applications, including TIDAL and fooyin](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
+**[One-click applications, including TIDAL Hi-Fi and fooyin](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
 
 ```bash
 md5sum diya.iso
@@ -146,7 +150,7 @@ Start the BIOS test first. Once Xfce appears, shut down the guest from its menu 
 ./test_qemu.sh uefi --offline
 ```
 
-On 24 December 2026, after publication, we started in an empty directory without GitHub credentials or cached archives. We cloned the repository, verified both SHA256 checksums, restored the root filesystem and built the ISO using these instructions. The new ISO reached Xfce in both offline QEMU tests, in English with BIOS and in Serbian Latin with UEFI.
+We booted the R5.6 live image offline in KVM using BIOS and UEFI. [R5.6 tests and the earlier R5.4 rebuild from a clean clone](docs/BUILD.en.md#what-we-tested).
 
 ## R5.4 in QEMU
 

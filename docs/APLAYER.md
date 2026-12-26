@@ -30,11 +30,11 @@ Povežite DAC i uključite ga. Pre prve probe smanjite glasnoću na pojačalu. O
 
 Otvorite u Thunaru fasciklu u kojoj držite albume. Pritisnite `Ctrl` + `L` pa `Ctrl` + `C` da kopirate putanju. Ako je muzika na drugom disku, prvo ga otvorite u Thunaru.
 
-U plejeru otvorite **General → Root folder** i nalepite putanju. Na slici je `/home/diya/Muzika`. **Cover folders** je za omote. Ostavite **Select card** prazno i ponovo kliknite **Apply**. Izbor kartice i fascikla čuvaju se odvojeno. Zatim kliknite **Close** ako je prozor još otvoren.
+U plejeru otvorite **General → Root folder** i nalepite putanju. Na drugom disku putanja će se razlikovati od one na slici. **Cover folders** je za omote. Ostavite **Select card** prazno i ponovo kliknite **Apply**. Izbor kartice i fascikla čuvaju se odvojeno. Zatim kliknite **Close** ako je prozor još otvoren.
 
 ![Root folder za albume u fascikli Muzika](../screenshots/ap/sr/folder.webp)
 
-Kliknite na **fasciklu** gore desno. U **Music Library** klik na ime otvara fasciklu. Ako vidite spisak od `bin` do `var`, kao kod mene na prvoj probi, prođite ručno kroz **home → diya → Muzika** ili do svoje putanje.
+Kliknite na **fasciklu** gore desno. U **Music Library** klik na ime otvara fasciklu. Ako vidite spisak od `bin` do `var`, kao kod mene na prvoj probi, otvorite **home**, izaberite svoj korisnički direktorijum, pa fasciklu sa muzikom.
 
 ![Uz ime albuma stoje plus za dodavanje i trougao za reprodukciju.](../screenshots/ap/sr/album.webp)
 

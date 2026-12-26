@@ -10,7 +10,7 @@ The system is ready for music, video, browsing and everyday work. Not everyone n
 
 ## Getting started
 
-Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Release and installation details](R5.6.en.md).
+Select English (USA), the default, or Serbian Latin on the first boot screen. The second screen offers normal boot, media verification and safe graphics. Try your display, sound, network and DAC in the live session. To install on disk, open the Installer icon after backing up important files. [Installation](USB.en.md) · [Release notes](R5.6.en.md).
 
 ## What is included
 
@@ -29,6 +29,8 @@ Open **Apps** at the top left. The icons are already in the menu. You can look a
 | Apps > Internet > Viber | Messaging and calls |
 | Apps > Graphics > GIMP | Image editing |
 | Apps > Multimedia > MKVToolNix GUI | MKV remuxing, tracks, subtitles and command-line tools |
+| Apps > Multimedia > TIDAL Hi-Fi | Unofficial TIDAL client |
+| Apps > Multimedia > fooyin | Player for your local music library |
 | Apps > Office > Install LibreOffice… | The standard MX LibreOffice suite with Java |
 
 ### Chrome or Firefox?
@@ -52,6 +54,8 @@ Open **Apps** at the top left. The icons are already in the menu. You can look a
 If the window extends off the right edge, hold **Alt** and drag it to the left with the left mouse button.
 
 Changing the default does not uninstall your previous browser. Web is already available.
+
+Chrome uses the balanced Memory Saver setting. A tab left idle for a long time may reload when you return to it. Chrome limits built-in generative features. Firefox ESR disables built-in AI features, including page translation. These settings apply from the first launch of browsers installed from the menu.
 
 ### Viber, GIMP, MKVToolNix and LibreOffice
 
@@ -91,6 +95,10 @@ The MKVToolNix GUI installer uses the configured repositories and includes `mkvm
 
 After successful installation, launch each application normally from the menu. The temporary GIMP, MKVToolNix and LibreOffice installer entries give way to their normal package launchers.
 
+### TIDAL Hi-Fi and fooyin
+
+In **Apps → Multimedia** you will find **TIDAL Hi-Fi** (an unofficial TIDAL client) and **fooyin** (a foobar2000-inspired local music player with library management, playlists, gapless playback and a customisable layout). The first click downloads and installs the app. Subsequent clicks open it. TIDAL requires an appropriate account. See the [official fooyin screenshots](https://fooyin.org/screenshots). You can also stream from your phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect).
+
 ## Available space and persistence
 
 The 1.38 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
@@ -105,8 +113,6 @@ The Serbian desktop uses the Latin alphabet. When a Serbian translation is unava
 
 Other Debian/MX applications can be added using the existing MX Package Installer when needed. There is no need to install everything in the repositories. Back up before major upgrades or system changes. The Installer icon remains on the installed desktop for the MX Snapshot workflow and may be removed manually. MX Snapshot does not replace a separate backup of personal files.
 
-In **Applications → Multimedia** you will find **TIDAL Hi-Fi** (an unofficial TIDAL client) and **fooyin** (a foobar2000-inspired local music player with library management, playlists, gapless playback and a customisable layout). Click once to install over the internet; subsequent clicks open the app. TIDAL requires an appropriate account. See the [official fooyin screenshots](https://fooyin.org/screenshots). You can also stream from your phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect).
-
 ## Starting the installers manually
 
 Open a terminal as your regular user in Xfce. Run one command from the table and confirm the graphical prompt. Leave out sudo. These commands open the same dialogs as the Apps menu. Enter your password in the authentication window if prompted.
@@ -118,6 +124,8 @@ Open a terminal as your regular user in Xfce. Run one command from the table and
 | LibreOffice | `/usr/local/bin/diya-app office` |
 | GIMP | `/usr/local/bin/diya-app gimp` |
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
+| TIDAL Hi-Fi | `/usr/local/bin/diya-media-install tidal-hifi` |
+| fooyin | `/usr/local/bin/diya-media-install fooyin` |
 
 Web is already installed. Select Firefox ESR or Google Chrome in the chooser and click Install. The chosen browser handles links and HTML files. Select Web again to switch back. Use `viber.sh` to launch Viber. The command `viber` manages backup and restore. For LibreOffice, wait for MX to install Java and the suite, then open Writer, Calc or Impress from Office.
 

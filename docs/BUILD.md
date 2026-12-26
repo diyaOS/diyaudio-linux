@@ -41,7 +41,7 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-Klon već sadrži manifest `manifests/r5.6.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.567.012.789 bajtova, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
+Klon već sadrži manifest `manifests/r5.6.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.567.062.921 bajtova, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
 
 Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.6` koristi javne adrese tog izdanja direktno.
 
@@ -88,9 +88,9 @@ Ako se preuzimanje prekine pre raspakivanja, ponovi `./setup_root.sh r5.6`. Skri
 
 ### Šta smo proverili
 
-Posle objave smo 24. decembra 2026. krenuli od praznog direktorijuma, bez GitHub naloga i keširanih arhiva. Kloniranje, provera SHA256, vraćanje rootfs-a i izrada ISO-a prošli su po ovom uputstvu. Novi ISO smo bez mreže podigli do Xfce-a u QEMU-u, preko BIOS-a na engleskom i preko UEFI-ja na srpskom.
+Live sistem R5.6 pokrenut je u KVM-u preko BIOS-a i UEFI-ja bez mreže. Za proveru gotovog ISO-a koristite [sume izdanja R5.6](R5.6.md). Za sliku koju napravite kod sebe koristite sume iz direktorijuma `output/`.
 
-Istorijska R5.4 proba: ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovom SquashFS-u sadržaj svih redovnih fajlova poklopio se sa masterom. Razlikovala su se vremena izmene 12 direktorijuma. Veličina iz ove probe nije uslov za uspešan build. [Rezultati i ograničenja](R5.6.md)
+Za poređenje, 24. decembra 2026. ponovili smo izradu R5.4 iz čistog klona bez GitHub naloga i prethodno preuzetih arhiva. Prošli su preuzimanje, provera SHA256 i obnova sistema. U QEMU-u smo stigli do Xfce-a bez mreže, preko BIOS-a na engleskom i UEFI-ja na srpskoj latinici. Ta slika je imala 1.613.037.568 bajtova. U SquashFS-u se poklopio sadržaj svih običnih fajlova. Razlikovala su se vremena izmene 12 direktorijuma.
 
 ## Stalni format
 
@@ -102,8 +102,8 @@ Istorijska R5.4 proba: ISO iz ove probe imao je 1.613.037.568 bajtova. U njegovo
 
 ## Provere za naredna izdanja
 
-1. Potvrditi lokalni master i veličinu ISO-a.
+1. Proveriti polaznu sliku, njenu veličinu i kontrolne sume.
 2. Napraviti javni rootfs i boot predložak iz iste potvrđene slike. Ne prenositi privatne korisničke konfiguracije, pristupne podatke niti komponente čija redistribucija nije dozvoljena.
 3. Sačuvati i verifikovati prava, veze, ACL, xattr i SHA256. Proveriti da se rootfs obnavlja potpuno u novom direktorijumu.
 4. Izgraditi ISO iz čistog checkout-a i ponoviti Live i instalacione testove za BIOS i UEFI. Proveriti stvarni hardver odvojeno. Nije obećana identičnost ISO-a bit za bit.
-5. Tek posle ovoga objaviti release i njegov manifest. Stari privatni master i bekap ostaju lokalni.
+5. Tek posle ovoga objaviti release i njegov manifest.

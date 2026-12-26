@@ -10,7 +10,7 @@ Ne treba posle svake instalacije ponavljati isti posao. Sistem je spreman za muz
 
 ## Prvo pokretanje
 
-Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Detalji instalacije i izdanja](R5.6.md).
+Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazumevan. Na drugom ekranu birate pokretanje sistema, proveru medija ili rezervnu grafiku. U Live režimu proverite da li rade slika, zvuk, mreža i DAC. Za instalaciju na disk otvorite ikonu Instalacija. Pre toga napravite bekap podataka. [Instalacija](USB.md) · [Beleške o izdanju](R5.6.md).
 
 ## Šta već imate
 
@@ -29,6 +29,8 @@ Ikonice su već u meniju **Programi**, gore levo. Otvorite stavku i pogledajte �
 | Programi > Mreža > Viber | Viber za poruke i pozive |
 | Programi > Grafika > GIMP | Obrada fotografija i slika |
 | Programi > Multimedija > MKVToolNix GUI | MKV remux, staze, titlovi i komandni alati |
+| Programi > Multimedija > TIDAL Hi-Fi | Nezvanični klijent za TIDAL |
+| Programi > Multimedija > fooyin | Plejer za lokalnu kolekciju muzike |
 | Programi > Kancelarija > Instaliraj LibreOffice… | Standardni MX LibreOffice paket sa Javom |
 
 ### Chrome ili Firefox?
@@ -52,6 +54,8 @@ Ikonice su već u meniju **Programi**, gore levo. Otvorite stavku i pogledajte �
 Ako se kraj prozora ne vidi na užem ekranu, držite **Alt** i levim tasterom miša prevucite prozor ulevo.
 
 Promena podrazumevanog pregledača ne briše prethodni pregledač. Web je već tu; ne morate instalirati ništa da biste ga koristili.
+
+Chrome koristi uravnoteženi režim štednje memorije. Kad se vratite na dugo neaktivnu karticu, stranica može ponovo da se učita. U Chromeu su ograničene ugrađene generativne funkcije. U Firefoxu ESR su isključene ugrađene AI funkcije, uključujući prevod stranica. Ova podešavanja važe od prvog pokretanja pregledača instaliranih iz menija.
 
 ### Viber, GIMP, MKVToolNix i LibreOffice
 
@@ -91,6 +95,10 @@ MKVToolNix GUI se instalira iz podešenih repozitorijuma zajedno sa alatima `mkv
 
 Po uspešnoj instalaciji iz menija pokrećete normalne programe. Za GIMP, MKVToolNix i LibreOffice privremene ikonice za instalaciju zamenjuju se standardnim prečicama iz paketa.
 
+### TIDAL Hi-Fi i fooyin
+
+U meniju **Programi → Multimedija** nalaze se **TIDAL Hi-Fi** (nezvanični klijent za TIDAL) i **fooyin** (plejer po uzoru na foobar2000, sa bibliotekom, listama, gapless reprodukcijom i prilagodljivim rasporedom). Prvi klik preuzima i instalira program preko interneta. Sledeći ga otvara. TIDAL zahteva odgovarajući nalog. Za fooyin pogledajte [stvarne snimke interfejsa](https://fooyin.org/screenshots). Muziku možete slati i sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect).
+
 ## Koliko prostora i šta se čuva?
 
 ISO od 1,38 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
@@ -105,8 +113,6 @@ Srpski GUI koristi latinicu; gde nema odgovarajućeg prevoda sistem koristi dost
 
 Ostale Debian/MX programe možete dodati kroz postojeći MX Package Installer kad vam zatrebaju. Ne morate instalirati sve što postoji u repozitorijumu. Pre većih nadogradnji ili promena sistema napravite bekap. Ikona Instalacija ostaje i posle instalacije radi MX Snapshot postupka; kome ne treba može sam da je obriše. MX Snapshot nije zamena za odvojenu kopiju ličnih podataka.
 
-U meniju **Programi → Multimedija** nalaze se **TIDAL Hi-Fi** (nezvanični klijent za TIDAL) i **fooyin** (plejer po uzoru na foobar2000, sa bibliotekom, listama, gapless reprodukcijom i prilagodljivim rasporedom). Prvi klik instalira program preko interneta; sledeći ga otvara. TIDAL zahteva odgovarajući nalog. Za fooyin pogledajte [stvarne snimke interfejsa](https://fooyin.org/screenshots). Muziku možete slati i sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect).
-
 ## Ručno pokretanje iz terminala
 
 U Xfce-u otvorite terminal kao običan korisnik. Izaberite jednu komandu iz tabele i potvrdite instalaciju u prozoru. Ne dodajte `sudo`. Isti dijalog se otvara i iz menija Programi. Ako sistem zatraži lozinku, unesite je u tom prozoru.
@@ -118,6 +124,8 @@ U Xfce-u otvorite terminal kao običan korisnik. Izaberite jednu komandu iz tabe
 | LibreOffice | `/usr/local/bin/diya-app office` |
 | GIMP | `/usr/local/bin/diya-app gimp` |
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
+| TIDAL Hi-Fi | `/usr/local/bin/diya-media-install tidal-hifi` |
+| fooyin | `/usr/local/bin/diya-media-install fooyin` |
 
 Web je već tu. U prozoru za izbor pregledača kliknite na Firefox ESR ili Google Chrome i potvrdite dugmetom Instaliraj. U istom prozoru možete ponovo da izaberete Web. Za pokretanje Vibera koristite `viber.sh`. Komanda `viber` služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekajte da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvorite Writer, Calc ili Impress.
 

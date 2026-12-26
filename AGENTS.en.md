@@ -18,10 +18,8 @@ Mikorist develops this distribution for music and video playback and everyday de
 - Before publishing, test boot, installation, networking, applications, audio and video. Distinguish QEMU from physical hardware. A candidate still needs release validation.
 - Plan regular upgrades and validation every two to three months. Document exceptions.
 
-## Public repository and private master
+## Preparing a release
 
-The public repository is a portable copy of the development project with reviewed recipes, translations, theme, instructions, public results and releases. The private master and backup stay local.
+Attach one root filesystem archive, its matching boot template and a SHA256 manifest covering both files. Check redistribution rights, ownership, permissions and other metadata. Exclude private keys, passwords, tokens, signed-in profiles, personal settings and raw logs.
 
-Exclude keys, tokens, passwords, local pairings, personal sessions, private configuration, unfiltered logs and private network details. AI instructions may be included if they contain only public project rules. Before publishing a root filesystem and boot template, review redistribution rights for each component and confirm that required metadata is preserved.
-
-Record new decisions in the documentation. Distinguish historical recipes from active scripts and confirmed results from planned changes.
+Update documentation and test results in Serbian and English. Identify the release used for each measurement or screenshot. Keep historical procedures separate from current build instructions.

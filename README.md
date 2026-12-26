@@ -27,7 +27,7 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 - APlayer i renderer, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
 - VLC za filmove i HDMI, uz podešavanja prikaza i titlova.
 - Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Pri pokretanju izaberi English (USA, podrazumevano) ili srpsku latinicu. Izbor važi za Live, instalater i instalirani GUI. Bash i tekstualna konzola ostaju na američkom engleskom. Gde nema srpske latinice, pojedine aplikacije koriste hrvatski ili engleski.
-- Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
+- Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
 
 Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Pregled mreže. Pregledani su prevodi MX Updatera, Qt aplikacija i Flameshota. Chrome i Firefox ESR koriste engleski umesto ćirilice. Meniji terminala prate izabrani jezik, a komandna linija ostaje na američkom engleskom.
 
@@ -84,13 +84,17 @@ Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 | MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
 | SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
 
-R5.6 donosi manju sliku sistema i ispravljen instalater. ZRAM i initramfs za konkretan računar uključujete samo ako ih želite. TIDAL Hi-Fi i fooyin instaliraju se na klik iz Multimedije.
+ISO za R5.6 je 86.835.200 bajtova manji od prethodnog. Ispravili smo instalater. Kad uključite ZRAM, sistem posle instalacije koristi veličinu, prioritet i algoritam koje ste izabrali.
 
-Slika je od prethodne manja za 86.835.200 bajtova. [Beleške o izdanju](docs/R5.6.md).
+Podrazumevano su izabrani swap fajl od 4 GiB i opšti initramfs. ZRAM je isključen. TIDAL Hi-Fi i fooyin instalirate iz menija Programi → Multimedija.
+
+Conky za prikaz statistike troši približno upola manje procesorskog vremena. Ikonica Vibera se ažurira kad se promeni stanje prozora. [Merenja za Conky, Viber i pregledače](docs/R5.6.md#šta-smo-ubrzali-u-r56).
+
+[Beleške o izdanju](docs/R5.6.md) · [Instalacija](docs/USB.md)
 
 Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
 
-**[Programi na klik, uključujući TIDAL i fooyin](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
+**[Programi na klik, uključujući TIDAL Hi-Fi i fooyin](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
 
 ```bash
 md5sum diya.iso
@@ -146,7 +150,7 @@ Pokreni prvo BIOS. Kad vidiš Xfce, ugasi virtuelnu mašinu iz njenog menija. Te
 ./test_qemu.sh uefi --offline
 ```
 
-Posle objave smo 24. decembra 2026. krenuli od praznog direktorijuma, bez GitHub naloga i keširanih arhiva. Kloniranje, provera SHA256, vraćanje rootfs-a i izrada ISO-a prošli su po ovom uputstvu. Novi ISO smo bez mreže podigli do Xfce-a u QEMU-u, preko BIOS-a na engleskom i preko UEFI-ja na srpskom.
+U KVM-u smo bez mreže pokrenuli Live R5.6 preko BIOS-a i UEFI-ja. [Provera R5.6 i ranija izrada R5.4 iz čistog klona](docs/BUILD.md#šta-smo-proverili).
 
 ## R5.4 u QEMU-u
 

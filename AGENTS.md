@@ -16,10 +16,8 @@ Autor: Mikorist. Distribucija je namenjena muzici i video reprodukciji, uz svako
 - Pre objavljivanja testirati podizanje, instalaciju, mrežu, aplikacije, audio i video. Razlikovati QEMU i pravi hardver. Kandidat nije potvrđeni release.
 - Redovne nadogradnje i validaciju planirati na dva do tri meseca; izuzetke dokumentovati.
 
-## Javni repozitorijum i privatni master
+## Priprema izdanja
 
-Javni repo je čitljiva, prenosiva kopija razvojnog projekta, sa pregledanim receptima, prevodima, temom, uputstvima, javnim rezultatima i releasovima. Privatni master i rezervna kopija ostaju lokalni.
+Uz izdanje priložiti jednu arhivu sistema, odgovarajući boot predložak i SHA256 manifest za oba fajla. Proveriti prava distribucije, vlasnike, dozvole i ostale metapodatke. Izostaviti privatne ključeve, lozinke, tokene, prijavljene profile, lične postavke i neobrađene dnevnike.
 
-Ne prenositi poverljive podatke: ključeve, tokene, lozinke, lokalna uparivanja, lične sesije, privatne konfiguracije, nefiltrirane izvode iz dnevnika ili lične mrežne podatke. AI uputstva koja sadrže samo javna projektna pravila mogu biti deo repozitorijuma. Pre objave rootfs-a i boot predloška pregledati pravo redistribucije svake komponente i očuvanje potrebnih metapodataka.
-
-Nove odluke beležiti u dokumentaciji. Razdvojiti istorijske recepte od aktivnih skripti i proverene rezultate od planiranih izmena.
+Dokumentaciju i rezultate proba ažurirati na srpskom i engleskom. Uz merenja i snimke navesti izdanje na kome su nastali. Ranije postupke jasno odvojiti od važećeg uputstva za izradu.
