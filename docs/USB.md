@@ -40,6 +40,10 @@ Prvo sačuvaj važne podatke na drugom uređaju, proveri kopiju i isključi disk
 
 **Standardna instalacija na ceo disk briše sve sa izabranog diska**, uključujući Windows, particije i muziku. Ako čuvaš postojeći sistem ili nisi siguran koji je disk, zatvori instalater pre potvrde. Na [slici izbora diska](../screenshots/uefi-disk.jpg) je virtuelni disk od 24 GiB. Proveri model i kapacitet svog diska.
 
+Ako želiš uobičajenu instalaciju R5.6, na ekranu za GRUB ostavi praznu kućicu za izradu initramfs-a samo za taj računar. Tako ostaje opšti initramfs. Na sledećem ekranu ostavi swap fajl od 4096 MiB (4 GiB). ZRAM je dodatna opcija i podrazumevano je isključen.
+
+Podrazumevani korisnik ostaje `diya`. Lozinke su iste kao u prethodnom izdanju. Ako želiš drugi nalog, napravi ga posle instalacije. Pri prvom pokretanju sa diska sistem sam pravi ključ za potpisivanje DKMS modula i lokalni testni TLS sertifikat. Oni ostaju isti pri svakom sledećem pokretanju te instalacije.
+
 Prati korake instalatera do potvrde završetka. Pri restartu izvadi fleš kad dobiješ poziv. Sistem treba da se podigne i bez njega. Ikonica Instalacija ostaje zbog MX Snapshota. Zbog te ikonice ne pokreći instalaciju ponovo.
 
 ## 5. Hoću program

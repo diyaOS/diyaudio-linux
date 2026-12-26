@@ -40,6 +40,10 @@ Back up your files to a separate device, check that you can read the copies and 
 
 **The standard whole-disk option erases the selected disk**, including Windows, partitions and music. To keep an existing system, or if you cannot identify the disk, stop before confirming. The [example](../screenshots/bios-disk.jpg) shows a virtual 24 GiB disk. Check your own drive’s model and capacity.
 
+For a standard R5.6 installation, leave **Generate host-specific initramfs image** unchecked on the GRUB screen. This keeps the generic initramfs. On the next screen, keep the 4096 MiB (4 GiB) swap file. **Enable zram swap** is optional and unchecked by default.
+
+The default user is `diya`. Passwords are unchanged from the previous release. You can create another account after installation. On the first boot from disk, the system generates its own DKMS module signing key and a local test TLS certificate. Subsequent restarts keep them in place.
+
 Follow the installer to completion. Remove the stick when prompted during restart and check that Linux starts without it. The Installer icon stays for MX Snapshot. Seeing it again is expected.
 
 ## 5. Add an application
