@@ -15,7 +15,7 @@ template="downloads/$tag/diya-boot-template.iso"
 expected=$(awk '$2=="diya-boot-template.iso"{print $1}' "$manifest")
 [[ $expected =~ ^[0-9a-fA-F]{64}$ ]] || die "Invalid template SHA256."
 printf '%s  %s\n' "$expected" "$template" | sha256sum --check
-for cmd in mksquashfs unsquashfs xorriso sudo awk md5sum sha256sum cmp stat; do command -v "$cmd" >/dev/null || die "Missing command: $cmd"; done
+for cmd in mksquashfs unsquashfs xorriso sudo find awk md5sum sha256sum cmp stat; do command -v "$cmd" >/dev/null || die "Missing command: $cmd"; done
 [[ ! -L output ]] || die "output must not be a symlink."
 mkdir -p output
 for f in diya.iso diya.iso.sha256 diya.iso.md5; do
@@ -37,9 +37,28 @@ kernels=(root-mx25/boot/vmlinuz-*)
 kver=${kernels[0]##*/vmlinuz-}
 [[ -d root-mx25/lib/modules/$kver ]] || die "Kernel modules do not match the restored rootfs."
 sudo cmp -- "${kernels[0]}" "$work/vmlinuz" || die "Live kernel differs from rootfs. A new matched template is required."
+# Every installation owns its machine keys. Check the source and the resulting filesystem.
+check_installation_state() {
+    LC_ALL=C awk '
+    {
+        sub(/^(squashfs-root|root-mx25)\//, "")
+        if ($0 ~ /^(etc\/ssh\/ssh_host_|etc\/ssl\/private\/.+|var\/lib\/dkms\/mok\.|etc\/ssl\/certs\/ssl-cert-snakeoil\.pem$|var\/lib\/diya-install-keys\.done$)/ ||
+            $0 ~ /(^|\/)\.ssh\/id_[^/]+$/) found=1
+        if ($0=="usr/lib/diyaudio/first-boot-keys") helper=1
+        if ($0=="usr/lib/systemd/system/diya-install-keys.service") unit=1
+        if ($0=="etc/systemd/system/multi-user.target.wants/diya-install-keys.service") enabled=1
+    }
+    END {
+        if (found) { print "Machine keys or first-boot state found. Use a clean release rootfs." > "/dev/stderr"; exit 1 }
+        if (!(helper && unit && enabled)) { print "Missing first-boot key initialization." > "/dev/stderr"; exit 1 }
+    }'
+}
+# No deletion or rotation on the source system.
+sudo find root-mx25 -print | check_installation_state || die "Source tree check failed."
 # Preserve the established XZ recipe: 1 MiB blocks, 1 MiB dictionary, x86 BCJ.
 sudo mksquashfs root-mx25 "$work/linuxfs" -comp xz -b 1M -Xdict-size 1M -Xbcj x86 -always-use-fragments -noappend -processors 4 -no-progress | tee "$work/mksquashfs.log"
 sudo chmod a+r "$work/linuxfs"
+unsquashfs -ls "$work/linuxfs" | check_installation_state || die "Packed filesystem check failed."
 unsquashfs -s "$work/linuxfs" | tee "$work/compression.txt"
 awk -F '[()]' '/uncompressed filesystem/ {split($2,a," "); value=a[1]} END {if(value !~ /^[0-9]+([.][0-9]+)?$/)exit 1; print "UncompressedSizeKB=" value}' "$work/mksquashfs.log" > "$work/linuxfs.info"
 (cd "$work"; md5sum linuxfs > linuxfs.md5)

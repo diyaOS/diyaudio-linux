@@ -47,6 +47,12 @@ With no argument, `./setup_root.sh` queries the GitHub API for the latest stable
 
 The files stay in `downloads/r5.6/`. Only `diya-root-mx25.tar.zst` is extracted, into `root-mx25/`, preserving numeric ownership, permissions, ACLs and extended attributes. The boot template `diya-boot-template.iso` stays intact. The build compares the kernel against the template, checks that the `lib/modules/<kernel-version>` directory exists and uses local `sudo` to run `mksquashfs`. Compression uses four workers. With `-no-progress`, several minutes of silence are normal.
 
+### Machine keys after installation
+
+Starting with R5.6, build every release from a clean base. Before compression and before assembling the ISO, `build.sh` checks for machine keys and the marker left by a completed first boot. If it finds either, the build stops. Start again with a clean release tree. Keep the keys on your running system intact.
+
+Each fresh installation creates its own DKMS signing key and local test TLS certificate on first boot. Reboots preserve them. The default account and passwords stay the same. The same rule applies to future releases.
+
 ### Verify the local image
 
 The result is `output/diya.iso`. Stay in the `diyaudio-linux` directory and check both local checksums. Both checks should report success, for example “diya.iso: OK” in English. The SHA256 and MD5 on the download page apply only to the ready-made Drive ISO. A local build can have a different size and different checksums.

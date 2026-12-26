@@ -47,6 +47,12 @@ Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izd
 
 Posle preuzimanja fajlovi ostaju u `downloads/r5.6/`. Raspakuje se samo `diya-root-mx25.tar.zst`, u `root-mx25/`. Skripta čuva numeričke vlasnike, dozvole, ACL i proširene atribute. Predložak `diya-boot-template.iso` ostaje čitav. `build.sh` upoređuje kernel sa onim u predlošku, proverava da li postoji direktorijum `lib/modules/<verzija-kernela>` i pokreće `mksquashfs` preko lokalnog `sudo`. Kompresija koristi četiri niti. Ponekad nekoliko minuta nema ispisa, jer se pokreće sa `-no-progress`.
 
+### Ključevi posle instalacije
+
+Od R5.6 svako izdanje mora da se pravi iz čiste osnove. Pre kompresije i pre sklapanja ISO-a `build.sh` proverava da li su u sistemu ostali ključevi instaliranog računara ili oznaka da je prvo pokretanje već obavljeno. Ako ih pronađe, prekida izradu. Krenite ponovo iz čiste kopije izdanja. Nemojte brisati ključeve sa računara koji koristite.
+
+Na prvom pokretanju nove instalacije nastaju zaseban DKMS ključ i lokalni testni TLS sertifikat. Restart ih čuva. Podrazumevani nalog i lozinke ostaju isti. Ovo pravilo važi i za naredne verzije.
+
 ### Provera lokalne slike
 
 Rezultat je `output/diya.iso`. Ostani u direktorijumu `diyaudio-linux` i proveri obe sume. Za obe provere očekuj „diya.iso: U redu“ ili „diya.iso: OK“, zavisno od jezika terminala. SHA256 i MD5 na stranici za preuzimanje važe samo za gotov ISO sa Drive-a. Lokalno napravljena slika može imati drugu veličinu i druge sume.
