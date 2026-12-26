@@ -81,8 +81,8 @@ Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 | Fajl | `diya.iso` |
 | Veličina | 1.482.555.392 bajtova (1,38 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `7dc3bb033da118163eda98711772810e` |
-| SHA256 | `777cd8e18f197a9b1116c85403a84b91c342e4423d7958cd0860cf60ece03123` |
+| MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
+| SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
 
 R5.6 donosi manju sliku sistema i ispravljen instalater. ZRAM i initramfs za konkretan računar uključujete samo ako ih želite. TIDAL Hi-Fi i fooyin instaliraju se na klik iz Multimedije.
 

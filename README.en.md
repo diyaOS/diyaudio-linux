@@ -81,8 +81,8 @@ The file name and link stay the same. I replace the file version when a new imag
 | File | `diya.iso` |
 | Size | 1,482,555,392 bytes (1.38 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `7dc3bb033da118163eda98711772810e` |
-| SHA256 | `777cd8e18f197a9b1116c85403a84b91c342e4423d7958cd0860cf60ece03123` |
+| MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
+| SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
 
 R5.6 includes a smaller image and an installer fix. ZRAM and a machine-specific initramfs remain optional. Install TIDAL Hi-Fi or fooyin with one click from Multimedia.
 
