@@ -1,6 +1,6 @@
 # diya-muzika 1.0.0
 
-Izvorni kod za sledeću sliku sistema. / Source for the next system image.
+R5.6 · [Uputstvo sa slikom](../../docs/APLAYER.md#dodaj-disk-sa-muzikom) · [Illustrated guide](../../docs/APLAYER.en.md#add-a-music-drive)
 
 ## Album Player
 

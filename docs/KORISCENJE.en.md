@@ -14,6 +14,8 @@ Select English (USA), the default, or Serbian Latin on the first boot screen. Th
 
 ## What is included
 
+- [Add a music drive](APLAYER.en.md#add-a-music-drive) is in **Multimedia**. Album Player can use a single path for several drives.
+
 - GNOME Web (Epiphany), the default web browser, is included even on the live USB. It opens local HTML files offline; remote sites require a connection.
 - Strawberry Music Player, Album Player, VLC and the existing audio outputs are available for music and movies. Check your selected audio device and volume before playback.
 - Thunar handles files with picture and video thumbnails. Ristretto opens pictures and Mousepad opens text. Your home folder includes the blue Projects folder.
@@ -122,7 +124,7 @@ On a shared computer, log out when you finish. You can also disconnect the compu
 
 ## Available space and persistence
 
-The 1.38 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
+The 1.37 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
 
 In a standard live session without persistence, additions consume temporary overlay space backed by memory. A large installation may not fit even on a large USB stick. Changes disappear after reboot. Properly configured persistence can retain changes if enough persistent space remains. For permanent use and larger applications, install the system on disk first and add applications afterward. On an installed system, the added applications and settings survive restarts.
 

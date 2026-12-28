@@ -19,7 +19,7 @@ GitHub Releases služi za preuzimanje radnog snapshot-a i boot predloška, dok j
 
 ## R5.6 iz čistog klona
 
-R5.6 je napravljen 28. decembra 2026. [Aktuelno izdanje](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
+Izdanje R5.6 je objavljeno 29. decembra 2026. [Aktuelno izdanje](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [Uputstvo na sajtu](https://linux.diyaudio.rs/preuzimanje/#git)
 
 ### Alati za izradu ISO-a
 
@@ -41,7 +41,7 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-Klon već sadrži manifest `manifests/r5.6.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.567.064.643 bajtova, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
+Klon već sadrži manifest `manifests/r5.6.sha256`. Skripta preuzima rootfs i boot predložak, ukupno 1.606.794.641 bajtova, i proverava obe SHA256 sume. Ako `sudo` zatraži lozinku, unesi je lokalno u terminalu. Skripta tako vraća originalne vlasnike i dozvole.
 
 Bez argumenta `./setup_root.sh` koristi GitHub API i bira poslednje stabilno izdanje. Ako tvoj klon nema njegov manifest, skripta će se zaustaviti. Komanda sa oznakom `r5.6` koristi javne adrese tog izdanja direktno.
 

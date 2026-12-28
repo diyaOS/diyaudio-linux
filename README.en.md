@@ -14,7 +14,7 @@
 
 [From USB to your first album, in pictures](docs/USB.en.md) · [Why Linux, the Dell, daemons and working with AI](docs/ISTORIJAT.en.md)
 
-[Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)
+[Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Music on multiple drives](docs/APLAYER.en.md#add-a-music-drive) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)
 
 I've used Linux since 2003. For a while my music PC ran AV Linux on an MX base. A fine start. Someone had already recorded the album, though. All I wanted was a computer that could play it through my DAC, show a film and let me get on with my work. Eventually I got tired of repeating the same jobs after every installation. We've been comparing notes on the [diyAudio.rs forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=438135&do=findComment) since February 2023.
 
@@ -27,6 +27,7 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 - Album Player and its renderer, direct ALSA output to the DAC, PipeWire for desktop sound and UPnP network playback.
 - VLC for films and HDMI, including display and subtitle settings.
 - Xfce with a custom theme, fonts, icons and panel. Select English (USA, default) or Serbian (Latin script) at boot; the Live desktop, installer and installed GUI follow the selected language. The shell and text console remain US English. Some upstream applications use Croatian or English where Serbian Latin is unavailable.
+- **Add a music drive** is under Multimedia. [How to use two drives with Album Player](https://linux.diyaudio.rs/en/audio/#diya-muzika)
 - Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin, Spotify, JRiver Media Center 36 and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
 
 In Serbian, Xfce uses labels such as Kopiraj (Copy), Nalepi (Paste) and Pregled mreže (Browse Network). We also reviewed the translations in MX Updater, Qt applications and Flameshot. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
@@ -75,14 +76,14 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Drive ISO | R5.6, 28 December 2026 |
+| Drive ISO | R5.6, 29 December 2026 |
 |---|---|
 | GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) |
 | File | `diya.iso` |
-| Size | 1,482,555,392 bytes (1.38 GiB) |
+| Size | 1,468,727,296 bytes (1.37 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `c71457815be692422ebe57d8c0e1b4f6` |
-| SHA256 | `6fe696dd6e1f058bc3df7b70c3e27a318900ea21e755258e980c53dd12b76744` |
+| MD5 | `e40c34995e8209011167add1b8fd8a48` |
+| SHA256 | `09b7f8ad3b523babe22ab7e343fa27cff2bae17d6a05f90926bcef59977b419c` |
 
 The refreshed R5.6 image fixes the ALSA rule for restoring sound card settings. When you enable ZRAM, the installer now applies your chosen size, priority and compression algorithm to the installed system.
 

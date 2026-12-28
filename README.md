@@ -14,7 +14,7 @@
 
 [Od fleša do prvog albuma, sa slikama](docs/USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](docs/ISTORIJAT.md)
 
-[Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
+[Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Muzika sa više diskova](docs/APLAYER.md#dodaj-disk-sa-muzikom) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
 
 Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Odličan početak, samo što meni nije bio potreban muzički studio. Ploču je neko već snimio. Trebao mi je računar koji svira preko DAC-a, pušta filmove i na kom mogu normalno da radim. Nisam pravio novu distribuciju zato što je svetu nedostajao još jedan Linux, nego zato što mi je dosadilo da posle svake instalacije ponavljam isti posao. Na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) o projektu pričamo od februara 2023.
 
@@ -27,6 +27,7 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 - APlayer i renderer, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
 - VLC za filmove i HDMI, uz podešavanja prikaza i titlova.
 - Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Pri pokretanju izaberi English (USA, podrazumevano) ili srpsku latinicu. Izbor važi za Live, instalater i instalirani GUI. Bash i tekstualna konzola ostaju na američkom engleskom. Gde nema srpske latinice, pojedine aplikacije koriste hrvatski ili engleski.
+- **Dodaj disk sa muzikom** je u grupi Multimedija. [Kako da povežeš dva diska sa Album Playerom](https://linux.diyaudio.rs/zvuk/#diya-muzika)
 - Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin, Spotify, JRiver Media Center 36 i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
 
 Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Pregled mreže. Pregledani su prevodi MX Updatera, Qt aplikacija i Flameshota. Chrome i Firefox ESR koriste engleski umesto ćirilice. Meniji terminala prate izabrani jezik, a komandna linija ostaje na američkom engleskom.
@@ -75,14 +76,14 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
-| ISO sa Drive-a | R5.6, 28. decembar 2026. |
+| ISO sa Drive-a | R5.6, 29. decembar 2026. |
 |---|---|
 | GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) |
 | Fajl | `diya.iso` |
-| Veličina | 1.482.555.392 bajtova (1,38 GiB) |
+| Veličina | 1.468.727.296 bajtova (1,37 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `c71457815be692422ebe57d8c0e1b4f6` |
-| SHA256 | `6fe696dd6e1f058bc3df7b70c3e27a318900ea21e755258e980c53dd12b76744` |
+| MD5 | `e40c34995e8209011167add1b8fd8a48` |
+| SHA256 | `09b7f8ad3b523babe22ab7e343fa27cff2bae17d6a05f90926bcef59977b419c` |
 
 U osveženoj slici R5.6 ispravljeno je ALSA pravilo za vraćanje podešavanja zvučne kartice. Ispravili smo instalater. Kad uključite ZRAM, sistem posle instalacije koristi veličinu, prioritet i algoritam koje ste izabrali.
 

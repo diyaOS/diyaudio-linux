@@ -14,6 +14,8 @@ Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazume
 
 ## Šta već imate
 
+- [Dodaj disk sa muzikom](APLAYER.md#dodaj-disk-sa-muzikom) je u grupi **Multimedija**. Album Player vidi više diskova kroz jednu putanju.
+
 - GNOME Web (Epiphany): podrazumevani veb pregledač. Instaliran je i na USB-u. Bez interneta može otvoriti lokalne HTML fajlove, ali ne i udaljene sajtove.
 - Strawberry Music Player, Album Player, VLC i postojeći audio izlazi: puštanje muzike i filmova. Proverite izabrani audio uređaj i jačinu zvuka pre reprodukcije.
 - Thunar: rad sa fajlovima, pregled sličica slika i videa. Ristretto otvara slike, Mousepad tekst. Otvorite ličnu fasciklu, a za radne projekte koristite plavu fasciklu Projekti.
@@ -122,7 +124,7 @@ Na tuđem računaru se posle korišćenja odjavi. Vezu možeš da prekineš i sa
 
 ## Koliko prostora i šta se čuva?
 
-ISO od 1,38 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
+ISO od 1,37 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
 
 U običnom Live režimu bez persistence instalirate u privremeni prostor, koji je ograničen memorijom. Veliki paket može da ne stane iako imate veliki USB. Posle restarta izmene nestaju. Ako koristite pravilno podešen persistence, mogu se sačuvati u njegovom slobodnom prostoru. Za trajno korišćenje i veće pakete preporuka je instalacija sistema na disk, a zatim doinstaliranje. Na disku dodatni programi i podešavanja ostaju posle restarta.
 

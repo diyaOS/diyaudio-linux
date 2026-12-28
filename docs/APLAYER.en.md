@@ -2,7 +2,7 @@
 
 # APlayer, your USB DAC and albums · R5.6
 
-[Choose the DAC](#usb-dac) · [Albums on disk](#albums-on-disk) · [Phone remote](#phone-remote) · [mconnect](#mconnect)
+[Choose the DAC](#usb-dac) · [Albums on disk](#albums-on-disk) · [Add a music drive](#add-a-music-drive) · [Phone remote](#phone-remote) · [mconnect](#mconnect)
 
 **Apps → Multimedia → AP Web GUI** opens the player in a browser. On the music PC you can also type `http://localhost:7778/d` in the address bar. The service starts with the system. The built-in Web browser is enough.
 
@@ -26,7 +26,26 @@ Connect your DAC, power it on and turn the amplifier down before the first test.
 |---|---|
 | ![QEMU USB Audio is entry 2 here. Select card contains the same number.](../screenshots/ap/en/kartica.webp) | ![Saved output card Audio with an empty Select card field.](../screenshots/ap/en/sacuvana.webp) |
 
+## Add a music drive
+
+Jazz on one drive, classical on another. Album Player needs a single path. The 29 December 2026 release of R5.6 includes the tool that brings both folders together. Your music stays on its original drives.
+
+1. Open **Apps → Multimedia → Add a music drive**. Click **Add folder**, choose the folder containing your albums and click **Add**.
+2. Repeat for the second drive. If it is missing, click **Drives**, select it and click **Open**. Choose the folder and click **Add**. **Available 2/2** means both folders are ready.
+3. Click **Copy and open AP**. In the player, click the gears at the top right, then **General**. Click inside **Root folder**, press `Ctrl+A`, then `Ctrl+V` and click **Apply**.
+4. Close the settings and click the folder icon at the top right. In **Music Library**, open an album from either drive and click **▶**.
+
+![Two folders in the list with Copy and open AP at the bottom right.](../screenshots/ap/en/diya-muzika.webp)
+
+R5.6 in a live session with two sample folders. Your path may look different. Use “Copy and open AP” to copy your own path.
+
+**Adding a third drive?** Add another folder. The path in the player stays the same. **Remove** takes a folder off the list. Your files stay on the drive.
+
+**Missing albums?** Open the drive in Thunar and click **Refresh** in the tool. If AP still shows the old list, close and reopen the library. Restart the player if needed.
+
 ## Albums on disk
+
+If you already clicked **Apply** above, skip the path setup in this section.
 
 In Thunar, open the folder that contains your albums. Press `Ctrl` + `L` then `Ctrl` + `C` to copy the path. If the files are on another drive, open the drive in Thunar first.
 

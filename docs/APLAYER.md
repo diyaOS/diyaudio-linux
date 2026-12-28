@@ -2,7 +2,7 @@
 
 # APlayer, USB DAC i izbor albuma · R5.6
 
-[Izbor DAC-a](#usb-dac) · [Muzika sa diska](#muzika-sa-diska) · [Telefon kao daljinski](#telefon-kao-daljinski) · [mconnect](#mconnect)
+[Izbor DAC-a](#usb-dac) · [Muzika sa diska](#muzika-sa-diska) · [Dodaj disk sa muzikom](#dodaj-disk-sa-muzikom) · [Telefon kao daljinski](#telefon-kao-daljinski) · [mconnect](#mconnect)
 
 **Programi → Multimedija → AP Web GUI** otvara plejer u pregledaču. Isto dobijate ako na tom računaru u adresnu traku upišete `http://localhost:7778/d`. Servis se pokreće sa sistemom. Za ovo vam je dovoljan ugrađeni Web.
 
@@ -26,7 +26,26 @@ Povežite DAC i uključite ga. Pre prve probe smanjite glasnoću na pojačalu. O
 |---|---|
 | ![QEMU USB Audio je ovde pod brojem 2. Isti broj je u polju Select card.](../screenshots/ap/sr/kartica.webp) | ![Sačuvan izlaz card Audio, prazno polje Select card.](../screenshots/ap/sr/sacuvana.webp) |
 
+## Dodaj disk sa muzikom
+
+Na jednom disku je džez, na drugom klasika. Album Player ima jedno polje za putanju. U R5.6 od 29. decembra 2026. već imaš program koji obe fascikle pokaže plejeru na jednom mestu. Muzika ostaje gde je i bila.
+
+1. Otvori **Programi → Multimedija → Dodaj disk sa muzikom**. Klikni **Dodaj fasciklu**, izaberi fasciklu sa albumima i klikni **Dodaj**.
+2. Ponovi za drugi disk. Ako ga ne vidiš, klikni **Diskovi**, izaberi disk pa **Otvori**. Izaberi fasciklu i klikni **Dodaj**. Kad piše **Dostupno 2/2**, obe su tu.
+3. Klikni **Kopiraj i otvori AP**. U plejeru klikni na zupčanike gore desno pa na **General**. Klikni u polje **Root folder**, pritisni `Ctrl+A` pa `Ctrl+V` i klikni **Apply**.
+4. Zatvori podešavanja i klikni na ikonicu fascikle gore desno. U **Music Library** otvori album sa bilo kog diska i klikni **▶**.
+
+![Prvi disk i Drugi disk na spisku. Dugme Kopiraj i otvori AP je dole desno.](../screenshots/ap/sr/diya-muzika.webp)
+
+R5.6 u Live režimu. Na slici su dve probne fascikle. Putanja kod tebe može da bude drugačija. Dugme „Kopiraj i otvori AP“ kopira baš tvoju.
+
+**Treći disk?** Dodaj još jednu fasciklu. Putanja u plejeru ostaje ista. Klik na **Ukloni** skida fasciklu sa spiska. Fajlovi na disku ostaju gde su bili.
+
+**Ako fali neki album**, otvori disk u Thunaru pa u programu klikni **Osveži**. Ako AP još prikazuje stari spisak, zatvori i ponovo otvori biblioteku. Po potrebi ponovo pokreni plejer.
+
 ## Muzika sa diska
+
+Ako si već kliknuo **Apply** po gornjem uputstvu, preskoči unos putanje u ovom odeljku.
 
 Otvorite u Thunaru fasciklu u kojoj držite albume. Pritisnite `Ctrl` + `L` pa `Ctrl` + `C` da kopirate putanju. Ako je muzika na drugom disku, prvo ga otvorite u Thunaru.
 
