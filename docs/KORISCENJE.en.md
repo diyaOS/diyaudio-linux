@@ -27,10 +27,13 @@ Open **Apps** at the top left. The icons are already in the menu. You can look a
 |---|---|
 | Apps > Internet > Choose Web Browser… | Web (Epiphany), Firefox ESR or Google Chrome |
 | Apps > Internet > Viber | Messaging and calls |
+| Internet > WhatsApp Web | Opens in the default browser |
 | Apps > Graphics > GIMP | Image editing |
 | Apps > Multimedia > MKVToolNix GUI | MKV remuxing, tracks, subtitles and command-line tools |
 | Apps > Multimedia > TIDAL Hi-Fi | Unofficial TIDAL client |
 | Apps > Multimedia > fooyin | Player for your local music library |
+| Apps > Multimedia > Spotify | Spotify desktop player |
+| Apps > Multimedia > JRiver Media Center 36 | Media library and player |
 | Apps > Office > Install LibreOffice… | The standard MX LibreOffice suite with Java |
 
 ### Chrome or Firefox?
@@ -99,6 +102,24 @@ After successful installation, launch each application normally from the menu. T
 
 In **Apps → Multimedia** you will find **TIDAL Hi-Fi** (an unofficial TIDAL client) and **fooyin** (a foobar2000-inspired local music player with library management, playlists, gapless playback and a customisable layout). The first click downloads and installs the app. Subsequent clicks open it. TIDAL requires an appropriate account. See the [official fooyin screenshots](https://fooyin.org/screenshots). You can also stream from your phone using [mconnect and AP Renderer](APLAYER.en.md#mconnect).
 
+### Spotify and JRiver Media Center 36
+
+Open **Apps → Multimedia** and select **Spotify** or **JRiver Media Center 36**. The ISO includes only the launchers. Choose **Cancel** to close the prompt without downloading anything.
+
+Select **Install**. A terminal will open. If it asks for your administrator password, type it and press Enter. You will not see the characters as you type. The installer downloads the selected package from the vendor, checks it and adds the required libraries. The player opens when installation finishes. Use the same icon next time.
+
+Sign in to [Spotify](https://www.spotify.com/download/linux/) with your own account. You can try [JRiver](https://jriver.com/purchase.html) first. To keep using MC36, you need an MC36 Linux licence or an MC36 Master License. If you own a Windows-only licence, check the upgrade options first.
+
+If the download or package check fails, save the terminal message, check your connection and try again. If the vendor has changed the package, report the application name and ISO date on the forum.
+
+### WhatsApp Web
+
+Open **Internet** and select **WhatsApp Web**. The shortcut is in the same group as Viber. It opens [web.whatsapp.com](https://web.whatsapp.com/) in your default browser. No extra installation is needed.
+
+Open WhatsApp on your phone. Tap the three dots on Android or open Settings on iPhone. Choose **Linked devices → Link a device** and scan the QR code on the computer screen. If the browser is already linked, your chats open immediately.
+
+On a shared computer, log out when you finish. You can also disconnect the computer from **Linked devices** on your phone. [How to link a device](https://faq.whatsapp.com/1317564962315842/)
+
 ## Available space and persistence
 
 The 1.38 GiB ISO is a compressed image, not the installed disk footprint. Check available space on the system drive in Thunar. Leave several GiB of headroom, especially for LibreOffice, Chrome, updates and temporary files. Exact requirements depend on the versions and package dependencies.
@@ -126,6 +147,9 @@ Open a terminal as your regular user in Xfce. Run one command from the table and
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
 | TIDAL Hi-Fi | `/usr/local/bin/diya-media-install tidal-hifi` |
 | fooyin | `/usr/local/bin/diya-media-install fooyin` |
+| Spotify | `/usr/local/bin/diya-player spotify` |
+| JRiver Media Center 36 | `/usr/local/bin/diya-player jriver` |
+| WhatsApp Web | `/usr/bin/xdg-open https://web.whatsapp.com/` |
 
 Web is already installed. Select Firefox ESR or Google Chrome in the chooser and click Install. The chosen browser handles links and HTML files. Select Web again to switch back. Use `viber.sh` to launch Viber. The command `viber` manages backup and restore. For LibreOffice, wait for MX to install Java and the suite, then open Writer, Calc or Impress from Office.
 

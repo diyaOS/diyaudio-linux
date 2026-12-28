@@ -21,16 +21,19 @@ Na prvom ekranu izaberite Srpski (latinica) ili English (USA), koji je podrazume
 
 ## Dodatni programi, bez konzole
 
-Ikonice su već u meniju **Programi**, gore levo. Otvorite stavku i pogledajte šta nudi. Preuzimanje kreće tek kad potvrdite **Instaliraj**. Za to treba internet. Ako kliknete **Otkaži**, ništa se ne instalira. Klik na sliku u vodiču otvara veću sliku.
+Ikonice su već u meniju **Programi**, gore levo. Otvorite stavku i pogledajte šta nudi. Preuzimanje kreće tek kad potvrdite **Instaliraj**. Za to treba internet. Ako odustanete, ništa se ne instalira. Klik na sliku u vodiču otvara veću sliku.
 
 | Gde kliknuti | Šta dobijate |
 |---|---|
 | Programi > Mreža > Izaberi veb pregledač… | Web (Epiphany), Firefox ESR ili Google Chrome |
 | Programi > Mreža > Viber | Viber za poruke i pozive |
+| Mreža > WhatsApp Web | Prečica do razgovora u pregledaču |
 | Programi > Grafika > GIMP | Obrada fotografija i slika |
 | Programi > Multimedija > MKVToolNix GUI | MKV remux, staze, titlovi i komandni alati |
 | Programi > Multimedija > TIDAL Hi-Fi | Nezvanični klijent za TIDAL |
 | Programi > Multimedija > fooyin | Plejer za lokalnu kolekciju muzike |
+| Programi > Multimedija > Spotify | Spotify plejer za Linux |
+| Programi > Multimedija > JRiver Media Center 36 | Biblioteka i plejer za muziku i filmove |
 | Programi > Kancelarija > Instaliraj LibreOffice… | Standardni MX LibreOffice paket sa Javom |
 
 ### Chrome ili Firefox?
@@ -99,6 +102,24 @@ Po uspešnoj instalaciji iz menija pokrećete normalne programe. Za GIMP, MKVToo
 
 U meniju **Programi → Multimedija** nalaze se **TIDAL Hi-Fi** (nezvanični klijent za TIDAL) i **fooyin** (plejer po uzoru na foobar2000, sa bibliotekom, listama, gapless reprodukcijom i prilagodljivim rasporedom). Prvi klik preuzima i instalira program preko interneta. Sledeći ga otvara. TIDAL zahteva odgovarajući nalog. Za fooyin pogledajte [stvarne snimke interfejsa](https://fooyin.org/screenshots). Muziku možete slati i sa telefona preko [mconnecta i AP Renderera](APLAYER.md#mconnect).
 
+### Spotify i JRiver Media Center 36
+
+Otvori **Programi → Multimedija** i izaberi **Spotify** ili **JRiver Media Center 36**. U ISO-u su samo pokretači. Ako klikneš na **Odustani**, ništa se ne preuzima.
+
+Klikni na **Instaliraj**. Otvoriće se terminal. Kad zatraži administratorsku lozinku, ukucaj je i pritisni Enter. Dok kucaš, na ekranu se ništa ne vidi. Sistem preuzima odabrani paket sa sajta proizvođača, proverava ga i dodaje potrebne biblioteke. Kad završi, program se otvara. Sledeći put klikneš na istu ikonicu.
+
+U [Spotify](https://www.spotify.com/download/linux/) se prijavi svojim nalogom. Za [JRiver](https://jriver.com/purchase.html) možeš da koristiš probni period. Za nastavak rada treba ti licenca za MC36 za Linux ili Master License za MC36. Ako si kupio samo Windows verziju, proveri mogućnost prelaska na Master pre kupovine.
+
+Ako preuzimanje stane ili provera paketa ne prođe, sačuvaj poruku iz terminala. Proveri vezu i pokušaj ponovo. Ako je proizvođač promenio paket, prijavi na forumu koji si program izabrao i datum ISO-a.
+
+### WhatsApp Web
+
+Otvori **Mreža** i klikni na **WhatsApp Web**. Prečica je u istoj grupi kao Viber. U podrazumevanom pregledaču otvara se [web.whatsapp.com](https://web.whatsapp.com/). Nema dodatne instalacije.
+
+Na telefonu otvori WhatsApp. Na Androidu dodirni tri tačke, a na iPhone-u otvori podešavanja. Izaberi **Povezani uređaji → Poveži uređaj** i telefonom očitaj QR kod sa ekrana računara. Ako je računar već povezan, odmah ćeš videti razgovore.
+
+Na tuđem računaru se posle korišćenja odjavi. Vezu možeš da prekineš i sa telefona u odeljku **Povezani uređaji**. [Uputstvo za povezivanje](https://faq.whatsapp.com/1317564962315842/)
+
 ## Koliko prostora i šta se čuva?
 
 ISO od 1,38 GiB je samo komprimovana slika sistema. To nije veličina raspakovanog sistema na disku. Na instaliranom računaru u Thunaru pogledajte slobodan prostor na sistemskom disku. Ostavite nekoliko GiB rezerve, naročito za LibreOffice, Chrome, ažuriranja i privremene fajlove. Tačna potrebna količina zavisi od verzija i zavisnosti paketa.
@@ -126,6 +147,9 @@ U Xfce-u otvorite terminal kao običan korisnik. Izaberite jednu komandu iz tabe
 | MKVToolNix | `/usr/local/bin/diya-app mkv` |
 | TIDAL Hi-Fi | `/usr/local/bin/diya-media-install tidal-hifi` |
 | fooyin | `/usr/local/bin/diya-media-install fooyin` |
+| Spotify | `/usr/local/bin/diya-player spotify` |
+| JRiver Media Center 36 | `/usr/local/bin/diya-player jriver` |
+| WhatsApp Web | `/usr/bin/xdg-open https://web.whatsapp.com/` |
 
 Web je već tu. U prozoru za izbor pregledača kliknite na Firefox ESR ili Google Chrome i potvrdite dugmetom Instaliraj. U istom prozoru možete ponovo da izaberete Web. Za pokretanje Vibera koristite `viber.sh`. Komanda `viber` služi za rezervnu kopiju i vraćanje podataka. Za LibreOffice sačekajte da MX završi instalaciju Jave i paketa, pa iz Kancelarije otvorite Writer, Calc ili Impress.
 

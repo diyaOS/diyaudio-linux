@@ -19,7 +19,7 @@ GitHub Releases is for the working snapshot and boot template. Google Drive host
 
 ## R5.6 from a clean clone
 
-R5.6 was built on 26 December 2026. [Current release](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
+R5.6 was built on 28 December 2026. [Current release](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) · [Website instructions](https://linux.diyaudio.rs/en/download/#git)
 
 ### Build tools
 
@@ -41,7 +41,7 @@ cd diyaudio-linux
 ./build.sh
 ```
 
-The clone includes `manifests/r5.6.sha256`. Setup downloads the root filesystem and boot template, totalling 1,567,062,921 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
+The clone includes `manifests/r5.6.sha256`. Setup downloads the root filesystem and boot template, totalling 1,567,064,643 bytes, and verifies both SHA256 checksums. If `sudo` asks for your password, enter it locally in the terminal. Setup uses `sudo` to restore the original owners and permissions.
 
 With no argument, `./setup_root.sh` queries the GitHub API for the latest stable release and stops if its manifest is absent from the checkout. The explicit `r5.6` command uses the public release URLs directly.
 

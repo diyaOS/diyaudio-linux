@@ -27,7 +27,7 @@ I could make the ISO smaller by taking out all the things I'd have to set up aga
 - Album Player and its renderer, direct ALSA output to the DAC, PipeWire for desktop sound and UPnP network playback.
 - VLC for films and HDMI, including display and subtitle settings.
 - Xfce with a custom theme, fonts, icons and panel. Select English (USA, default) or Serbian (Latin script) at boot; the Live desktop, installer and installed GUI follow the selected language. The shell and text console remain US English. Some upstream applications use Croatian or English where Serbian Latin is unavailable.
-- Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
+- Web (Epiphany) and Strawberry Music Player are included; Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin, Spotify, JRiver Media Center 36 and the standard MX LibreOffice suite with Java are optional installs. The browser choice remains yours. Conky and Flameshot help report issues.
 
 In Serbian, Xfce uses labels such as Kopiraj (Copy), Nalepi (Paste) and Pregled mreže (Browse Network). We also reviewed the translations in MX Updater, Qt applications and Flameshot. Chrome and Firefox ESR fall back to English rather than Cyrillic. The terminal GUI follows the selected language, but the shell remains US English.
 
@@ -75,18 +75,18 @@ We're keeping Liquorix. We couldn't reproduce a fault that would justify a custo
 
 The file name and link stay the same. I replace the file version when a new image is ready.
 
-| Drive ISO | R5.6, 26 December 2026 |
+| Drive ISO | R5.6, 28 December 2026 |
 |---|---|
-| GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6), 26 December 2026 |
+| GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) |
 | File | `diya.iso` |
 | Size | 1,482,555,392 bytes (1.38 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
-| SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
+| MD5 | `c71457815be692422ebe57d8c0e1b4f6` |
+| SHA256 | `6fe696dd6e1f058bc3df7b70c3e27a318900ea21e755258e980c53dd12b76744` |
 
-The R5.6 ISO is 86,835,200 bytes smaller than the previous release. When you enable ZRAM, the installer now applies your chosen size, priority and compression algorithm to the installed system.
+The refreshed R5.6 image fixes the ALSA rule for restoring sound card settings. When you enable ZRAM, the installer now applies your chosen size, priority and compression algorithm to the installed system.
 
-ZRAM is off by default. The installer keeps a 4 GiB swap file and a generic initramfs. Install TIDAL Hi-Fi or fooyin from Apps → Multimedia.
+ZRAM is off by default. The installer keeps a 4 GiB swap file and a generic initramfs. Choose TIDAL Hi-Fi, fooyin, Spotify or JRiver Media Center 36 under Multimedia. The WhatsApp Web shortcut is under Internet.
 
 Conky uses about half the CPU time to display statistics. The Viber icon helper reacts to window events. [Conky, Viber and browser measurements](docs/R5.6.en.md#performance-changes-in-r56).
 
@@ -94,7 +94,7 @@ Conky uses about half the CPU time to display statistics. The Viber icon helper 
 
 On my Dell OptiPlex 3050 Micro, music played without interruption under maximum load. Even when other tasks keep the CPU busy, the next block of audio has to arrive before the buffer runs dry. A missed deadline can cause an audible dropout. This was my listening experience with R5.4. The USB and PipeWire measurements were made on R5.1.
 
-**[One-click applications, including TIDAL Hi-Fi and fooyin](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
+**[One-click applications and WhatsApp Web](docs/KORISCENJE.en.md)** · [Terminal](docs/KORISCENJE.en.md#starting-the-installers-manually)
 
 ```bash
 md5sum diya.iso

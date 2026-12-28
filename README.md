@@ -27,7 +27,7 @@ Ne takmičim se u tome ko će da napravi manji ISO. Ako sam uštedeo prostor, a 
 - APlayer i renderer, direktan ALSA izlaz za DAC, PipeWire za zvuk na desktopu i UPnP reprodukcija preko mreže.
 - VLC za filmove i HDMI, uz podešavanja prikaza i titlova.
 - Xfce sa prilagođenom temom, fontovima, ikonicama i panelom. Pri pokretanju izaberi English (USA, podrazumevano) ili srpsku latinicu. Izbor važi za Live, instalater i instalirani GUI. Bash i tekstualna konzola ostaju na američkom engleskom. Gde nema srpske latinice, pojedine aplikacije koriste hrvatski ili engleski.
-- Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
+- Web (Epiphany) i Strawberry Music Player su ugrađeni. Chrome, Firefox ESR, Viber, GIMP, MKVToolNix GUI, TIDAL Hi-Fi, fooyin, Spotify, JRiver Media Center 36 i standardni MX LibreOffice sa Javom instaliraju se po izboru. Ti biraš pregledač. Conky i Flameshot olakšavaju prijavu problema.
 
 Srpski GUI koristi prirodne izraze Kopiraj, Nalepi, Kartica, Mikser zvuka i Pregled mreže. Pregledani su prevodi MX Updatera, Qt aplikacija i Flameshota. Chrome i Firefox ESR koriste engleski umesto ćirilice. Meniji terminala prate izabrani jezik, a komandna linija ostaje na američkom engleskom.
 
@@ -75,18 +75,18 @@ Detaljnije: [istorijat](https://linux.diyaudio.rs/istorijat/) · [sistem](https:
 
 Kad objavim novu verziju, zamenim fajl na Drive-u. Ime i link ostaju isti.
 
-| ISO sa Drive-a | R5.6, 26. decembar 2026. |
+| ISO sa Drive-a | R5.6, 28. decembar 2026. |
 |---|---|
-| GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6), 26. decembar 2026. |
+| GitHub Release | [r5.6](https://github.com/diyaOS/diyaudio-linux/releases/tag/r5.6) |
 | Fajl | `diya.iso` |
 | Veličina | 1.482.555.392 bajtova (1,38 GiB) |
 | Kernel | `7.3.9-5-liquorix-amd64` |
-| MD5 | `3d82c61e508dc87de1ac1ad450d628c0` |
-| SHA256 | `cdeb9fc4ecc6f403955a91259e28414287793ed3e9231bfc1e1d3e962daebd47` |
+| MD5 | `c71457815be692422ebe57d8c0e1b4f6` |
+| SHA256 | `6fe696dd6e1f058bc3df7b70c3e27a318900ea21e755258e980c53dd12b76744` |
 
-ISO za R5.6 je 86.835.200 bajtova manji od prethodnog. Ispravili smo instalater. Kad uključite ZRAM, sistem posle instalacije koristi veličinu, prioritet i algoritam koje ste izabrali.
+U osveženoj slici R5.6 ispravljeno je ALSA pravilo za vraćanje podešavanja zvučne kartice. Ispravili smo instalater. Kad uključite ZRAM, sistem posle instalacije koristi veličinu, prioritet i algoritam koje ste izabrali.
 
-Podrazumevano su izabrani swap fajl od 4 GiB i opšti initramfs. ZRAM je isključen. TIDAL Hi-Fi i fooyin instalirate iz menija Programi → Multimedija.
+Podrazumevano su izabrani swap fajl od 4 GiB i opšti initramfs. ZRAM je isključen. U grupi Multimedija biraš TIDAL Hi-Fi, fooyin, Spotify ili JRiver Media Center 36. WhatsApp Web je prečica u grupi Mreža.
 
 Conky za prikaz statistike troši približno upola manje procesorskog vremena. Ikonica Vibera se ažurira kad se promeni stanje prozora. [Merenja za Conky, Viber i pregledače](docs/R5.6.md#šta-smo-ubrzali-u-r56).
 
@@ -94,7 +94,7 @@ Conky za prikaz statistike troši približno upola manje procesorskog vremena. I
 
 Na Dellu OptiPlex 3050 Micro sam pod maksimalnim opterećenjem slušao muziku bez prekida. Kad drugi poslovi zauzmu procesor, zvuk i dalje mora na vreme da dobije sledeći blok podataka. Ako zakasni, čuje se prekid. Ovo je proba slušanja na R5.4. Brojke o USB-u i PipeWire-u izmerene su na R5.1.
 
-**[Programi na klik, uključujući TIDAL Hi-Fi i fooyin](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
+**[Programi na klik i WhatsApp Web](docs/KORISCENJE.md)** · [Terminal](docs/KORISCENJE.md#ručno-pokretanje-iz-terminala)
 
 ```bash
 md5sum diya.iso
