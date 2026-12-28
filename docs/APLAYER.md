@@ -2,7 +2,7 @@
 
 # APlayer, USB DAC i izbor albuma · R5.6
 
-[Izbor DAC-a](#usb-dac) · [Muzika sa diska](#muzika-sa-diska) · [Telefon kao daljinski](#telefon-kao-daljinski) · [mconnect](#mconnect)
+[Izbor DAC-a](#usb-dac) · [Muzika sa diska](#muzika-sa-diska) · [Muzika sa više diskova](#muzika-sa-više-diskova) · [Telefon kao daljinski](#telefon-kao-daljinski) · [mconnect](#mconnect)
 
 **Programi → Multimedija → AP Web GUI** otvara plejer u pregledaču. Isto dobijate ako na tom računaru u adresnu traku upišete `http://localhost:7778/d`. Servis se pokreće sa sistemom. Za ovo vam je dovoljan ugrađeni Web.
 
@@ -45,6 +45,22 @@ Kliknite na **fasciklu** gore desno. U **Music Library** klik na ime otvara fasc
 Da proverite šta svira, otvorite **Settings → Status** i pogledajte **Playing file**.
 
 **Disketa** čuva listu pesama. U **Save playlist** upišite naziv i kliknite **Save**. Za povratak kliknite na natpis **Music Library** da pređete na **Playlists**. U Live sesiji bez trajnog čuvanja podešavanja i liste nestaju posle restarta.
+
+## Muzika sa više diskova
+
+Na [stranici za instalaciju](https://linux.diyaudio.rs/zvuk/#diya-muzika) kliknite **Kopiraj komandu**. Otvorite terminal i nalepite je sa **Ctrl+Shift+V**. Pritisnite **Enter** i unesite lozinku ako je sistem zatraži. Program se otvara čim se instalacija završi.
+
+1. Kliknite **Dodaj fasciklu** i izaberite fasciklu sa albumima. Ponovite za drugi disk. Dodajte i dosadašnju fasciklu sa prvog diska ako želite da je i dalje vidite u plejeru.
+2. Kliknite **Kopiraj i otvori AP**.
+3. U plejeru otvorite **zupčanike → General → Root folder**. U tom polju pritisnite **Ctrl+A** pa **Ctrl+V** i kliknite **Apply**. Polje **Select card** ostavite prazno. Putanju unosite jednom.
+
+Program se kasnije pokreće iz **Multimedija → Dodaj disk sa muzikom**. Ako ne vidite disk, kliknite **Diskovi** ili ga otvorite u Thunaru i izaberite **Osveži**. Putanja je obično `/media/Muzika`. Ako je ime zauzeto, program kopira drugu putanju. Sačekajte da se pojave svi diskovi pre novog popisa biblioteke.
+
+**Ukloni** briše vezu sa fasciklom. Ako kroz tu vezu obrišete pesmu u Thunaru, brišete original. Mrežni diskovi i particije bez jedinstvenog vidljivog UUID-a nisu podržani.
+
+Za ručnu instalaciju preuzmite [diya-muzika.deb](https://github.com/diyaOS/diyaudio-linux/releases/download/diya-muzika-1.0.0/diya-muzika.deb) i u istoj fascikli pokrenite `sudo apt install ./diya-muzika.deb`. Za uklanjanje vratite prethodnu putanju u plejer i pokrenite `sudo apt remove diya-muzika`.
+
+[Izvor i testovi](../extras/diya-muzika/) · [SHA-256](https://github.com/diyaOS/diyaudio-linux/releases/download/diya-muzika-1.0.0/diya-muzika.deb.sha256) `3ac9a4c648b37b2a27bc154556e5b2dfa55922b2fb39e2474d5be1bd485116fa`
 
 ## Telefon kao daljinski
 

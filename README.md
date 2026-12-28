@@ -14,7 +14,7 @@
 
 [Od fleša do prvog albuma, sa slikama](docs/USB.md) · [Zašto Linux, Dell, daemon i rad sa AI](docs/ISTORIJAT.md)
 
-[Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
+[Programi na klik, sa slikama](docs/KORISCENJE.md#dodatni-programi-bez-konzole) · [APlayer, USB DAC i izbor albuma](docs/APLAYER.md) · [Muzika sa više diskova](docs/APLAYER.md#muzika-sa-više-diskova) · [Telefon kao daljinski](docs/APLAYER.md#telefon-kao-daljinski) · [mconnect](docs/APLAYER.md#mconnect)
 
 Linux koristim od 2003. godine. Za muziku sam jedno vreme koristio AV Linux na MX osnovi. Odličan početak, samo što meni nije bio potreban muzički studio. Ploču je neko već snimio. Trebao mi je računar koji svira preko DAC-a, pušta filmove i na kom mogu normalno da radim. Nisam pravio novu distribuciju zato što je svetu nedostajao još jedan Linux, nego zato što mi je dosadilo da posle svake instalacije ponavljam isti posao. Na [forumu diyAudio.rs](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/) o projektu pričamo od februara 2023.
 

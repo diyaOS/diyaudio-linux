@@ -2,7 +2,7 @@
 
 # APlayer, your USB DAC and albums · R5.6
 
-[Choose the DAC](#usb-dac) · [Albums on disk](#albums-on-disk) · [Phone remote](#phone-remote) · [mconnect](#mconnect)
+[Choose the DAC](#usb-dac) · [Albums on disk](#albums-on-disk) · [Music on multiple drives](#music-on-multiple-drives) · [Phone remote](#phone-remote) · [mconnect](#mconnect)
 
 **Apps → Multimedia → AP Web GUI** opens the player in a browser. On the music PC you can also type `http://localhost:7778/d` in the address bar. The service starts with the system. The built-in Web browser is enough.
 
@@ -45,6 +45,22 @@ Click the **folder** at the top right. In **Music Library**, select a folder nam
 To check what is playing, open **Settings → Status** and look for **Playing file**.
 
 The **floppy disk** saves a playlist. Enter a name in **Save playlist** and click **Save**. Click the **Music Library** heading to switch to **Playlists**. In a live session without persistence, settings and playlists are lost after a reboot.
+
+## Music on multiple drives
+
+On the [installation page](https://linux.diyaudio.rs/en/audio/#diya-muzika), click **Copy command**. Open a terminal and paste with **Ctrl+Shift+V**. Press **Enter** and enter your password if prompted. The app opens after installation.
+
+1. Click **Add folder** and choose the folder containing your albums. Repeat for your second drive. Include your original music folder to keep it visible in the player.
+2. Click **Copy and open AP**.
+3. Click the **gears → General → Root folder**. In that field press **Ctrl+A**, then **Ctrl+V** and click **Apply**. Leave **Select card** blank. You only need to enter this path once.
+
+To reopen the app, select **Multimedia → Add a music drive**. If a drive is missing, select **Drives** or open it in Thunar, then click **Refresh**. The usual path is `/media/Muzika`. If that name is taken the app copies an alternative path. Wait for all drives before rescanning your library.
+
+**Remove** drops the folder link. Deleting a song through that link in Thunar deletes the original. Network shares and volumes without a unique visible UUID are unsupported.
+
+To install manually, download [diya-muzika.deb](https://github.com/diyaOS/diyaudio-linux/releases/download/diya-muzika-1.0.0/diya-muzika.deb) and run `sudo apt install ./diya-muzika.deb` in the same folder. To uninstall, restore the previous path in the player and run `sudo apt remove diya-muzika`.
+
+[Source and tests](../extras/diya-muzika/) · [SHA-256](https://github.com/diyaOS/diyaudio-linux/releases/download/diya-muzika-1.0.0/diya-muzika.deb.sha256) `3ac9a4c648b37b2a27bc154556e5b2dfa55922b2fb39e2474d5be1bd485116fa`
 
 ## Phone remote
 

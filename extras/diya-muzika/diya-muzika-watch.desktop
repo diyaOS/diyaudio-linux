@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Reconnect music folders
+Name[sr@latin]=Ponovo poveži fascikle sa muzikom
+Name[sr]=Ponovo poveži fascikle sa muzikom
+TryExec=/usr/bin/diya-muzika
+Exec=/usr/bin/diya-muzika --watch
+Icon=folder-music
+Terminal=false
+NoDisplay=true

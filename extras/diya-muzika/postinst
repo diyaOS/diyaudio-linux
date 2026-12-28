@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+# Never displace a directory or an existing mount. The GUI can use its own path.
+if [ "$1" = configure ] && [ -d /media ] && [ ! -L /media ] &&
+   [ -d /home/diya ] && [ "$(getent passwd diya | cut -d: -f6)" = /home/diya ] &&
+   [ ! -e /media/Muzika ] && [ ! -L /media/Muzika ]; then
+    if ln -sT /home/diya/Muzika-AP /media/Muzika; then
+        install -d -m 0755 /var/lib/diya-muzika
+        stat -c '%i' /media/Muzika > /var/lib/diya-muzika/alias
+    fi
+fi
+exit 0

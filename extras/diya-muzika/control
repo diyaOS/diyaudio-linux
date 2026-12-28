@@ -1,0 +1,12 @@
+Package: diya-muzika
+Version: 1.0.0
+Architecture: all
+Section: sound
+Priority: optional
+Maintainer: diyaOS <128399780+diyaOS@users.noreply.github.com>
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-3.0, gvfs, udisks2, util-linux
+Homepage: https://linux.diyaudio.rs/zvuk/#diya-muzika
+Description: Collect selected music folders for Album Player
+ Choose local album folders on several disks and present them together.
+ Remember filesystem UUIDs and reconnect selected folders in the desktop
+ session. No copying of music files or changes to the fstab.

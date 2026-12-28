@@ -1,0 +1,550 @@
+#!/usr/bin/python3 -I
+"""Album Player folder manager. All storage operations run as the desktop user."""
+import argparse
+import contextlib
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+HOME = Path.home()
+LIB = HOME / "Muzika-AP"
+STATE = HOME / ".config" / "diya-muzika"
+CONF = STATE / "folders.json"
+ALIAS = Path("/media/Muzika")
+LANG = (os.getenv("LANGUAGE") or os.getenv("LC_ALL") or os.getenv("LC_MESSAGES") or os.getenv("LANG") or "en").lower()
+SR = LANG.startswith(("sr", "hr", "bs", "me"))
+FS = {"ext2", "ext3", "ext4", "exfat", "vfat", "ntfs", "ntfs3", "xfs", "btrfs",
+      "f2fs", "hfsplus", "udf", "iso9660"}
+BLOCKED = {"/", "/boot", "/boot/efi", "/efi", "/etc", "/home", "/usr", "/var", "/opt", "/root",
+           "/live", "/run/live/medium", "/cdrom", "/run/live/rootfs", str(HOME)}
+GPT_SKIP = {"c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "21686148-6449-6e6f-744e-656564454649",
+            "e3c9e316-0b5c-4db8-817d-f92df00215ae", "de94bba4-06d1-4d40-a16a-bfd50179d6ac",
+            "0xef", "0x27"}
+ENV = dict(os.environ, LC_ALL="C.UTF-8", PATH="/usr/bin:/bin:/usr/sbin:/sbin")
+
+
+def tr(sr, en):
+    return sr if SR else en
+
+
+def library():
+    return ALIAS if ALIAS.is_symlink() and ALIAS.readlink() == LIB else LIB
+
+
+def command(args, seconds=12):
+    p = subprocess.run(args, env=ENV, stdin=subprocess.DEVNULL, capture_output=True,
+                       timeout=seconds, text=True, errors="replace")
+    if p.returncode:
+        raise RuntimeError(p.stderr.strip()[:320] or tr("Komanda nije uspela.", "Command failed."))
+    return p.stdout
+
+
+def parts(rows):
+    result = []
+    for r in rows:
+        dev, uid = r["path"], r["uuid"] or ""
+        fs = (r["fstype"] or "").lower()
+        mps = [p for p in (r.get("mountpoints") or []) if p and p.startswith("/")]
+        label = r.get("label") or ""
+        if not dev or not dev.startswith("/dev/") or not uid or fs not in FS:
+            continue
+        if r["type"] not in {"part", "disk", "crypt", "lvm", "raid0", "raid1", "raid5",
+                              "raid6", "raid10", "md", "rom", "mpath"}:
+            continue
+        if set(mps) & BLOCKED or any(p.startswith(("/live/", "/run/live/", "/boot/")) for p in mps):
+            continue
+        if (r.get("parttype") or "").lower() in GPT_SKIP:
+            continue
+        if any(s.upper().strip() in {"EFI", "ESP", "SYSTEM RESERVED", "RECOVERY", "VTOYEFI",
+                                      "EFI SYSTEM PARTITION", "MICROSOFT RESERVED PARTITION"}
+               for s in (label, r.get("partlabel") or "")):
+            continue
+        result.append(dict(uuid=uid, dev=dev, fs=fs, label=label, size=r["size"], mounts=mps))
+    return result
+
+
+def devices():
+    fields = "PATH,TYPE,FSTYPE,UUID,LABEL,SIZE,PARTTYPE,PARTLABEL,MOUNTPOINTS"
+    data = json.loads(command(["/usr/bin/lsblk", "--json", "--bytes", "--list", "-o", fields]))
+    rows = list({row["path"]: row for row in data["blockdevices"]}.values())
+    seen = {}
+    for row in rows:
+        if row["uuid"]:
+            seen[row["uuid"]] = seen.get(row["uuid"], 0) + 1
+    return {p["uuid"]: p for p in parts(rows) if seen[p["uuid"]] == 1}
+
+
+def unescape(path):
+    return re.sub(r"\\([0-7]{3})", lambda m: chr(int(m.group(1), 8)), path)
+
+
+def mountpoints():
+    table = {}
+    for line in Path("/proc/self/mountinfo").read_text(errors="replace").splitlines():
+        left, right = line.split(" - ", 1)
+        fields = left.split()
+        fs, src = right.split()[:2]
+        table[Path(unescape(fields[4]))] = (unescape(fields[3]), fs, unescape(src))
+    return table
+
+
+def source(path, table):
+    return next(p for p in (path, *path.parents) if p in table)
+
+
+def same_device(src, disk):
+    return src.startswith("/dev/") and os.path.realpath(src) == os.path.realpath(disk["dev"])
+
+
+def record(path, disks, table):
+    p = Path(path).resolve(strict=True)
+    if (not p.is_dir() or not os.access(p, os.R_OK | os.X_OK) or p in (HOME, LIB)
+            or p.is_relative_to(LIB) or LIB.is_relative_to(p)):
+        raise ValueError(tr("Izaberi dostupnu fasciklu sa albumima.", "Select an accessible album folder."))
+    base = source(p, table)
+    root, fs, src = table[base]
+    if any((p / name).is_dir() for name in ("Windows/System32", "EFI/BOOT", "etc/systemd")):
+        raise ValueError(tr("Izaberi fasciklu sa muzikom, bez sistemskih fajlova.",
+                            "Select a music folder without system files."))
+    if p.is_relative_to(HOME) and base in (Path("/"), Path("/home"), HOME):
+        return dict(uuid="", folder=str(p.relative_to(HOME)), root="")
+    for disk in disks.values():
+        if str(base) in disk["mounts"] and same_device(src, disk):
+            return dict(uuid=disk["uuid"], root=root, folder=str(p.relative_to(base)))
+    raise ValueError(tr("Nema jedinstvenog UUID-a za ovu putanju. Proveri disk, dozvole i montiranje.",
+                        "No unique UUID for this path. Check the drive, permissions and mount."))
+
+
+def resolve(item, disks, table):
+    uid = item["uuid"]
+    vol = disks.get(uid)
+    if uid and not vol:
+        return None
+    bases = [Path(s) for s in vol["mounts"]] if uid else [HOME]
+    for base in bases:
+        try:
+            if uid:
+                if base not in table or table[base][0] != item["root"] or not same_device(table[base][2], vol):
+                    continue
+            p = base / item["folder"]
+            if p.resolve(strict=True) != p or not p.is_relative_to(base) or p.is_relative_to(LIB):
+                continue
+            if uid and source(p, table) != base:
+                continue
+            if not uid and source(p, table) not in (Path("/"), Path("/home"), HOME):
+                continue
+            if p.is_dir() and os.access(p, os.R_OK | os.X_OK):
+                return p
+        except (OSError, RuntimeError):
+            continue
+    return None
+
+
+def read():
+    if not CONF.exists():
+        return []
+    data = json.loads(CONF.read_text())
+    if not isinstance(data, list):
+        raise ValueError("folders.json")
+    for e in data:
+        if not isinstance(e, dict) or set(e) != {"name", "uuid", "folder", "root", "link"}:
+            raise ValueError("folders.json")
+        if not all(isinstance(x, str) and "\0" not in x for x in e.values()):
+            raise ValueError("folders.json")
+        if (e["name"] != Path(e["name"]).name or e["name"] in ("", ".", "..")
+                or not e["folder"] or (not e["uuid"] and e["folder"] == ".")
+                or Path(e["folder"]).is_absolute() or ".." in Path(e["folder"]).parts):
+            raise ValueError("folders.json")
+    return data
+
+
+def save(data):
+    with tempfile.NamedTemporaryFile(mode="w", dir=STATE, delete=False) as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(f.name, CONF)
+
+
+@contextlib.contextmanager
+def lock():
+    STATE.mkdir(parents=True, mode=0o700, exist_ok=True)
+    if STATE.is_symlink() or STATE.stat().st_uid != os.getuid():
+        raise ValueError(str(STATE))
+    with (STATE / "lock").open("a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def ensure_library():
+    if (LIB.is_symlink() or LIB.is_mount() or
+        (LIB.exists() and (not LIB.is_dir() or LIB.stat().st_uid != os.getuid()))):
+        raise ValueError(tr("Zauzeta putanja ", "Path in use ") + str(LIB))
+    LIB.mkdir(mode=0o700, exist_ok=True)
+    if not CONF.exists() and any(LIB.iterdir()):
+        raise ValueError(tr("Fascikla već ima svoj sadržaj. ", "Folder already contains files. ") + str(LIB))
+
+
+def remove_link(e):
+    link = LIB / e["name"]
+    if e["link"] and link.is_symlink() and str(link.readlink()) == e["link"]:
+        link.unlink()
+
+
+def name_for(p, disks, spec, items):
+    vol = disks.get(spec["uuid"])
+    title = (vol.get("label") or p.name) if vol and spec["folder"] == "." else p.name
+    title = "".join(c if c.isalnum() or c in " .()+_-," else " " for c in unicodedata.normalize("NFC", title))
+    title = " ".join(title.split()).strip(". ")[:48] or "Music"
+    used = {e["name"].partition(" - ")[0] for e in items}
+    for n in range(1, 10000):
+        name = f"{n:02} - {title}"
+        if f"{n:02}" not in used and not os.path.lexists(LIB / name):
+            return name
+    raise ValueError("Too many entries")
+
+
+def add(path):
+    with lock():
+        items = read()
+        disks, table = devices(), mountpoints()
+        spec = record(path, disks, table)
+        if any(all(e[k] == v for k, v in spec.items()) for e in items):
+            raise ValueError(tr("Fascikla je već dodata.", "This folder has already been added."))
+        p = resolve(spec, disks, table)
+        if p is None:
+            raise ValueError(tr("Disk više nije dostupan.", "Drive is no longer available."))
+        ensure_library()
+        e = dict(**spec, name=name_for(p, disks, spec, items), link=str(p))
+        link = LIB / e["name"]
+        link.symlink_to(p, target_is_directory=True)
+        try:
+            save(items + [e])
+        except Exception:
+            remove_link(e)
+            raise
+
+
+def forget(name):
+    with lock():
+        items = read()
+        ensure_library()
+        for e in items:
+            if e["name"] == name:
+                remove_link(e)
+        save([e for e in items if e["name"] != name])
+
+
+def update():
+    with lock():
+        items = read()
+        if not items:
+            return []
+        disks, table = devices(), mountpoints()
+        ensure_library()
+        changed = False
+        result = []
+        for e in items:
+            p = resolve(e, disks, table)
+            link = LIB / e["name"]
+            if link.is_symlink() and str(link.readlink()) == e["link"]:
+                if p is not None and str(p) == e["link"]:
+                    result.append((e, True))
+                    continue
+                remove_link(e)
+            exists = os.path.lexists(link)
+            if not exists and p is not None:
+                link.symlink_to(p, target_is_directory=True)
+                exists = True
+                if str(p) != e["link"]:
+                    e["link"] = str(p)
+                    changed = True
+            result.append((e, bool(p and exists and link.is_symlink() and str(link.readlink()) == str(p))))
+        if changed:
+            save(items)
+        return result
+
+
+def mount_one(uid, automatic):
+    d = devices().get(uid)
+    if not d or d["mounts"]:
+        return
+    args = ["/usr/bin/udisksctl", "mount", "--block-device", d["dev"], "--options", "ro"]
+    if automatic:
+        args += ["--no-user-interaction"]
+    command(args, 20 if automatic else 120)
+
+
+def reconcile(attempts):
+    import time
+    now = time.monotonic()
+    selected = {e["uuid"] for e in read() if e["uuid"]}
+    disks = devices()
+    for uid in list(attempts):
+        if uid not in disks or uid not in selected:
+            attempts.pop(uid)
+    for uid in selected:
+        if uid not in disks:
+            continue
+        if disks[uid]["mounts"]:
+            attempts[uid] = float("inf")
+        elif now > attempts.get(uid, -1):
+            attempts[uid] = now + 60
+            try:
+                mount_one(uid, True)
+            except (RuntimeError, OSError, subprocess.TimeoutExpired):
+                pass
+    return update()
+
+
+def watch():
+    if not read():
+        return
+    from gi.repository import Gio, GLib
+    with (STATE / "watch").open("a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        loop = GLib.MainLoop()
+        pending = None
+        attempts = {}
+
+        def refresh():
+            nonlocal pending
+            pending = None
+            try:
+                if not Path(__file__).exists() or not read():
+                    loop.quit()
+                else:
+                    reconcile(attempts)
+            except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                print(exc, file=sys.stderr)
+            return False
+
+        def schedule(*args):
+            nonlocal pending
+            if len(args) == 4 and hasattr(args[1], "get_path"):
+                changed = args[1].get_path()
+                if changed and Path(changed).parent == STATE and CONF not in [Path(f.get_path()) for f in args[1:3] if f and f.get_path()]:
+                    return
+            if pending is None:
+                pending = GLib.timeout_add(800, refresh)
+
+        monitor = Gio.VolumeMonitor.get()
+        for signal in ("volume-added", "volume-removed", "mount-added", "mount-removed", "mount-changed"):
+            monitor.connect(signal, schedule)
+        watches = []
+        for path in (Path("/dev/disk/by-uuid"), STATE, Path(__file__).parent):
+            if path.is_dir():
+                observer = Gio.File.new_for_path(str(path)).monitor_directory(Gio.FileMonitorFlags.NONE, None)
+                observer.connect("changed", schedule)
+                watches.append(observer)
+        schedule()
+        GLib.timeout_add_seconds(12, lambda: schedule() or False)
+        loop.run()
+
+
+def start_watch():
+    subprocess.Popen(["/usr/bin/python3", "-I", str(Path(__file__).resolve()), "--watch"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+
+
+def gui():
+    import gi
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gtk, Gdk, GLib
+    import threading
+    title = tr("Dodaj disk sa muzikom", "Add a music drive")
+    w = Gtk.Window(title=title)
+    w.set_icon_name("folder-music")
+    w.set_default_size(680, 490)
+    w.set_position(Gtk.WindowPosition.CENTER)
+    w.connect("destroy", Gtk.main_quit)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin=18)
+    w.add(box)
+
+    def row():
+        return Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+
+    def label(s):
+        l = Gtk.Label(label=s, xalign=0)
+        l.set_line_wrap(True)
+        l.set_max_width_chars(75)
+        return l
+
+    def button(text, fn):
+        b = Gtk.Button.new_with_mnemonic(text)
+        b.connect("clicked", fn)
+        return b
+
+    header = label("")
+    header.set_markup("<big><b>" + tr("Muzika sa više diskova", "Music from multiple drives") + "</b></big>")
+    box.pack_start(header, False, False, 0)
+    box.pack_start(label(tr("Klikni „Dodaj fasciklu” za svaki disk. Muzika ostaje na svom mestu.",
+                            "Click “Add folder” for each drive. Your files stay where they are.")), False, False, 0)
+    controls = row()
+    box.pack_start(controls, False, False, 0)
+    stack = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+    sc = Gtk.ScrolledWindow()
+    sc.set_min_content_height(155)
+    sc.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+    sc.set_shadow_type(Gtk.ShadowType.IN)
+    sc.add(stack)
+    box.pack_start(sc, True, True, 0)
+    hint = label(tr("U AP Web GUI otvori General → Root folder. Nalepi ovu putanju i klikni Apply.",
+                    "In AP Web GUI open General → Root folder. Paste this path and click Apply."))
+    box.pack_start(hint, False, False, 0)
+    pathbar = row()
+    entry = Gtk.Entry(editable=False)
+    entry.set_text(str(library()))
+    pathbar.pack_start(entry, True, True, 0)
+    status = label("")
+    status.set_selectable(True)
+
+    def copy_path(_):
+        cb = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        cb.set_text(entry.get_text(), -1)
+        cb.store()
+        status.set_text(tr("Kopirano. U polju Root folder pritisni Ctrl+V.", "Copied. Press Ctrl+V in Root folder."))
+
+    def web(_):
+        copy_path(_)
+        try:
+            Gtk.show_uri_on_window(w, "http://localhost:7778/d", Gdk.CURRENT_TIME)
+        except GLib.Error:
+            status.set_text(tr("Putanja je kopirana. Otvori AP Web GUI iz menija Multimedija.",
+                               "Path copied. Open AP Web GUI from the Multimedia menu."))
+
+    pathbar.pack_start(button(tr("Kopiraj putanju", "Copy path"), copy_path), False, False, 0)
+    pathbar.pack_start(button(tr("Kopiraj i otvori A_P", "Copy and open A_P"), web), False, False, 0)
+    box.pack_start(pathbar, False, False, 0)
+    box.pack_start(status, False, False, 0)
+
+    def ask(msg):
+        prompt = Gtk.MessageDialog(transient_for=w, modal=True, message_type=Gtk.MessageType.QUESTION,
+                                   buttons=Gtk.ButtonsType.OK_CANCEL, text=msg)
+        ok = prompt.run() == Gtk.ResponseType.OK
+        prompt.destroy()
+        return ok
+
+    def remove(name):
+        if ask(tr("Ukloni samo vezu sa fasciklom ", "Remove the folder link only for ") + name + "?"):
+            job(lambda: forget(name))
+
+    def chooser(start=None):
+        c = Gtk.FileChooserDialog(title=tr("Izaberi fasciklu sa albumima", "Choose your album folder"),
+                                  transient_for=w, action=Gtk.FileChooserAction.SELECT_FOLDER)
+        c.add_buttons(tr("Odustani", "Cancel"), Gtk.ResponseType.CANCEL, tr("Dodaj", "Add"), Gtk.ResponseType.OK)
+        c.set_local_only(True)
+        if start:
+            c.set_current_folder(start)
+        path = c.get_filename() if c.run() == Gtk.ResponseType.OK else None
+        c.destroy()
+        if path:
+            job(lambda: add(path))
+
+    def show(result, after, err):
+        box.set_sensitive(True)
+        if err:
+            status.set_text(err)
+            return False
+        items, available = result
+        for widget in stack.get_children():
+            stack.remove(widget)
+        for item, ok in items:
+            r = row()
+            r.set_border_width(8)
+            name = item["name"]
+            text = label(name + "\n" + (item["link"] if ok else tr("Nije dostupno", "Unavailable")))
+            text.set_ellipsize(2)
+            text.set_tooltip_text(item["link"])
+            r.pack_start(text, True, True, 0)
+            r.pack_end(button(tr("Ukloni", "Remove"), lambda _, n=name: remove(n)), False, False, 0)
+            stack.add(r)
+        if not items:
+            l = label(tr("Još nema izabranih fascikli.", "No folders selected yet."))
+            l.set_margin_start(10)
+            l.set_margin_top(10)
+            stack.add(l)
+        stack.show_all()
+        n = sum(ok for _, ok in items)
+        status.set_text((tr("Dostupno ", "Available ") + f"{n}/{len(items)}. " +
+                         (tr("Otvori disk u Thunaru pa klikni Osveži.", "Open the drive in Thunar and click Refresh.")
+                          if n < len(items) else "")) if items else
+                        tr("Ako ne vidiš disk, klikni na „Diskovi”.",
+                           "If the drive is missing, open Thunar or select Drives."))
+        if after:
+            after(available)
+        return False
+
+    def job(action=None, after=None):
+        box.set_sensitive(False)
+        status.set_text(tr("Proveravam fascikle…", "Checking folders…"))
+
+        def work():
+            try:
+                if action:
+                    action()
+                result = update()
+                if result:
+                    start_watch()
+                GLib.idle_add(show, (result, devices()), after, "")
+            except Exception as exc:
+                GLib.idle_add(show, None, None, str(exc)[:320])
+        threading.Thread(target=work, daemon=True).start()
+
+    def drive_list(available):
+        if not available:
+            status.set_text(tr("Nema dodatnih diskova. Za lokalnu muziku izaberi Dodaj fasciklu.",
+                               "No additional drives. Use Add folder for local music."))
+            return
+        d = Gtk.Dialog(title=tr("Diskovi", "Drives"), transient_for=w, modal=True)
+        d.add_buttons(tr("Odustani", "Cancel"), Gtk.ResponseType.CANCEL, tr("Otvori", "Open"), Gtk.ResponseType.OK)
+        body = d.get_content_area()
+        body.set_border_width(16)
+        body.set_spacing(10)
+        body.add(label(tr("Izaberi particiju sa muzikom. Za otvaranje diska sistem može tražiti lozinku.",
+                          "Select a music partition. The system may ask for a password to open it.")))
+        choices = Gtk.ComboBoxText()
+        for uid, dev in available.items():
+            choices.append(uid, f"{dev['label'][:34]}  {dev['dev']}   {dev['size']/1e9:.1f} GB   {dev['fs']}   {uid[-8:]}")
+        choices.set_active(0)
+        body.add(choices)
+        d.show_all()
+        uid = choices.get_active_id() if d.run() == Gtk.ResponseType.OK else None
+        d.destroy()
+        if uid:
+            def opened(volumes):
+                targets = volumes.get(uid, {}).get("mounts", [])
+                if targets:
+                    chooser(targets[0])
+                else:
+                    status.set_text(tr("Otvori disk u Thunaru pa pokušaj ponovo.", "Open the drive in Thunar and retry."))
+            job(lambda: mount_one(uid, False), opened)
+
+    controls.pack_start(button(tr("_Dodaj fasciklu", "_Add folder"), lambda _: chooser()), False, False, 0)
+    controls.pack_start(button(tr("Di_skovi", "_Drives"), lambda _: job(after=drive_list)), False, False, 0)
+    controls.pack_end(button(tr("_Osveži", "_Refresh"), lambda _: job()), False, False, 0)
+    w.show_all()
+    job()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    if os.geteuid() == 0:
+        sys.exit("Start from the desktop menu without sudo.")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--watch", action="store_true")
+    if parser.parse_args().watch:
+        watch()
+    else:
+        gui()

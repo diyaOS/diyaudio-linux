@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+case "$1" in
+remove|purge)
+    if [ -f /var/lib/diya-muzika/alias ]; then
+        if [ ! -L /media ] && [ -L /media/Muzika ] &&
+           [ "$(readlink /media/Muzika)" = /home/diya/Muzika-AP ] &&
+           [ "$(stat -c '%i' /media/Muzika)" = "$(cat /var/lib/diya-muzika/alias)" ]; then
+            rm -- /media/Muzika
+        fi
+        rm -- /var/lib/diya-muzika/alias
+        rmdir /var/lib/diya-muzika 2>/dev/null || :
+    fi
+    ;;
+esac
+exit 0

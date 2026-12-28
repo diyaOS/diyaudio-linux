@@ -14,7 +14,7 @@
 
 [From USB to your first album, in pictures](docs/USB.en.md) · [Why Linux, the Dell, daemons and working with AI](docs/ISTORIJAT.en.md)
 
-[Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)
+[Install apps from the menu, in pictures](docs/KORISCENJE.en.md#add-applications-without-the-terminal) · [APlayer, your USB DAC and albums](docs/APLAYER.en.md) · [Music on multiple drives](docs/APLAYER.en.md#music-on-multiple-drives) · [Phone remote](docs/APLAYER.en.md#phone-remote) · [mconnect](docs/APLAYER.en.md#mconnect)
 
 I've used Linux since 2003. For a while my music PC ran AV Linux on an MX base. A fine start. Someone had already recorded the album, though. All I wanted was a computer that could play it through my DAC, show a film and let me get on with my work. Eventually I got tired of repeating the same jobs after every installation. We've been comparing notes on the [diyAudio.rs forum](https://www.diyaudio.rs/topic/10654-diyaudiors-linux-os/?comment=438135&do=findComment) since February 2023.
 

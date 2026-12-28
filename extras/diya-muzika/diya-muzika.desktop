@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Add a music drive
+Name[sr]=Dodaj disk sa muzikom
+Name[sr@latin]=Dodaj disk sa muzikom
+Name[bs]=Dodaj disk sa muzikom
+Name[hr]=Dodaj disk s glazbom
+Comment=Collect album folders for AP Web GUI
+Comment[sr]=Prikaži albume sa više diskova u AP Web GUI
+Comment[sr@latin]=Prikaži albume sa više diskova u AP Web GUI
+Exec=/usr/bin/diya-muzika
+Icon=folder-music
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=AP;Music;Album;APlayer;USB;SSD;
+StartupNotify=true
