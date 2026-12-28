@@ -1,8 +1,8 @@
 # diya-muzika 1.0.0
 
-[Srpski](https://linux.diyaudio.rs/zvuk/#diya-muzika) · [English](https://linux.diyaudio.rs/en/audio/#diya-muzika)
+Izvorni kod za sledeću sliku sistema. / Source for the next system image.
 
-## R5.6
+## Album Player
 
 Izaberi **Multimedija → Dodaj disk sa muzikom**. U engleskom meniju piše **Add a music drive**.
 Dugme **Diskovi** prikazuje dodatne particije. Odaberi disk, pa fasciklu sa albumima.
@@ -30,7 +30,6 @@ If authorization is required, open the drive in Thunar and click Refresh.
 Only local filesystems with a unique visible UUID and folders under your own home are supported.
 Network shares and disks requiring other drivers are outside this tool. The application does not change fstab or the player's settings.
 
-## Build on Debian 13
+## Tests
 
-Run `sh build.sh` from a folder without an existing diya-muzika.deb. Install with `sudo apt install ./diya-muzika.deb`.
-Remove with `sudo apt remove diya-muzika`. Change the player folder if it was using the optional /media/Muzika shortcut.
+Run `python3 -IB test_muzika.py` in this directory.
